@@ -228,10 +228,10 @@ function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const 
  D.bud.forEach(r=>rows.push(['Budget',r.date,r.who,r.item,'',r.amt,'','','',r.rec==='y'?'Yes':'No']));
  D.debt.forEach(r=>rows.push(['Debt',r.due,r.who,r.person,r.kind==='owe'?'I owe':'Owed to me',r.amt,r.paid,n(r.amt)-n(r.paid),r.due,'']));
  dl('money-records.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
-function analysisBlock(title, rows, amountFn, labelFn){
+function analysisBlock(title, type, rows, amountFn, labelFn){
  const total=sum(rows,amountFn);
  const byMonth=Object.entries(rows.reduce((o,r)=>{const k=(r.date||r.due||'Undated').slice(0,7);(o[k]=o[k]||[]).push(r);return o},{})).sort((a,b)=>b[0].localeCompare(a[0]));
- return `<details class="fold"><summary>${title} · ${rows.length} records <span style="margin-left:auto">${fmt(total)}</span></summary><div class="fold-body">${byMonth.map(([m,items])=>`<details class="month-fold"><summary class="month-row"><span>${esc(m)}</span><span class="amount">${fmt(sum(items,amountFn))}</span><span class="mini-bar"><i style="width:${Math.max(3,sum(items,amountFn)/(total||1)*100)}%"></i></span></summary><div class="days">${items.map(r=>`<div class="c row"><span>${esc(labelFn(r))}<br><span class="mu">${esc(r.date||r.due||'Undated')} · ${esc(r.who||'Personal')}</span></span><b>${fmt(amountFn(r))}</b></div>`).join('')}</div></details>`).join('')||'<p class="mu">No records.</p>'}</div></details>`;
+ return `<details class="fold"><summary>${title} · ${rows.length} records <span style="margin-left:auto">${fmt(total)}</span></summary><div class="fold-body">${byMonth.map(([m,items])=>`<details class="month-fold"><summary class="month-row"><span>${esc(m)}</span><span class="amount">${fmt(sum(items,amountFn))}</span><span class="mini-bar"><i style="width:${Math.max(3,sum(items,amountFn)/(total||1)*100)}%"></i></span></summary><div class="days">${items.map(r=>`<div class="c"><div class="row"><span><b>${esc(labelFn(r))}</b><br><span class="mu">${esc(r.date||r.due||'Undated')} · ${esc(r.who||'Personal')}</span></span><b>${fmt(amountFn(r))}</b></div><div class="act"><button class="s" onclick="openF('${type}','${r.id}')">Edit</button><button class="s dl" onclick="del('${type}','${r.id}')">Delete</button></div></div>`).join('')}</div></details>`).join('')||'<p class="mu">No records.</p>'}</div></details>`;
 }
 function more(){
  const I=D.inc.filter(r=>inW(r)&&inM(r)),E=D.exp.filter(r=>inW(r)&&inM(r)),X=D.xin.filter(r=>inW(r)&&inM(r)),B=D.bud.filter(r=>inW(r)&&inM(r)),Q=D.debt.filter(r=>inW(r)&&(!S.m||(r.due||'').slice(0,7)===S.m));
@@ -241,10 +241,10 @@ function more(){
  return bar(true)+`<p class="mu">Analysis scope: ${S.who||'Personal + Business'} · ${S.m||'All months'}</p>
  <details class="fold"><summary>Income analysis · ${I.length} records <span style="margin-left:auto">${fmt(sum(I,r=>n(r.amt)))}</span></summary><div class="fold-body"><div class="g"><div>Received<b class="grn">${fmt(sum(I,r=>n(r.paid)))}</b></div><div>Pending<b>${fmt(sum(I,r=>n(r.amt)-n(r.paid)))}</b></div><div>Income costs<b class="red">${fmt(costs)}</b></div><div>Net income<b>${fmt(sum(I,r=>n(r.amt))-costs)}</b></div></div>${sources.map(([k,v])=>`<div class="c row"><span>${esc(k)}</span><b>${fmt(v)}</b></div>`).join('')||'<p class="mu">No income sources yet.</p>'}</div></details>
  <details class="fold"><summary>Expense analysis · ${E.length} records <span style="margin-left:auto">${fmt(sum(E,r=>n(r.amt)))}</span></summary><div class="fold-body"><div class="g"><div>Spent<b class="red">${fmt(sum(E,r=>n(r.amt)))}</b></div><div>Paid<b>${fmt(sum(E,r=>n(r.paid)))}</b></div><div>Credit to pay<b class="red">${fmt(sum(E,r=>n(r.amt)-n(r.paid)))}</b></div></div>${cats.map(([k,v])=>`<div class="c row"><span>${esc(k)}</span><b class="red">${fmt(v)}</b></div>`).join('')||'<p class="mu">No expenses yet.</p>'}</div></details>
- ${analysisBlock('Expected income analysis',X,r=>n(r.amt),r=>r.item)}
- ${analysisBlock('Budget analysis',B,r=>n(r.amt),r=>r.item)}
- ${analysisBlock('Creditors · people/businesses I owe',owe,r=>Math.max(0,n(r.amt)-n(r.paid)),r=>r.person)}
- ${analysisBlock('Debtors · people/businesses who owe me',owed,r=>Math.max(0,n(r.amt)-n(r.paid)),r=>r.person)}
+ ${analysisBlock('Expected income analysis','xin',X,r=>n(r.amt),r=>r.item)}
+ ${analysisBlock('Budget analysis','bud',B,r=>n(r.amt),r=>r.item)}
+ ${analysisBlock('Creditors · people/businesses I owe','debt',owe,r=>Math.max(0,n(r.amt)-n(r.paid)),r=>r.person)}
+ ${analysisBlock('Debtors · people/businesses who owe me','debt',owed,r=>Math.max(0,n(r.amt)-n(r.paid)),r=>r.person)}
  <details class="fold"><summary>Overall financial totals</summary><div class="fold-body">${[['Income',sum(I,r=>n(r.amt))],['Expenses',sum(E,r=>n(r.amt))],['Expected income',sum(X,r=>n(r.amt))],['Budget',sum(B,r=>n(r.amt))],['People owe me',sum(owed,r=>n(r.amt)-n(r.paid))],['I owe others',sum(owe,r=>n(r.amt)-n(r.paid))]].map(([k,v])=>`<div class="c row"><span>${k}</span><b>${fmt(v)}</b></div>`).join('')}</div></details>
  <h2>Currency</h2><div class="c"><input id="cur" value="${esc(D.cur)}" onchange="D.cur=this.value||'KSh';save();go()"></div>
  <h2>Export and restore data</h2><div class="c"><p class="mu">JSON backup includes all records and payment history. Keep a backup before importing.</p>
