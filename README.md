@@ -4,11 +4,14 @@ A one-page app that works offline. All records stay on your own phone/computer (
 
 ## What it does
 - **Identities**: keep records as one identity (Personal) or many (Business, Church, Family...). Filter any screen by identity.
-- **Income**: total, received so far, and what is still to be paid (with the date expected). Add payments as they come in.
+- **Income**: record multiple named sources (Salary, Business A, Business B, etc.), group totals by source, track received and pending amounts, and convert expected income into received income when paid.
 - **Expenses**: total cost, what was paid, and what was taken on credit. Pay off credit later.
 - **Budget**: plan an item for a month or mark it **every month**. Recurring items show on Home with Done / amount due. Tap *Record spent* to log it.
 - **Debts**: what you owe and what others owe you, with part payments.
 - **More**: add identities, change currency, download backup, restore, export CSV for Excel.
+- **Clickable dashboard**: tap key totals to open the relevant detailed records.
+- **Foldable records**: expand/collapse months and days to manage large volumes of daily entries.
+- **PREPFIX branding**: supplied logo is used in the header and as the install/app icon.
 
 ## Put it online (one time, about 5 minutes)
 1. Sign in at github.com, click **New repository**, name it `my-money`, choose **Public**, **Create repository**.
