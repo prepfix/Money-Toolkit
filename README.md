@@ -22,3 +22,6 @@ A one-page app that works offline. All records stay on your own phone/computer (
 ## Notes
 - Do not put real records in the repository, only the app files.
 - Download a backup regularly (More → Download backup). Clearing browser data erases records on that device.
+
+
+Logo display fix (v7): the header now loads ./logo-256.png from the same folder as index.html. Root-level PWA icons are included and the service-worker cache was versioned to refresh stale files. Upload the contents of this folder (including all PNG files and manifest.webmanifest) to the GitHub Pages publishing root.

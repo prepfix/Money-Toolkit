@@ -1,7 +1,7 @@
 {
-  "name": "MY MONEY TOOLKIT",
-  "short_name": "MONEY",
-  "description": "Record income, expenses, budget, monthly items and debts. Works offline.",
+  "name": "PREPFIX My Money Toolkit",
+  "short_name": "PREPFIX Money",
+  "description": "Record income, expenses, budgets and debts. Works offline.",
   "start_url": "./",
   "scope": "./",
   "id": "./",
@@ -10,25 +10,25 @@
   "theme_color": "#0b5d3f",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "./app-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "./app-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-192.png",
+      "src": "./app-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/icon-maskable-512.png",
+      "src": "./app-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
