@@ -26,8 +26,4 @@ A one-page app that works offline. All records stay on your own phone/computer (
 
 Logo display fix (v7): the header now loads ./logo-256.png from the same folder as index.html. Root-level PWA icons are included and the service-worker cache was versioned to refresh stale files. Upload the contents of this folder (including all PNG files and manifest.webmanifest) to the GitHub Pages publishing root.
 
-
-Version 10 (simple): same features and same saved records, with plainer wording (Money In / Money Out / Plan / Debts / Reports), only the essential boxes shown when adding, optional details tucked under "More details", a welcome guide, a built-in How-to-use section and a backup reminder.
-
-
-Version 11: every fold now shows its total on the closed bar; opening it shows where the total comes from, with Edit/Delete on each record. Money In and Money Out can be grouped By date or By source/category.
+Version 1: simple, neutral money app. Money In, Money Out, Plan, Debts and Reports; foldable totals with editable records; plan shortfall warning; plain-language reports; backup and restore; launch logo fully visible.
