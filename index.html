@@ -4,7 +4,6 @@
 <title>MY MONEY TOOLKIT</title>
 <link rel="icon" type="image/png" sizes="64x64" href="./app-favicon-64.png">
 <link rel="apple-touch-icon" href="./app-icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b5d3f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
@@ -332,7 +331,7 @@ function wrapF(t,L,extra){const a=L.filter(x=>ESS[t].includes(x.k)).map(x=>x.h).
 function backup(){D.lastBackup=Date.now();save();dl('PREPFIX-money-backup-'+today()+'.json',JSON.stringify(D,null,2),'application/json');go()}
 function homeTop(){const has=['inc','exp','bud','xin','debt'].some(t=>D[t].length),old=D.lastBackup?(Date.now()-D.lastBackup)/864e5:999;
  return `<div class="r"><button class="b" onclick="openF('inc')">+ Money received</button><button class="b" onclick="openF('exp')">+ Money spent</button></div>`+
- (!has?`<div class="c"><b>Welcome. Three easy steps:</b><p>1. Tap <b>+ Money received</b> whenever you get money.<br>2. Tap <b>+ Money spent</b> whenever you spend or buy on credit.<br>3. Come back to <b>Home</b> to see your balance.</p><p class="mu">Fill only the first boxes. Everything else is optional. Your records stay on this phone.</p></div>`:'')+
+ 
  (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Your last backup is ${D.lastBackup?'more than 2 weeks old':'not done yet'}. Save one now so you never lose your records.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
 function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Plan</b>: set what you expect to spend each month, or tick “repeats every month”.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
 function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!['inc','exp','bud','xin','debt'].some(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace all current records with this backup? Export your current backup first if needed.')){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],cur:'KSh'},d);['inc','exp','bud','xin','debt'].forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();alert('Backup imported successfully.')}}catch(e){alert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
@@ -364,6 +363,7 @@ async function call(o){
 function start(ph){
   window.__PH=ph;
   const s=document.createElement('script');s.textContent=document.getElementById('appcode').textContent;document.body.appendChild(s);
+  if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}
   $g('#gate').remove();
 }
 function msg(code,m){
