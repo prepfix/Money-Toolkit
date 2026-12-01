@@ -1,5 +1,5 @@
 // MY MONEY TOOLKIT offline cache: fresh copy when online, saved copy when offline.
-const CACHE = 'money-v29';
+const CACHE = 'money-v30';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo-256.png', 'app-icon-192.png', 'app-icon-512.png', 'app-icon-180.png', 'app-favicon-64.png', 'fonts/dmsans-var.woff', 'fonts/poppins-500.woff', 'fonts/poppins-700.woff'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

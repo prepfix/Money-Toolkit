@@ -293,8 +293,9 @@ function dash(){
  <div class="tot" onclick="dashGo('inc')" style="cursor:pointer"><span>Money in hand</span><b class="${cash<0?'amb':''}">${fmt(cash)}</b></div>`;
  const det=`${coach()}${gapBox()}`;
  const exp=` <div class="tot" onclick="dashGo('home')" style="cursor:pointer"><span>Expected balance<br><span class="mu">once all comes in and goes out</span></span><b class="${proj<0?'amb':''}">${fmt(proj)}</b></div>`;
- const tiles=`<div class="g"><div class="tile" onclick="dashGo('inc')">Received<b class="grn">${fmt(got)}</b></div><div class="tile" onclick="dashGo('exp')">Spent<b class="red">${fmt(spent)}</b></div><div class="tile" onclick="dashGo('inc')">Still to come in<b class="grn">${fmt(comeIn)}</b></div><div class="tile" onclick="dashGo('exp')">Still to go out<b class="red">${fmt(goOut)}</b></div><div class="tile" onclick="dashGo('debt')">Who owes me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('debt')">Who I owe<b class="red">${fmt(owe)}</b></div></div>`;
- return {sum:head+exp+tiles,det};
+ const tiles=`<div class="g"><div class="tile" onclick="dashGo('inc')">Received<b class="grn">${fmt(got)}</b></div><div class="tile" onclick="dashGo('exp')">Spent<b class="red">${fmt(spent)}</b></div><div class="tile" onclick="dashGo('inc')">Still to come in<b class="grn">${fmt(comeIn)}</b></div><div class="tile" onclick="dashGo('exp')">Still to go out<b class="red">${fmt(goOut)}</b></div></div>`;
+ const debtTiles=`<div class="g"><div class="tile" onclick="dashGo('debt')">Money owed to me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('debt')">Money I owe<b class="red">${fmt(owe)}</b></div></div>`;
+ return {sum:head+debtTiles+exp+tiles,det};
 }
 function home(){return dash().sum}
 const ml=m=>m==='Undated'?m:new Date(m+'-02').toLocaleString(undefined,{month:'long',year:'numeric'});
@@ -347,7 +348,7 @@ function debt(){
    (G.map(g=>(g.L.length>1?`<div class="row" style="padding:6px 2px"><b>${esc(g.p)} · total</b><b class="${k==='owe'?'red':'grn'}">${fmt(sum(g.L,left))}</b></div>`+(k==='owed'&&sum(g.L,left)>0?`<div class="act" style="margin:0 0 6px"><button class="s wa" onclick="remind('${g.L.find(x=>left(x)>0).id}',1)">WhatsApp reminder for the total</button></div>`:''):'')+g.L.map(d=>card(d,k)).join('')).join('')||`<p class="mu">${empty}</p>`)+'</details>'};
  const owedT=sum(A.filter(d=>d.kind==='owed'),left),oweT=sum(A.filter(d=>d.kind==='owe'),left);
  const L=A.slice().sort((a,b)=>left(b)-left(a));
- return bar()+`<div class="r"><button class="b" onclick="openF('debt')">+ Add debt</button><button class="b" onclick="openB('debt')">+ Add several</button></div>`+
+ return bar()+`<div class="g"><div>Money owed to me<b class="grn">${fmt(owedT)}</b></div><div>Money I owe<b class="red">${fmt(oweT)}</b></div></div>`+`<div class="r"><button class="b" onclick="openF('debt')">+ Add debt</button><button class="b" onclick="openB('debt')">+ Add several</button></div>`+
   (L.length?L.map(d=>card(d,d.kind)).join(''):'<p class="mu">No debts recorded yet.</p>');
 }
 function recFromPlan(k,id){const b=D[k].find(x=>x.id===id);if(!b)return;const left=n(b.amt)-doneOn(k,b),X=k==='xin';openF(X?'inc':'exp',null,{[X?'src':'item']:b.item,who:b.who,amt:left>0?left:n(b.amt)})}
