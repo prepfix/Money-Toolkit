@@ -354,9 +354,7 @@ const W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const digits=s=>String(s||'').replace(/\D/g,'');
 const nine=s=>{let d=digits(s);if(d.length>=9)d=d.slice(-9);return d};
 const okPhone=s=>/^[17]\d{8}$/.test(nine(s))&&digits(s).length>=9;
-const okPin=p=>/^\d{4}$/.test(p);
 function devId(){let d=L('pf_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));W('pf_dev',d)}return d}
-async function hashPin(ph,pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ph+':'+pin+':prepfix-money'));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function call(o){
   if(API.indexOf('PASTE_')===0)return{ok:false,code:'setup',msg:'App not set up yet (server link missing).'};
   const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);
@@ -372,59 +370,33 @@ function msg(code,m){
   const map={unregistered:'This number is not registered. Please contact '+CONTACT+' to be registered.',
    blocked:'This number has been blocked. Please contact '+CONTACT+'.',
    expired:'Your access has expired. Please contact '+CONTACT+' to renew.',
-   device:'This number is already used on another phone. Please contact '+CONTACT+' to move it to this phone.',
-   setup:m};
+   device:'This number is already used on another phone. Please contact '+CONTACT+' to move it to this phone.'};
   return map[code]||m||'Something went wrong. Try again.';
 }
 function numberScreen(err){
-  box().innerHTML='<p>Enter your phone number</p><input id="gp" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel"><button class="b" id="gn">Continue</button><div class="er" id="ge">'+(err||'')+'</div>';
-  $g('#gn').onclick=async()=>{
+  box().innerHTML='<p>Enter your phone number to open the app</p><input id="gp" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel"><button class="b" id="gn">Open</button><div class="er" id="ge">'+(err||'')+'</div>';
+  const go=async()=>{
     const v=$g('#gp').value;if(!okPhone(v)){$g('#ge').textContent='Enter a valid phone number, e.g. 0712345678.';return}
     const ph=nine(v);$g('#gn').disabled=true;$g('#ge').textContent='Checking…';
-    const r=await call({a:'status',p:ph,d:devId()});
+    const r=await call({a:'login',p:ph,d:devId()});
     $g('#gn').disabled=false;
-    if(!r.ok){$g('#ge').textContent=msg(r.code,r.msg);return}
-    r.hasPin?pinScreen(ph,false):createScreen(ph);
+    if(r.ok){W('pf_ph',ph);W('pf_t',String(Date.now()));start(ph);return}
+    $g('#ge').textContent=r.code==='net'?'Please connect to the internet to sign in.':msg(r.code,r.msg);
   };
+  $g('#gn').onclick=go;$g('#gp').onkeydown=e=>{if(e.key==='Enter')go()};
 }
-function createScreen(ph){
-  box().innerHTML='<p>Welcome! Create your own 4-digit PIN.<br>You will use it every time you open the app.</p><input class="pin" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><input class="pin" id="p2" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><p style="margin:2px 0">Type the PIN again to confirm</p><button class="b" id="gs">Save PIN & open</button><div class="er" id="ge"></div><button class="lk" id="gx">Use another number</button>';
-  $g('#gx').onclick=()=>numberScreen();
-  $g('#gs').onclick=async()=>{
-    const a=$g('#p1').value,b=$g('#p2').value;
-    if(!okPin(a)){$g('#ge').textContent='PIN must be exactly 4 digits.';return}
-    if(a!==b){$g('#ge').textContent='The two PINs do not match.';return}
-    $g('#gs').disabled=true;$g('#ge').textContent='Saving…';
-    const h=await hashPin(ph,a);
-    const r=await call({a:'login',p:ph,d:devId(),h:h,create:true});
-    $g('#gs').disabled=false;
-    if(!r.ok){$g('#ge').textContent=msg(r.code,r.msg);return}
-    W('pf_ph',ph);W('pf_h',h);W('pf_t',String(Date.now()));start(ph);
-  };
-}
-function pinScreen(ph,saved){
-  const shown='0'+ph.slice(0,3)+' *** '+ph.slice(-3);
-  box().innerHTML='<p>Number: <b>'+shown+'</b><br>Enter your PIN</p><input class="pin" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autofocus><button class="b" id="gs">Open</button><div class="er" id="ge"></div><button class="lk" id="gx">Use another number</button><br><button class="lk" id="gf">Forgot PIN?</button>';
-  $g('#gx').onclick=()=>{['pf_ph','pf_h','pf_t'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});numberScreen()};
-  $g('#gf').onclick=()=>{$g('#ge').textContent='Call/WhatsApp '+CONTACT+' to reset your PIN.'};
-  const go=async()=>{
-    const a=$g('#p1').value;if(!okPin(a)){$g('#ge').textContent='PIN must be exactly 4 digits.';return}
-    $g('#gs').disabled=true;$g('#ge').textContent='Checking…';
-    const h=await hashPin(ph,a);
-    const r=await call({a:'login',p:ph,d:devId(),h:h});
-    $g('#gs').disabled=false;
-    if(r.ok){W('pf_ph',ph);W('pf_h',h);W('pf_t',String(Date.now()));start(ph);return}
-    if(r.code==='net'){ // offline: allow only if this phone verified recently and PIN matches the saved one
-      const t=+L('pf_t')||0;
-      if(L('pf_ph')===ph&&L('pf_h')===h&&Date.now()-t<GRACE_DAYS*864e5){start(ph);return}
-      $g('#ge').textContent=(L('pf_h')&&L('pf_h')!==h)?'Wrong PIN.':'Please connect to the internet to verify your access.';return;
-    }
-    if(['unregistered','blocked','expired','device'].includes(r.code)){['pf_ph','pf_h','pf_t'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
-    $g('#ge').textContent=msg(r.code,r.msg);
-  };
-  $g('#gs').onclick=go;$g('#p1').onkeydown=e=>{if(e.key==='Enter')go()};
+async function auto(ph){
+  box().innerHTML='<p>Opening…</p>';
+  const r=await call({a:'login',p:ph,d:devId()});
+  if(r.ok){W('pf_t',String(Date.now()));start(ph);return}
+  if(r.code==='net'){
+    if(Date.now()-(+L('pf_t')||0)<GRACE_DAYS*864e5){start(ph);return}
+    numberScreen('Please connect to the internet to verify your access.');return;
+  }
+  ['pf_ph','pf_t'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  numberScreen(msg(r.code,r.msg));
 }
 const saved=L('pf_ph');
-saved&&/^\d{9}$/.test(saved)?pinScreen(saved,true):numberScreen();
+saved&&/^\d{9}$/.test(saved)?auto(saved):numberScreen();
 })();
 </script></body></html>
