@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MY MONEY TOOLKIT</title>
-<meta name="description" content="Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. To install, contact Cyrus Ireri 0720872582.">
+<title>MY MONEY TOOLKIT · Track it. Plan it. Keep it.</title>
+<meta name="description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. To install, contact Cyrus Ireri 0720872582.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PREPFIX">
-<meta property="og:title" content="PREPFIX My Money Toolkit">
-<meta property="og:description" content="Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. To install, contact Cyrus Ireri 0720872582.">
+<meta property="og:title" content="PREPFIX My Money Toolkit · Track it. Plan it. Keep it.">
+<meta property="og:description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. To install, contact Cyrus Ireri 0720872582.">
 <meta property="og:url" content="https://prepfix.github.io/Money-Toolkit/">
 <meta property="og:image" content="https://prepfix.github.io/Money-Toolkit/link-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PREPFIX My Money Toolkit">
+<meta name="twitter:title" content="PREPFIX My Money Toolkit · Track it. Plan it. Keep it.">
 <meta name="twitter:image" content="https://prepfix.github.io/Money-Toolkit/link-preview.png">
 <link rel="icon" type="image/png" sizes="64x64" href="./app-favicon-64.png">
 <link rel="apple-touch-icon" href="./app-icon-180.png">
@@ -97,18 +97,33 @@ main{max-width:none;margin:0 0 0 200px;padding:16px 28px}
 #gate .ct a.cb{flex:1;padding:11px 4px;border-radius:8px;border:2px solid var(--ln);background:var(--card);color:var(--tx);text-decoration:none;font-size:14px}
 #gate .ct a.cb.wa{background:#25d366;border-color:#25d366;color:#073d29}
 </style></head><body>
-<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
+<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
-<header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Money in · Money out · Plan · Debts</small></div></header>
+<header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Track it. Plan it. Keep it.</small></div></header>
 <main id="v"></main>
 <footer>DEVELOPED BY CYRUS IRERI &nbsp;<a href="tel:0720872582">0720872582</a></footer>
 <nav id="nv"></nav>
 <script type="text/plain" id="appcode">
 const K='moneytoolkit1_'+(window.__PH||'');
-function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&typeof d==='object')return d}catch(e){}return{inc:[],exp:[],bud:[],xin:[],debt:[],cur:'KSh'}}
+function curList(){return [
+['KSh','Kenyan Shilling','KE'],['USh','Ugandan Shilling','UG'],['TSh','Tanzanian Shilling','TZ'],['RF','Rwandan Franc','RW'],['Br','Ethiopian Birr','ET'],['₦','Nigerian Naira','NG'],['GH₵','Ghanaian Cedi','GH'],['R','South African Rand','ZA'],['E£','Egyptian Pound','EG'],['ZK','Zambian Kwacha','ZM'],['MK','Malawian Kwacha','MW'],['P','Botswana Pula','BW'],['CFA','West/Central African CFA Franc','SN,CI,CM,ML,BF,BJ,TG,NE,GA,CG,TD'],['MAD','Moroccan Dirham','MA'],
+['$','US Dollar','US,EC,SV,PR'],['€','Euro','DE,FR,IT,ES,NL,BE,AT,PT,IE,FI,GR,SK,SI,LT,LV,EE,LU,MT,CY,HR'],['£','British Pound','GB'],['CA$','Canadian Dollar','CA'],['A$','Australian Dollar','AU'],['NZ$','New Zealand Dollar','NZ'],['CHF','Swiss Franc','CH,LI'],['SEK','Swedish Krona','SE'],['NOK','Norwegian Krone','NO'],['DKK','Danish Krone','DK'],['zł','Polish Zloty','PL'],['₽','Russian Ruble','RU'],['₺','Turkish Lira','TR'],
+['₹','Indian Rupee','IN'],['PKR','Pakistani Rupee','PK'],['৳','Bangladeshi Taka','BD'],['LKR','Sri Lankan Rupee','LK'],['NPR','Nepalese Rupee','NP'],['¥','Japanese Yen','JP'],['CN¥','Chinese Yuan','CN'],['₩','South Korean Won','KR'],['S$','Singapore Dollar','SG'],['HK$','Hong Kong Dollar','HK'],['RM','Malaysian Ringgit','MY'],['฿','Thai Baht','TH'],['₱','Philippine Peso','PH'],['Rp','Indonesian Rupiah','ID'],['₫','Vietnamese Dong','VN'],
+['AED','UAE Dirham','AE'],['SAR','Saudi Riyal','SA'],['QAR','Qatari Riyal','QA'],['₪','Israeli Shekel','IL'],
+['R$','Brazilian Real','BR'],['MX$','Mexican Peso','MX'],['AR$','Argentine Peso','AR'],['COL$','Colombian Peso','CO'],['S/','Peruvian Sol','PE'],['CLP','Chilean Peso','CL']]}
+function guessCur(){try{const l=(navigator.languages&&navigator.languages[0])||navigator.language||'',r=(l.split('-')[1]||'').toUpperCase();
+ if(r){const f=curList().find(c=>c[2].split(',').indexOf(r)>-1);if(f)return f[0]}}catch(e){}return '$'}
+function curOpts(sel){const L=curList();let h=L.map(c=>`<option value="${esc(c[0])}" ${c[0]===sel?'selected':''}>${esc(c[0])} — ${esc(c[1])}</option>`).join('');
+ if(!L.some(c=>c[0]===sel))h=`<option value="${esc(sel)}" selected>${esc(sel)} — my own</option>`+h;
+ return h+'<option value="__other">Other… (type my own sign)</option>'}
+function setCur(v){if(v==='__other'){v=prompt('Type your currency sign or short name (for example: KSh, $, €, £, ₦, ¥):','');if(v==null||!v.trim()){go();return}}
+ D.cur=v.trim().slice(0,8);gset('curok','1');save();go()}
+function curCard(){const has=['inc','exp','bud','xin','debt'].some(t=>D[t].length);if(has||gget('curok')==='1')return '';
+ return `<div class="c" style="border-color:var(--gd)"><b>Choose your money</b><p class="mu">Pick the currency you use. It shows on every amount. You can change it any time in Reports.</p><select id="curHome" onchange="setCur(this.value)">${curOpts(D.cur)}</select><div class="act"><button class="b" onclick="gset('curok','1');go()">Continue with ${esc(D.cur)}</button></div></div>`}
+function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&typeof d==='object')return d}catch(e){}return{inc:[],exp:[],bud:[],xin:[],debt:[],cur:guessCur()}}
 let D=load();
 ['inc','exp','bud','xin','debt'].forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});
-D.cur=D.cur||'KSh'; D.xin=D.xin||[];
+D.cur=D.cur||guessCur(); D.xin=D.xin||[];
 const TB=['inc','exp','bud','xin','debt'];
 D._t=(D._t&&typeof D._t==='object')?D._t:{};
 const rkey=r=>{const o=Object.assign({},r);delete o._u;return JSON.stringify(o)};
@@ -123,7 +138,7 @@ function stamp(){
  SNAP.forEach((v,id)=>{if(!seen.has(id)){D._t[id]=now;ch=true}});
  if(D.cur!==SNAPCUR){D._cut=now;ch=true}
  snap();return ch}
-const save=()=>{const ch=stamp();persist();if(ch)syncSoon()};
+const save=()=>{const ch=stamp();persist();if(ch)syncSoon(1500)};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const catOf=r=>(r.cat||'').trim()||(r.item||'').trim()||'Other';
@@ -358,7 +373,7 @@ function more(){
  groupBlock('Where my money went','exp',E,catOf,r=>n(r.amt),r=>r.item,'','')+
  groupBlock('Who owes me','debt',owed,r=>r.person||'Unknown',bal,due,'','')+
  groupBlock('Who I owe','debt',owe,r=>r.person||'Unknown',bal,due,'','red')+`
- <h2>Currency</h2><div class="c"><input id="cur" value="${esc(D.cur)}" onchange="D.cur=this.value||'KSh';save();go()"></div>
+ <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Shown on every amount in the app. Changing it does not convert your amounts, it only changes the sign.</p></div>
  ${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
  <button class="b" onclick="backup()">Save backup (keeps everything)</button>
@@ -371,7 +386,7 @@ function wrapF(t,L,extra){const a=L.filter(x=>ESS[t].includes(x.k)).map(x=>x.h).
 function backup(){D.lastBackup=Date.now();save();dl('PREPFIX-money-backup-'+today()+'.json',JSON.stringify(D,null,2),'application/json');go()}
 function homeTop(){return syncBanner()+homeTop0()}
 function homeTop0(){const has=['inc','exp','bud','xin','debt'].some(t=>D[t].length),old=D.lastBackup?(Date.now()-D.lastBackup)/864e5:999;
- return `<div class="r"><button class="b" onclick="openF('inc')">+ Money received</button><button class="b" onclick="openF('exp')">+ Money spent</button></div>`+
+ return curCard()+`<div class="r"><button class="b" onclick="openF('inc')">+ Money received</button><button class="b" onclick="openF('exp')">+ Money spent</button></div>`+
  
  (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Your last backup is ${D.lastBackup?'more than 2 weeks old':'not done yet'}. Save one now so you never lose your records.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
 function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Plan</b>: set what you expect to spend each month, or tick “repeats every month”.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
@@ -384,7 +399,7 @@ const KS='pfsync_'+PH+'_';
 const gget=k=>{try{return localStorage.getItem(KS+k)}catch(e){return null}};
 const gset=(k,v)=>{try{if(v==null)localStorage.removeItem(KS+k);else localStorage.setItem(KS+k,String(v))}catch(e){}};
 const gReady=()=>GCID.indexOf('PASTE_')!==0;
-let GT=null,GTX=0,GTC=null,GBUSY=false,GQ=false,GTIMER=null,GTAP=false,GSTAT=gget('on')==='1'?'idle':'off';
+let GFID=null,GREM=null,GT=null,GTX=0,GTC=null,GBUSY=false,GQ=false,GTIMER=null,GTAP=false,GSTAT=gget('on')==='1'?'idle':'off';
 const STXT={idle:'Google sync is on',ok:'✓ Saved to Google',busy:'Syncing…',offline:'Waiting for internet',auth:'Tap Sync now to reconnect Google',err:'Could not sync, will retry',off:''};
 const lastTxt=()=>{const l=+gget('last')||0;return l?'Last synced: '+new Date(l).toLocaleString():'Not synced yet'};
 function gstat(s){GSTAT=s;document.querySelectorAll('.gst').forEach(e=>{e.textContent=STXT[s]||''});document.querySelectorAll('.gls').forEach(e=>{e.textContent=lastTxt()})}
@@ -410,7 +425,7 @@ function loadGIS(){return new Promise((res,rej)=>{
  if(window.google&&google.accounts&&google.accounts.oauth2)return res();
  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})}
 async function getToken(interactive){
- if(GT&&Date.now()<GTX-60000)return GT;
+ if(GT&&Date.now()<GTX-300000)return GT;
  await loadGIS();
  return new Promise((res,rej)=>{
   if(!GTC)GTC=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:()=>{},error_callback:()=>{}});
@@ -429,9 +444,9 @@ async function findFile(tk){
  const r=await drv(tk,'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&orderBy=createdTime&pageSize=10&fields=files(id)&q='+q);
  const j=await r.json();return j.files&&j.files[0]?j.files[0].id:null}
 async function readFile(tk,id){const r=await drv(tk,'https://www.googleapis.com/drive/v3/files/'+id+'?alt=media');return r.json()}
-async function writeFile(tk,id,data){
+async function writeFile(tk,id,data,ka){
  const body=JSON.stringify(data);
- if(id){await drv(tk,'https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});return id}
+ if(id){await drv(tk,'https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',keepalive:!!ka&&body.length<60000,headers:{'Content-Type':'application/json'},body});return id}
  const bd='pf'+Date.now(),meta=JSON.stringify({name:'money-'+PH+'.json',parents:['appDataFolder']});
  const mp='--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+bd+'--';
  const r=await drv(tk,'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:mp});
@@ -445,18 +460,20 @@ function choose(title,text,opts){return new Promise(res=>{
  document.body.appendChild(d)})}
 
 // ---- the sync itself: download, merge, upload ----
-async function syncNow(interactive){
+async function syncNow(interactive,ex){
  if(!gReady()||gget('on')!=='1')return;
  if(GBUSY){GQ=true;return}
  if(!navigator.onLine){gstat('offline');return}
  GBUSY=true;gstat('busy');
  try{
   const tk=await getToken(!!interactive);
-  const fid=await findFile(tk);
-  const remote=fid?await readFile(tk,fid):null;
-  if(S.f){syncSoon(6000);return}                       // never change data while a form is open
+  let fid=GFID||await findFile(tk),remote=null;
+  if(fid){try{remote=await readFile(tk,fid)}catch(e){if(String(e&&e.message)==='http404'){GFID=null;fid=await findFile(tk);remote=fid?await readFile(tk,fid):null}else throw e}}
+  const formOpen=!!S.f;
+  if(formOpen&&!ex){syncSoon(6000);return}             // never change data on screen while a form is open
   const first=gget('init')!=='1';
   const hasL=TB.some(t=>D[t].length),hasR=!!remote&&TB.some(t=>(remote[t]||[]).length);
+  if(first&&!hasL&&hasR&&remote.cur)D.cur=remote.cur;
   let m;
   if(first&&hasL&&hasR){
    const c=await choose('Records found on Google','This device has records, and your Google account already has a saved copy from another device. Merge keeps everything from both (you may see doubles if you typed the same records on both). Using the Google copy replaces what is on this device (a backup file is saved first).',[['Merge both','m'],['Use the Google copy','g'],['Cancel','x']]);
@@ -465,8 +482,9 @@ async function syncNow(interactive){
    else m=mergeData(D,remote);
   }else m=remote?mergeData(D,remote):D;
   const chL=canon(m)!==canon(D);
-  if(chL){D=m;snap();persist()}
-  if(!remote||canon(m)!==canon(remote)){const out=pack(D);out.at=Date.now();await writeFile(tk,fid,out)}
+  if(chL&&!formOpen){D=m;snap();persist()}
+  if(!remote||canon(m)!==canon(remote)){const out=pack(chL&&formOpen?m:D);out.at=Date.now();fid=await writeFile(tk,fid,out,ex)}
+  GFID=fid;GREM=JSON.parse(JSON.stringify(pack(chL&&formOpen?m:D)));
   gset('init','1');gset('last',Date.now());gstat('ok');
   if(chL&&!S.f)go();
  }catch(e){
@@ -497,11 +515,26 @@ function syncCard(){
  const h='<h2>Sync between phone &amp; computer</h2>';
  if(!gReady())return h+'<div class="c"><p class="mu">Not switched on yet. The app owner needs to add the Google Client ID (see SYNC-SETUP.md).</p></div>';
  if(gget('on')!=='1')return h+'<div class="c"><p class="mu">Keep your records in your own Google account (a hidden app folder only this app can open). Open the app on another phone or computer with the same number, connect the same Google account, and your records appear. Changes sync by themselves.</p><button class="b" onclick="gOn()">Connect Google account</button></div>';
- return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Changes are saved to Google automatically when you are online. On a new device: sign in with your number, then connect the same Google account.</p><div class="act"><button class="b" onclick="syncNow(true)">Sync now</button><button class="s dl" onclick="gOff()">Disconnect</button></div></div>`}
+ return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Changes are saved to Google automatically while you use the app and when you leave it, as long as you are online. On a new device: sign in with your number, then connect the same Google account.</p><div class="act"><button class="b" onclick="syncNow(true)">Sync now</button><button class="s dl" onclick="gOff()">Disconnect</button></div></div>`}
 
 addEventListener('online',()=>syncSoon(1000));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSoon(800)});
-setInterval(()=>{if(!document.hidden)syncSoon(100)},120000);
+addEventListener('focus',()=>syncSoon(800));
+// leaving the app (switching app, closing tab, locking phone): send unsaved changes to Google straight away
+function flushNow(){
+ if(!gReady()||gget('on')!=='1')return;
+ clearTimeout(GTIMER);
+ if(GBUSY){GQ=true;return}
+ const dirty=!GREM||canon(D)!==canon(GREM);
+ if(!dirty)return;
+ if(GREM&&GT&&GFID&&Date.now()<GTX-5000&&navigator.onLine){
+  try{const snapD=JSON.parse(JSON.stringify(pack(D)));const out=Object.assign({},snapD,{at:Date.now()}),body=JSON.stringify(out);
+   fetch('https://www.googleapis.com/upload/drive/v3/files/'+GFID+'?uploadType=media',{method:'PATCH',keepalive:body.length<60000,headers:{Authorization:'Bearer '+GT,'Content-Type':'application/json'},body})
+    .then(r=>{if(r.ok){GREM=snapD;gset('last',Date.now())}else syncSoon(1500)}).catch(()=>syncSoon(1500))}catch(e){syncSoon(1500)}
+  return}
+ syncNow(false,true)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushNow();else syncSoon(800)});
+addEventListener('pagehide',flushNow);
+setInterval(()=>{if(!document.hidden)syncSoon(100)},30000);
 if(gReady()&&gget('on')==='1'){loadGIS().catch(()=>{});syncSoon(400)}
 
 // ===== App lock: (1) fingerprint / face / device screen lock (WebAuthn) OR (2) a PIN or password made in the app =====
@@ -579,7 +612,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=20',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=23',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 </script>
 <script>
