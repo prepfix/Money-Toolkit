@@ -509,7 +509,7 @@ const W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const digits=s=>String(s||'').replace(/\D/g,'');
 const nine=s=>{let d=digits(s);if(d.length>=9)d=d.slice(-9);return d};
 const okPhone=s=>/^[17]\d{8}$/.test(nine(s))&&digits(s).length>=9;
-function devId(){let d=L('pf_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));W('pf_dev',d)}return d}
+function devId(ph){return 'pf-'+ph}   // same code on every phone/PC for one number
 async function call(o){
   if(API.indexOf('PASTE_')===0)return{ok:false,code:'setup',msg:'App not set up yet (server link missing).'};
   const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);
@@ -534,7 +534,7 @@ function numberScreen(err){
   const go=async()=>{
     const v=$g('#gp').value;if(!okPhone(v)){$g('#ge').textContent='Enter a valid phone number, e.g. 0712345678.';return}
     const ph=nine(v);$g('#gn').disabled=true;$g('#ge').textContent='Checking…';
-    const r=await call({a:'login',p:ph,d:devId()});
+    const r=await call({a:'login',p:ph,d:devId(ph)});
     $g('#gn').disabled=false;
     if(r.ok){W('pf_ph',ph);W('pf_t',String(Date.now()));start(ph);return}
     $g('#ge').textContent=r.code==='net'?'Please connect to the internet to sign in.':msg(r.code,r.msg);
@@ -543,7 +543,7 @@ function numberScreen(err){
 }
 async function auto(ph){
   box().innerHTML='<p>Opening…</p>';
-  const r=await call({a:'login',p:ph,d:devId()});
+  const r=await call({a:'login',p:ph,d:devId(ph)});
   if(r.ok){W('pf_t',String(Date.now()));start(ph);return}
   if(r.code==='net'){
     if(Date.now()-(+L('pf_t')||0)<GRACE_DAYS*864e5){start(ph);return}
