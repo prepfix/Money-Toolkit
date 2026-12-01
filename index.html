@@ -99,7 +99,7 @@ main{max-width:none;margin:0 0 0 200px;padding:16px 28px}
 </style></head><body>
 <div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
-<header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Money in · Money out · Plan · Debts</small><small style="display:block;opacity:.8">Version 2 · simple &amp; easy</small></div></header>
+<header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Money in · Money out · Plan · Debts</small><small style="display:block;opacity:.8">Version 3 · simple &amp; easy</small></div></header>
 <main id="v"></main>
 <footer>DEVELOPED BY CYRUS IRERI &nbsp;<a href="tel:0720872582">0720872582</a></footer>
 <nav id="nv"></nav>
@@ -146,7 +146,7 @@ inc:[['date','Date','date'],['src','Who paid you / source','text'],['amt','Amoun
 exp:[['date','Date','date'],['item','Item','text'],['cat','What kind of spending? (Category)','text'],['amt','Amount spent','number'],['paid','Amount paid (leave empty if all; the rest is credit)','number'],['due','Balance to be paid by','date'],['note','Note','text']],
 bud:[['date','Starting date','date'],['item','Item','text'],['amt','Planned amount','number'],['rec','Repeats every month?','yn']],
 xin:[['date','Starting date','date'],['item','Source (who/what will pay)','text'],['amt','Expected amount','number'],['rec','Repeats every month?','yn']],
-debt:[['kind','Type','kind'],['person','Person','text'],['amt','Amount','number'],['paid','Paid / received so far','number'],['due','Due date','date'],['note','Note','text']]};
+debt:[['kind','Who owes who?','kind'],['person','Person','text'],['amt','Amount','number'],['paid','Paid back so far','number'],['due','Due date','date'],['note','Note','text']]};
 const TITLE={inc:'income',exp:'expense',bud:'budget item',xin:'expected income',debt:'debt'};
 const REQ={inc:'src',exp:'item',bud:'item',xin:'item',debt:'person'};
 const go=()=>render();
@@ -204,8 +204,8 @@ function home(){
  const rec=[...XI.filter(b=>b.rec==='y').map(b=>({b,x:1})),...B.filter(b=>b.rec==='y').map(b=>({b}))];
  return bar(1)+homeTop()+`<p class="mu">Showing ${S.m?esc(S.m):'all time'}. Clear the month box to see all time.</p>${coach()}
  <div class="tot" onclick="dashGo('inc')" style="cursor:pointer"><span>Money in hand</span><b class="${cash<0?'amb':''}">${fmt(cash)}</b></div>
- <details class="fold"${fk('in')}><summary><span>Coming in</span><b>${fmt(comeIn)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Pending from income<b>${fmt(pend)}</b></div><div class="tile" onclick="dashGo('inc')">Expected, not yet recorded<b>${fmt(xnew)}</b></div><div class="tile" onclick="dashGo('debt')">Owed to me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('inc')">Total coming in<b class="grn">${fmt(comeIn)}</b></div></div></details>
- <details class="fold"${fk('out')}><summary><span>Going out</span><b>${fmt(goOut)}</b></summary><div class="g"><div class="tile" onclick="dashGo('exp')">Credit to pay<b class="red">${fmt(cred)}</b></div><div class="tile" onclick="dashGo('debt')">Debts I owe<b class="red">${fmt(owe)}</b></div><div class="tile" onclick="dashGo('bud')">Budget still to spend<b>${fmt(bleft)}</b></div><div class="tile" onclick="dashGo('exp')">Total going out<b>${fmt(goOut)}</b></div></div></details>
+ <details class="fold"${fk('in')}><summary><span>Coming in</span><b>${fmt(comeIn)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Pending from income<b>${fmt(pend)}</b></div><div class="tile" onclick="dashGo('inc')">Expected, not yet recorded<b>${fmt(xnew)}</b></div><div class="tile" onclick="dashGo('debt')">Who owes me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('inc')">Total coming in<b class="grn">${fmt(comeIn)}</b></div></div></details>
+ <details class="fold"${fk('out')}><summary><span>Going out</span><b>${fmt(goOut)}</b></summary><div class="g"><div class="tile" onclick="dashGo('exp')">Credit to pay<b class="red">${fmt(cred)}</b></div><div class="tile" onclick="dashGo('debt')">Who I owe<b class="red">${fmt(owe)}</b></div><div class="tile" onclick="dashGo('bud')">Budget still to spend<b>${fmt(bleft)}</b></div><div class="tile" onclick="dashGo('exp')">Total going out<b>${fmt(goOut)}</b></div></div></details>
  <div class="tot" onclick="dashGo('home')" style="cursor:pointer"><span>Expected balance (once everything comes in and goes out)</span><b class="${proj<0?'amb':''}">${fmt(proj)}</b></div>
  <details class="fold"${fk('far')}><summary><span>So far (received)</span><b>${fmt(got)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Received<b class="grn">${fmt(got)}</b></div><div class="tile" onclick="dashGo('inc')">Left after spending<b>${fmt(cash)}</b></div><div class="tile" onclick="dashGo('exp')">Expenses spent<b>${fmt(spent)}</b></div><div class="tile" onclick="dashGo('exp')">Expenses paid<b>${fmt(paid)}</b></div></div></details>
  ${gapBox()}<details class="fold"${fk('plan')}><summary><span>Plan for ${esc(curM())} (income − budget)</span><b>${fmt(xe-bt)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Expected income<b>${fmt(xe)}</b></div><div class="tile" onclick="dashGo('inc')">Received from expected<b class="grn">${fmt(xr)}</b></div><div class="tile" onclick="dashGo('bud')">Budget (to spend)<b>${fmt(bt)}</b></div><div>Expected − budget<b class="${xe-bt<0?'amb':'grn'}">${fmt(xe-bt)}</b></div></div></details>
@@ -253,11 +253,19 @@ function bud(k,nb){
  `<details class="fold"${fk(k+'-this')}><summary>${X?'Expected payments':'This month’s budget items'} · ${B.length} records <span style="margin-left:auto">${fmt(sum(B,b=>n(b.amt)))}</span></summary>`+(B.map(b=>card(b,1)).join('')||`<p class="mu">Nothing ${X?'expected':'budgeted'} for this month.</p>`)+`</details>`+(all.length?'<details class="fold"'+fk(k+'-oth')+'><summary><span>Other months · '+all.length+'</span><b>'+fmt(sum(all,b=>n(b.amt)))+'</b></summary><div class="fold-body">'+Object.entries(all.reduce((o,b)=>{const m=(b.date||'Undated').slice(0,7);(o[m]=o[m]||[]).push(b);return o},{})).sort((a,b)=>b[0].localeCompare(a[0])).map(([m,L])=>`<details class="fold sub"${fk(k+'-om',m)}><summary>${esc(m)} · ${L.length} <span style="margin-left:auto">${fmt(sum(L,b=>n(b.amt)))}</span></summary>${L.map(b=>card(b,0)).join('')}</details>`).join('')+'</div></details>':'');
 }
 function debt(){
- const A=D.debt.filter(inW);
- const blk=(k,title)=>{const L=A.filter(d=>d.kind===k);return `<details class="fold"${fk('debt',k)}><summary>${title} · ${L.length} records <span style="margin-left:auto">${fmt(sum(L,d=>n(d.amt)-n(d.paid)))}</span></summary>`+(L.map(d=>{const left=n(d.amt)-n(d.paid);return `<div class="c"><div class="row"><b>${esc(d.person)}</b><b>${fmt(d.amt)}</b></div>
- <div class="mu">${d.due?'due '+esc(d.due):''}</div><div>${k==='owe'?'Paid':'Received'}: ${fmt(d.paid)} · Balance: <span class="${left>0&&k==='owe'?'red':'grn'}">${left>0?fmt(left):'Cleared ✓'}</span></div>${d.note?`<div class="mu">${esc(d.note)}</div>`:''}
- <div class="act">${left>0?`<button class="s" onclick="addPay('debt','${d.id}')">+ Payment</button>`:''}<button class="s" onclick="openF('debt','${d.id}')">Edit</button><button class="s dl" onclick="del('debt','${d.id}')">Delete</button></div></div>`}).join('')||'<p class="mu">None.</p>')+'</details>'};
- return bar()+`<div class="r"><button class="b" onclick="openF('debt')">+ Add debt</button><button class="b" onclick="openB('debt')">+ Add several</button></div>`+blk('owe','I owe others')+blk('owed','Others owe me');
+ const A=D.debt.filter(inW),left=d=>n(d.amt)-n(d.paid);
+ const card=(d,k)=>{const l=left(d);return `<div class="c"><div class="row"><b>${esc(d.person)}</b><b>${fmt(d.amt)}</b></div>
+ <div class="mu">${d.due?'due '+esc(d.due):''}</div><div>${k==='owe'?'I have paid':'They have paid me'}: ${fmt(d.paid)} · ${k==='owe'?'Still to pay':'Still owes me'}: <span class="${l>0&&k==='owe'?'red':'grn'}">${l>0?fmt(l):'Cleared ✓'}</span></div>${d.note?`<div class="mu">${esc(d.note)}</div>`:''}
+ <div class="act">${l>0?`<button class="s" onclick="addPay('debt','${d.id}')">${k==='owe'?'+ I paid':'+ They paid'}</button>`:''}<button class="s" onclick="openF('debt','${d.id}')">Edit</button><button class="s dl" onclick="del('debt','${d.id}')">Delete</button></div></div>`};
+ const blk=(k,title,empty)=>{const L=A.filter(d=>d.kind===k),by={};
+  L.forEach(d=>{const p=(d.person||'').trim()||'Unknown',key=p.toLowerCase();(by[key]=by[key]||{p,L:[]}).L.push(d)});
+  const G=Object.values(by).sort((x,y)=>sum(y.L,left)-sum(x.L,left));
+  return `<details class="fold" open${fk('debt',k)}><summary>${title} · ${G.length} ${G.length===1?'person':'people'} <span style="margin-left:auto">${fmt(sum(L,left))}</span></summary>`+
+   (G.map(g=>(g.L.length>1?`<div class="row" style="padding:6px 2px"><b>${esc(g.p)} · total</b><b class="${k==='owe'?'red':'grn'}">${fmt(sum(g.L,left))}</b></div>`:'')+g.L.map(d=>card(d,k)).join('')).join('')||`<p class="mu">${empty}</p>`)+'</details>'};
+ const owedT=sum(A.filter(d=>d.kind==='owed'),left),oweT=sum(A.filter(d=>d.kind==='owe'),left);
+ return bar()+`<div class="g"><div>Who owes me<b class="grn">${fmt(owedT)}</b></div><div>Who I owe<b class="red">${fmt(oweT)}</b></div></div>`+
+  `<div class="r"><button class="b" onclick="openF('debt')">+ Add debt</button><button class="b" onclick="openB('debt')">+ Add several</button></div>`+
+  blk('owed','Who owes me','Nobody owes you right now.')+blk('owe','Who I owe','You owe nobody right now.');
 }
 function recFromPlan(k,id){const b=D[k].find(x=>x.id===id);if(!b)return;const left=n(b.amt)-doneOn(k,b),X=k==='xin';openF(X?'inc':'exp',null,{[X?'src':'item']:b.item,who:b.who,amt:left>0?left:n(b.amt)})}
 function receiveExpected(id){const b=D.xin.find(x=>x.id===id);if(!b)return;const left=Math.max(0,n(b.amt)-doneOn('xin',b));if(!left)return;D.inc.push({id:uid(),date:today(),who:b.who,src:b.item,amt:left,paid:left,due:'',note:'Received from expected income'});if(b.rec!=='y')D.xin=D.xin.filter(x=>x.id!==id);save();go()}
@@ -272,7 +280,7 @@ function formView(){
   const v=val(k),f='f_'+k;let h;
   if(ty==='scope')h=`<select id="${f}">${`<option value="Personal" ${v!=='Business'?'selected':''}>Personal</option><option value="Business" ${v==='Business'?'selected':''}>Business</option>`}</select>`;
   else if(ty==='yn')h=`<select id="${f}"><option value="y" ${v==='y'?'selected':''}>Yes, every month</option><option value="n" ${v==='n'?'selected':''}>No, one time</option></select>`;
-  else if(ty==='kind')h=`<select id="${f}"><option value="owe" ${v==='owe'?'selected':''}>I owe someone</option><option value="owed" ${v==='owed'?'selected':''}>Someone owes me</option></select>`;
+  else if(ty==='kind')h=`<select id="${f}"><option value="owed" ${v==='owed'?'selected':''}>Someone owes me (Who owes me)</option><option value="owe" ${v==='owe'?'selected':''}>I owe someone (Who I owe)</option></select>`;
   else h=`<input id="${f}" ${t==='inc'&&k==='src'?'list="incomeSources"':''}${t==='exp'&&k==='cat'?'list="catList"':''} type="${ty}" ${ty==='number'?'inputmode="decimal" step="any"':''} value="${esc(v==null?'':v)}">`;
   return {k,h:`<label for="${f}">${l}</label>${h}`}}),'')+
  `<div class="r" style="margin-top:12px"><button class="b" onclick="saveF()">Save</button><button class="s" onclick="closeF()">Cancel</button></div></div>`;
@@ -290,7 +298,7 @@ function addRow(){syncB();S.f.rows.push({});go();scrollTo(0,document.body.scroll
 function bulkView(){
  const f=S.f,t=f.t,sh=f.sh,sel=(v,a)=>v===a?'selected':'';
  const who='';
- const top=(t==='debt'?`<label>Type (all rows)</label><select id="s_kind"><option value="owe" ${sel(sh.kind,'owe')}>I owe (loans I took)</option><option value="owed" ${sel(sh.kind,'owed')}>Others owe me</option></select>`:`<label>${t==='bud'||t==='xin'?'Starting date':'Date'} (all rows)</label><input id="s_date" type="date" value="${esc(sh.date)}">`)+who+
+ const top=(t==='debt'?`<label>Type (all rows)</label><select id="s_kind"><option value="owed" ${sel(sh.kind,'owed')}>Who owes me</option><option value="owe" ${sel(sh.kind,'owe')}>Who I owe</option></select>`:`<label>${t==='bud'||t==='xin'?'Starting date':'Date'} (all rows)</label><input id="s_date" type="date" value="${esc(sh.date)}">`)+who+
   '';
  return `<h2>Add several: ${TITLE[t]}</h2><div class="c">${top}</div>`+f.rows.map((r,i)=>{const F=BF[t],a=F[0];
   return `<div class="c"><b>#${i+1}</b><label>${a[1]}</label><input id="b${i}${a[0]}" value="${esc(r[a[0]]||'')}"><div class="r">`+F.slice(1).map(([k,l,ty])=>`<div><label>${l}</label>${ty==='yn'?`<select id="b${i}${k}"><option value="y" ${(r[k]||'y')==='y'?'selected':''}>Yes</option><option value="n" ${r[k]==='n'?'selected':''}>No</option></select>`:`<input id="b${i}${k}" type="${ty}" ${ty==='number'?'inputmode="decimal" step="any"':''} value="${esc(r[k]||'')}">`}</div>`).join('')+`</div></div>`}).join('')+
@@ -348,8 +356,8 @@ function more(){
  return bar(true)+helpFold()+`<p class="mu">Showing: ${S.m||'all months'}</p><div class="g"><div>Money received<b class="grn">${fmt(got)}</b></div><div>Money spent<b>${fmt(spent)}</b></div><div>Money left<b>${fmt(got-spent)}</b></div><div>Still to receive<b>${fmt(sum(I,r=>n(r.amt)-n(r.paid)))}</b></div><div>Bills not yet paid<b class="red">${fmt(sum(E,r=>n(r.amt)-n(r.paid)))}</b></div><div>Money I owe<b class="red">${fmt(sum(owe,bal))}</b></div></div>`+
  groupBlock('Where my money came from','inc',I,r=>r.src||'Unspecified',r=>n(r.amt),r=>r.src||'Unspecified','','')+
  groupBlock('Where my money went','exp',E,catOf,r=>n(r.amt),r=>r.item,'','')+
- groupBlock('People who owe me','debt',owed,r=>r.person||'Unknown',bal,due,'','')+
- groupBlock('People I owe','debt',owe,r=>r.person||'Unknown',bal,due,'','red')+`
+ groupBlock('Who owes me','debt',owed,r=>r.person||'Unknown',bal,due,'','')+
+ groupBlock('Who I owe','debt',owe,r=>r.person||'Unknown',bal,due,'','red')+`
  <h2>Currency</h2><div class="c"><input id="cur" value="${esc(D.cur)}" onchange="D.cur=this.value||'KSh';save();go()"></div>
  ${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
@@ -496,54 +504,82 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSoon(8
 setInterval(()=>{if(!document.hidden)syncSoon(100)},120000);
 if(gReady()&&gget('on')==='1'){loadGIS().catch(()=>{});syncSoon(400)}
 
-// ===== App lock: fingerprint / face / phone screen lock (WebAuthn, this device only) =====
-const LK='pflock_'+PH;
-let LOCKED=!!(()=>{try{return localStorage.getItem(LK)}catch(e){return null}})(),HID=0,LBUSY=false;
-const lget=()=>{try{return localStorage.getItem(LK)}catch(e){return null}};
+// ===== App lock: (1) fingerprint / face / device screen lock (WebAuthn) OR (2) a PIN or password made in the app =====
+const LK='pflock_'+PH,LP='pflockpin_'+PH;
+const lsr=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lget=()=>lsr(LK),pget=()=>lsr(LP),lon=()=>!!(lget()||pget());
+let LOCKED=lon(),HID=0,LBUSY=false;
 const b2s=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b)));
 const s2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function lockAvail(){try{return !!(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+// small password box (hides what you type)
+function askPin(msg){return new Promise(res=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px';
+ d.innerHTML='<div class="c" style="max-width:320px;width:100%"><p style="margin:0 0 8px">'+msg+'</p><input type="password" id="apin" autocomplete="off" style="width:100%;font-size:20px;text-align:center"><div class="r" style="margin-top:10px"><button class="b" id="apok">OK</button><button class="s" id="apno">Cancel</button></div></div>';
+ document.body.appendChild(d);const i=d.querySelector('#apin');i.focus();const fin=v=>{d.remove();res(v)};
+ d.querySelector('#apok').onclick=()=>fin(i.value);d.querySelector('#apno').onclick=()=>fin(null);i.onkeydown=e=>{if(e.key==='Enter')fin(i.value)}})}
+async function hashPin(pin,salt){
+ try{if(window.crypto&&crypto.subtle){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:s2b(salt),iterations:100000,hash:'SHA-256'},k,256);return 'p:'+b2s(b)}}catch(e){}
+ let h=5381;const t=salt+'|'+pin;for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i)+r)|0;return 'j:'+h}
+async function pinCheck(p){const s=pget();if(!s)return true;const i=s.indexOf('$');return(await hashPin(p,s.slice(0,i)))===s.slice(i+1)}
+async function pinOn(){
+ const a=await askPin('Choose a PIN or password for this device (at least 4 characters).');if(a==null)return;
+ if(a.length<4){alert('Too short. Use at least 4 characters.');return}
+ const b=await askPin('Type it again to confirm.');if(b==null)return;
+ if(a!==b){alert('The two did not match. Nothing was changed.');return}
+ const salt=b2s(crypto.getRandomValues(new Uint8Array(16)));
+ try{localStorage.setItem(LP,salt+'$'+await hashPin(a,salt));localStorage.removeItem(LK)}catch(e){alert('Could not save the lock on this device.');return}
+ alert('App lock is ON for this device. Next time, type your PIN or password to open the app.\n\nIf you forget it, tap “Can’t unlock?” and type your registered phone number.');go()}
 async function verifyUser(){
+ if(pget()){const v=await askPin('Type your PIN or password.');return v!=null&&await pinCheck(v)}
  const id=lget();if(!id)return true;
  try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:'public-key',id:s2b(id),transports:['internal']}],userVerification:'required',timeout:60000}});return true}
  catch(e){return false}}
 async function lockOn(){
- if(!await lockAvail()){alert('This device has no fingerprint, face or screen lock that the app can use. Set a screen lock in your phone or computer settings first, then try again.');return}
+ if(!await lockAvail()){if(confirm('This device has no fingerprint, face or screen lock that the app can use.\n\nUse a PIN or password made inside the app instead?'))pinOn();return}
  try{
   const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PREPFIX My Money Toolkit',id:location.hostname},
    user:{id:new TextEncoder().encode('pf-'+PH),name:PH,displayName:'My Money Toolkit '+PH},
    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
    authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
-  try{localStorage.setItem(LK,b2s(c.rawId))}catch(e){alert('Could not save the lock on this device.');return}
+  try{localStorage.setItem(LK,b2s(c.rawId));localStorage.removeItem(LP)}catch(e){alert('Could not save the lock on this device.');return}
   alert('App lock is ON for this device. Next time you open the app, use your fingerprint, face or screen lock.');go()
- }catch(e){alert('The lock was not turned on.')}
+ }catch(e){if(confirm('The device lock did not work.\n\nUse a PIN or password made inside the app instead?'))pinOn()}
 }
-async function lockOff(){if(!await verifyUser())return;try{localStorage.removeItem(LK)}catch(e){}go()}
+async function lockOff(){if(!await verifyUser())return;try{localStorage.removeItem(LK);localStorage.removeItem(LP)}catch(e){}go()}
 function lockReset(){
  const v=prompt('To remove the lock, type your registered phone number:');if(v==null)return;
- if(String(v).replace(/\D/g,'').slice(-9)===PH){try{localStorage.removeItem(LK)}catch(e){}unlocked()}else alert('That is not the registered number.')}
+ if(String(v).replace(/\D/g,'').slice(-9)===PH){try{localStorage.removeItem(LK);localStorage.removeItem(LP)}catch(e){}unlocked()}else alert('That is not the registered number.')}
 function unlocked(){LOCKED=false;const d=document.getElementById('lockscr');if(d)d.remove();render();syncSoon(300)}
 async function tryUnlock(){
- if(LBUSY)return;LBUSY=true;
- const ok=await verifyUser();LBUSY=false;
- if(ok)unlocked();else{const m=document.getElementById('lkm');if(m)m.textContent='Could not unlock. Tap Unlock to try again.'}}
+ if(LBUSY)return;LBUSY=true;let ok=false;const pm=!!pget();
+ if(pm){const i=document.getElementById('lkp');ok=!!i&&await pinCheck(i.value);if(!ok&&i)i.value=''}
+ else ok=await verifyUser();
+ LBUSY=false;
+ if(ok)unlocked();else{const m=document.getElementById('lkm');if(m)m.textContent=pm?'Wrong PIN or password. Try again.':'Could not unlock. Tap Unlock to try again.'}}
 function showLock(auto){
- let d=document.getElementById('lockscr');
+ let d=document.getElementById('lockscr');const pm=!!pget();
  if(!d){d=document.createElement('div');d.id='lockscr';
   d.style.cssText='position:fixed;inset:0;z-index:9998;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center';
-  d.innerHTML='<img src="./logo-256.png" alt="" style="width:100px;height:100px;border-radius:50%;background:#fff;object-fit:contain"><h2 style="margin:12px 0 4px;background:none;border:0;font-size:20px;letter-spacing:1px">MY MONEY TOOLKIT</h2><p class="mu" style="font-size:14px">Locked. Use your fingerprint, face or phone screen lock to open.</p><button class="b" id="lkb" style="width:100%;max-width:300px;font-size:16px">Unlock</button><p class="mu" id="lkm" style="min-height:18px"></p><button class="s" id="lkr">Can’t unlock?</button>';
-  document.body.appendChild(d);document.getElementById('lkb').onclick=tryUnlock;document.getElementById('lkr').onclick=lockReset}
- if(auto)tryUnlock()}
-function lockCard(){const on=!!lget();
- return '<h2>App lock</h2><div class="c"><p class="mu">Open the app only with your fingerprint, face or phone screen lock (PIN, pattern or password). It is set on each device separately.</p>'+(on?'<p><b class="grn">✓ Lock is ON for this device</b></p><button class="s dl" onclick="lockOff()">Turn off lock</button>':'<button class="b" onclick="lockOn()">Turn on app lock</button>')+'</div>'}
+  d.innerHTML='<img src="./logo-256.png" alt="" style="width:100px;height:100px;border-radius:50%;background:#fff;object-fit:contain"><h2 style="margin:12px 0 4px;background:none;border:0;font-size:20px;letter-spacing:1px">MY MONEY TOOLKIT</h2>'+
+   (pm?'<p class="mu" style="font-size:14px">Locked. Type your PIN or password to open.</p><input type="password" id="lkp" autocomplete="off" style="width:100%;max-width:300px;font-size:22px;text-align:center;margin-bottom:10px">'
+      :'<p class="mu" style="font-size:14px">Locked. Use your fingerprint, face or device screen lock to open.</p>')+
+   '<button class="b" id="lkb" style="width:100%;max-width:300px;font-size:16px">Unlock</button><p class="mu" id="lkm" style="min-height:18px"></p><button class="s" id="lkr">Can’t unlock?</button>';
+  document.body.appendChild(d);document.getElementById('lkb').onclick=tryUnlock;document.getElementById('lkr').onclick=lockReset;
+  const i=document.getElementById('lkp');if(i)i.onkeydown=e=>{if(e.key==='Enter')tryUnlock()}}
+ if(pm){const i=document.getElementById('lkp');if(i)i.focus()}else if(auto)tryUnlock()}
+function lockCard(){const on=lon(),pm=!!pget();
+ return '<h2>App lock</h2><div class="c"><p class="mu">Keep your records private. Open the app only with your fingerprint, face or device screen lock, or with a PIN or password you choose here. It is set on each phone or computer separately.</p>'+
+ (on?'<p><b class="grn">✓ Lock is ON for this device'+(pm?' (PIN / password)':' (fingerprint / face / screen lock)')+'</b></p><div class="r"><button class="s" onclick="pinOn()">'+(pm?'Change PIN / password':'Use a PIN / password instead')+'</button><button class="s dl" onclick="lockOff()">Turn off lock</button></div>'
+  :'<div class="r"><button class="b" onclick="lockOn()">Use fingerprint / face / screen lock</button><button class="b" onclick="pinOn()">Use a PIN or password</button></div>')+'</div>'}
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){HID=Date.now()}
- else if(lget()&&HID&&Date.now()-HID>60000&&!LOCKED){LOCKED=true;showLock(true)}});
+ else if(lon()&&HID&&Date.now()-HID>60000&&!LOCKED){LOCKED=true;showLock(true)}});
 if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=18',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=19',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 </script>
 <script>
