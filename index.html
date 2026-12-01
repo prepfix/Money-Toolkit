@@ -247,7 +247,7 @@ function render(){if(LOCKED)return;
  $('#v').className=S.f?'frm':'vw';
  const NI={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',inc:'<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',exp:'<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>',bud:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',debt:'<path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/>',more:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
  $('#nv').innerHTML=TABS.map(t=>`<button class="${S.v===t[0]?'on':''}" onclick="S.v='${t[0]}';S.f=null;go();scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true">${NI[t[0]]||''}</svg><span>${t[1]}</span></button>`).join('');
- $('#v').innerHTML=S.f?formView():({home,inc:()=>bar(1)+list('inc',1)+'<details class="fold"'+fk('xin')+'><summary><span>Expected income (not yet received)</span><b>'+fmt(sum(D.xin.filter(inW).filter(budIn),b=>n(b.amt)))+'</b></summary>'+bud('xin',1)+'</details>',exp:()=>list('exp'),bud,debt,more})[S.v]();
+ $('#v').innerHTML=S.f?formView():({home,inc:()=>bar(1)+list('inc',1),exp:()=>list('exp'),bud,debt,more})[S.v]();
  $('#v').querySelectorAll('details[data-k]').forEach(d=>{const k=S.v+'|'+d.dataset.k;if(OPEN.has(k))d.open=OPEN.get(k)});
 }
 $('#v').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.k){const k=S.v+'|'+d.dataset.k;OPEN.set(k,d.open)}},true);
@@ -272,9 +272,7 @@ function coach(){
  if(pend>0)P.push(`<b>Follow up:</b> ${fmt(pend)} is still to come to you. Do not spend it before it arrives.`);
  if(!D.bud.length)P.push(`<b>Plan:</b> open <b>Plan</b> and add what you expect to spend each month, so you decide where your money goes before you spend it.`);
  if(srcs.length===1&&st>0)P.push(`<b>One source:</b> all your income comes from "${esc(srcs[0][0])}". A second source keeps you safer.`);
- return `<div class="c"><b>This month: what I earn and where it goes</b><div class="g" style="grid-template-columns:repeat(3,1fr)"><div>Received<b class="grn">${fmt(got)}</b></div><div>Spent<b>${fmt(out)}</b></div><div>Kept<b class="${kept<0?'amb':'grn'}">${fmt(kept)}</b></div></div></div>`+
- (P.length?`<details class="fold" open${fk('steps')}><summary><span>What to do next · ${P.length}</span></summary><div class="fold-body">${P.map(x=>`<div class="c">${x}</div>`).join('')}</div></details>`:'')+
- `<details class="fold"${fk('srcs')}><summary><span>Where my money comes from · ${srcs.length}</span><b>${fmt(st)}</b></summary>${srcs.map(([k,v])=>`<div class="c" onclick="sourceGo('${encodeURIComponent(k)}')" style="cursor:pointer"><div class="row"><span>${esc(k)}</span><b class="grn">${fmt(v)} · ${st?pc(v/st):0}%</b></div><div class="bar"><i style="width:${st?v/st*100:0}%"></i></div></div>`).join('')||'<p class="mu">Nothing received yet.</p>'}</details>`}
+ return `<div class="c"><b>This month: what I earn and where it goes</b><div class="g" style="grid-template-columns:repeat(3,1fr)"><div>Received<b class="grn">${fmt(got)}</b></div><div>Spent<b>${fmt(out)}</b></div><div>Kept<b class="${kept<0?'amb':'grn'}">${fmt(kept)}</b></div></div></div>`}
 function dash(){
  const I=D.inc.filter(r=>inW(r)&&inM(r)),E=D.exp.filter(r=>inW(r)&&inM(r)),Dt=D.debt.filter(inW),B=D.bud.filter(budIn),XI=D.xin.filter(budIn);
  const got=sum(I,r=>n(r.paid)),pend=sum(I,r=>n(r.amt)-n(r.paid)),spent=sum(E,r=>n(r.amt)),paid=sum(E,r=>n(r.paid)),cred=spent-paid;
@@ -293,17 +291,9 @@ function dash(){
  const rec=[...XI.filter(b=>b.rec==='y').map(b=>({b,x:1})),...B.filter(b=>b.rec==='y').map(b=>({b}))];
  const head=bar(1)+quoteCard()+startCard()+homeTop()+`<p class="mu">Showing ${S.m?esc(S.m):'all time'}. Clear the month box to see all time.</p>
  <div class="tot" onclick="dashGo('inc')" style="cursor:pointer"><span>Money in hand</span><b class="${cash<0?'amb':''}">${fmt(cash)}</b></div>`;
- const det=`${coach()}<details class="fold"${fk('in')}><summary><span>Coming in</span><b>${fmt(comeIn)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Pending from income<b>${fmt(pend)}</b></div><div class="tile" onclick="dashGo('inc')">Expected, not yet recorded<b>${fmt(xnew)}</b></div><div class="tile" onclick="dashGo('debt')">Who owes me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('inc')">Total coming in<b class="grn">${fmt(comeIn)}</b></div></div></details>
- <details class="fold"${fk('out')}><summary><span>Going out</span><b>${fmt(goOut)}</b></summary><div class="g"><div class="tile" onclick="dashGo('exp')">Credit to pay<b class="red">${fmt(cred)}</b></div><div class="tile" onclick="dashGo('debt')">Who I owe<b class="red">${fmt(owe)}</b></div><div class="tile" onclick="dashGo('bud')">Budget still to spend<b>${fmt(bleft)}</b></div><div class="tile" onclick="dashGo('exp')">Total going out<b>${fmt(goOut)}</b></div></div></details>
- <details class="fold"${fk('far')}><summary><span>So far (received)</span><b>${fmt(got)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Received<b class="grn">${fmt(got)}</b></div><div class="tile" onclick="dashGo('inc')">Left after spending<b>${fmt(cash)}</b></div><div class="tile" onclick="dashGo('exp')">Expenses spent<b>${fmt(spent)}</b></div><div class="tile" onclick="dashGo('exp')">Expenses paid<b>${fmt(paid)}</b></div></div></details>
- ${gapBox()}<details class="fold"${fk('plan')}><summary><span>Plan for ${esc(curM())} (income − budget)</span><b>${fmt(xe-bt)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Expected income<b>${fmt(xe)}</b></div><div class="tile" onclick="dashGo('inc')">Received from expected<b class="grn">${fmt(xr)}</b></div><div class="tile" onclick="dashGo('bud')">Budget (to spend)<b>${fmt(bt)}</b></div><div>Expected − budget<b class="${xe-bt<0?'amb':'grn'}">${fmt(xe-bt)}</b></div></div></details>
- <details class="fold"${fk('cats')}><summary><span>Where my money is going · ${cats.length}</span><b>${fmt(ct)}</b></summary>${cats.map(([k,v])=>`<div class="c" onclick="categoryGo('${encodeURIComponent(k)}')" style="cursor:pointer"><div class="row"><span>${esc(k)}</span><b>${fmt(v)} · ${ct?Math.round(v/ct*100):0}%</b></div><div class="bar"><i style="background:var(--gd);width:${ct?v/ct*100:0}%"></i></div></div>`).join('')||'<p class="mu">No spending recorded yet.</p>'}</details>
- <details class="fold"${fk('up')}><summary>Coming up (dates) · ${up.length} items</summary>${up.map(u=>`<div class="c"><div class="row"><span>${esc(u.t)}<br><span class="mu">${esc(u.d)} ${u.d<today()?'<b class="red">Overdue</b>':''}</span></span><b class="${u.i?'grn':'red'}">${fmt(u.a)}</b></div><div class="act"><button class="s" onclick="openF('${u.k}','${u.id}')">Edit</button><button class="s dl" onclick="del('${u.k}','${u.id}')">Delete</button></div></div>`).join('')||'<p class="mu">No due dates set yet.</p>'}</details>
- <details class="fold"${fk('rec')}><summary>Monthly recurring (${esc(curM())}) · ${rec.length} items</summary>${rec.length?rec.map(({b,x})=>{const s=doneOn(x?'xin':'bud',b),ok=s>=n(b.amt);const k=x?'xin':'bud';return `<div class="c"><div class="row"><span>${esc(b.item)} ${tag(x?'Income':'Expense')} </span><b class="${ok?'grn':''}">${ok?'Done ✓':fmt(n(b.amt)-s)+(x?' to come':' due')}</b></div><div class="act"><button class="s" onclick="openF('${k}','${b.id}')">Edit</button><button class="s dl" onclick="del('${k}','${b.id}')">Delete</button></div></div>`}).join(''):'<p class="mu">No monthly items yet. Add them in Income or Budget.</p>'}</details>`;
+ const det=`${coach()}${gapBox()}`;
  const exp=` <div class="tot" onclick="dashGo('home')" style="cursor:pointer"><span>Expected balance<br><span class="mu">once all comes in and goes out</span></span><b class="${proj<0?'amb':''}">${fmt(proj)}</b></div>`;
- const tiles=`<div class="g"><div class="tile" onclick="dashGo('inc')">Received<b class="grn">${fmt(got)}</b></div><div class="tile" onclick="dashGo('exp')">Spent<b class="red">${fmt(spent)}</b></div><div class="tile" onclick="dashGo('inc')">Still to come in<b class="grn">${fmt(comeIn)}</b></div><div class="tile" onclick="dashGo('exp')">Still to go out<b class="red">${fmt(goOut)}</b></div><div class="tile" onclick="dashGo('debt')">Who owes me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('debt')">Who I owe<b class="red">${fmt(owe)}</b></div></div>
- <h2>What you have added</h2><div class="g"><div class="tile" onclick="dashGo('inc')">Money In<b>${D.inc.filter(inW).length}</b></div><div class="tile" onclick="dashGo('exp')">Money Out<b>${D.exp.filter(inW).length}</b></div><div class="tile" onclick="dashGo('bud')">Plan items<b>${D.bud.filter(inW).length+D.xin.filter(inW).length}</b></div><div class="tile" onclick="dashGo('debt')">Debts<b>${Dt.length}</b></div></div>
- <p><button class="s" onclick="dashGo('more')">See the full details in Reports</button></p>`;
+ const tiles=`<div class="g"><div class="tile" onclick="dashGo('inc')">Received<b class="grn">${fmt(got)}</b></div><div class="tile" onclick="dashGo('exp')">Spent<b class="red">${fmt(spent)}</b></div><div class="tile" onclick="dashGo('inc')">Still to come in<b class="grn">${fmt(comeIn)}</b></div><div class="tile" onclick="dashGo('exp')">Still to go out<b class="red">${fmt(goOut)}</b></div><div class="tile" onclick="dashGo('debt')">Who owes me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('debt')">Who I owe<b class="red">${fmt(owe)}</b></div></div>`;
  return {sum:head+exp+tiles,det};
 }
 function home(){return dash().sum}
@@ -318,14 +308,13 @@ function list(t,nb){
  const lbl=t==='inc'?['Received','Pending']:['Paid','On credit'];
  const fd=(k,title,rs,body,open,cls)=>`<details class="${cls}"${fk(...k)}${open?' open':''}><summary><span>${title}</span><b>${T(rs)}</b></summary>${body}</details>`;
  const group=(arr,kf)=>Object.entries(arr.reduce((o,r)=>{const k=kf(r);(o[k]=o[k]||[]).push(r);return o},{}));
- const by=S.grp==='key'?'key':'date',cards=L=>L.map(r=>recCard(t,r)).join('');
+ const by='date',cards=L=>L.map(r=>recCard(t,r)).join('');
  let body;
  if(!A.length)body='<p class="mu">Nothing recorded for this selection.</p>';
  else if(by==='key')body=group(A,r=>t==='inc'?(r.src||'Unspecified'):catOf(r)).sort((a,b)=>sum(b[1],r=>n(r.amt))-sum(a[1],r=>n(r.amt))).map(([k,L])=>fd(['g',k],`${esc(k)} · ${L.length}`,L,cards(L),false,'fold sub')).join('');
  else body=group(A,r=>r.date?r.date.slice(0,4):'Undated').sort((a,b)=>b[0].localeCompare(a[0])).map(([y,YR],yi)=>fd(['y',y],`${esc(y)} · ${YR.length} records`,YR,group(YR,r=>(r.date||'Undated').slice(0,7)).sort((a,b)=>b[0].localeCompare(a[0])).map(([m,MR],mi)=>fd(['m',m],`${esc(ml(m))} · ${MR.length}`,MR,cards(MR),yi===0&&mi===0,'fold sub')).join(''),yi===0,'fold')).join('');
  return (nb?'':bar(1))+`<div class="tot"><span>${t==='inc'?'Total income':'Total spent'}</span><b>${fmt(tot)}</b></div><p class="mu" style="margin:0 0 6px">${lbl[0]} ${fmt(pd)} · ${lbl[1]} ${fmt(tot-pd)}</p>`+
- `${t==='exp'&&S.cat?`<p class="mu">Category: ${esc(S.cat)} <button class="s" onclick="S.cat='';go()">Clear</button></p>`:''}${t==='inc'&&S.src?`<p class="mu">Source: ${esc(S.src)} <button class="s" onclick="S.src='';go()">Clear</button></p>`:''}<div class="r"><button class="b" onclick="openF('${t}')">+ Add ${TITLE[t]}</button><button class="s" onclick="openB('${t}')">+ Add several</button></div>`+
-  `<div class="r"><button class="${by==='date'?'b':'s'}" onclick="S.grp='date';go()">By date</button><button class="${by==='key'?'b':'s'}" onclick="S.grp='key';go()">By ${t==='inc'?'source':'category'}</button></div>`+body}
+ `${t==='exp'&&S.cat?`<p class="mu">Category: ${esc(S.cat)} <button class="s" onclick="S.cat='';go()">Clear</button></p>`:''}${t==='inc'&&S.src?`<p class="mu">Source: ${esc(S.src)} <button class="s" onclick="S.src='';go()">Clear</button></p>`:''}<div class="r"><button class="b" onclick="openF('${t}')">+ Add one</button><button class="s" onclick="openB('${t}')">+ Add several</button></div>`+body}
 const doneOn=(k,b)=>k==='xin'?sum(D.inc.filter(e=>(e.date||'').slice(0,7)===curM()&&(e.src||'').trim().toLowerCase()===(b.item||'').trim().toLowerCase()),e=>n(e.paid)):spentOn(b);
 function gap(){const B=D.bud.filter(budIn),XI=D.xin.filter(budIn),m=curM(),I=D.inc.filter(r=>(r.date||'').slice(0,7)===m);
  const xrec=b=>sum(I.filter(e=>(e.src||'').trim().toLowerCase()===(b.item||'').trim().toLowerCase()),e=>n(e.amt));
@@ -357,9 +346,9 @@ function debt(){
   return `<details class="fold" open${fk('debt',k)}><summary>${title} · ${G.length} ${G.length===1?'person':'people'} <span style="margin-left:auto">${fmt(sum(L,left))}</span></summary>`+
    (G.map(g=>(g.L.length>1?`<div class="row" style="padding:6px 2px"><b>${esc(g.p)} · total</b><b class="${k==='owe'?'red':'grn'}">${fmt(sum(g.L,left))}</b></div>`+(k==='owed'&&sum(g.L,left)>0?`<div class="act" style="margin:0 0 6px"><button class="s wa" onclick="remind('${g.L.find(x=>left(x)>0).id}',1)">WhatsApp reminder for the total</button></div>`:''):'')+g.L.map(d=>card(d,k)).join('')).join('')||`<p class="mu">${empty}</p>`)+'</details>'};
  const owedT=sum(A.filter(d=>d.kind==='owed'),left),oweT=sum(A.filter(d=>d.kind==='owe'),left);
- return bar()+`<div class="g"><div>Who owes me<b class="grn">${fmt(owedT)}</b></div><div>Who I owe<b class="red">${fmt(oweT)}</b></div></div>`+
-  `<div class="r"><button class="b" onclick="openF('debt')">+ Add debt</button><button class="b" onclick="openB('debt')">+ Add several</button></div>`+
-  blk('owed','Who owes me','Nobody owes you right now.')+blk('owe','Who I owe','You owe nobody right now.');
+ const L=A.slice().sort((a,b)=>left(b)-left(a));
+ return bar()+`<div class="r"><button class="b" onclick="openF('debt')">+ Add debt</button><button class="b" onclick="openB('debt')">+ Add several</button></div>`+
+  (L.length?L.map(d=>card(d,d.kind)).join(''):'<p class="mu">No debts recorded yet.</p>');
 }
 function recFromPlan(k,id){const b=D[k].find(x=>x.id===id);if(!b)return;const left=n(b.amt)-doneOn(k,b),X=k==='xin';openF(X?'inc':'exp',null,{[X?'src':'item']:b.item,who:b.who,amt:left>0?left:n(b.amt)})}
 function receiveExpected(id){const b=D.xin.find(x=>x.id===id);if(!b)return;const left=Math.max(0,n(b.amt)-doneOn('xin',b));if(!left)return;D.inc.push({id:uid(),date:today(),who:b.who,src:b.item,amt:left,paid:left,due:'',note:'Received from expected income'});if(b.rec!=='y')D.xin=D.xin.filter(x=>x.id!==id);save();go()}
@@ -469,11 +458,7 @@ function more(){
  const I=D.inc.filter(inM),E=D.exp.filter(inM),Q=D.debt.filter(r=>!S.m||(r.due||'').slice(0,7)===S.m);
  const got=sum(I,r=>n(r.paid)),spent=sum(E,r=>n(r.paid)),bal=r=>Math.max(0,n(r.amt)-n(r.paid));
  const owed=Q.filter(r=>r.kind==='owed'&&bal(r)>0),owe=Q.filter(r=>r.kind==='owe'&&bal(r)>0),due=r=>r.due?'Due '+r.due:'No due date';
- return bar(true)+`<p class="mu">Showing: ${S.m||'all months'}</p><div class="g"><div>Money received<b class="grn">${fmt(got)}</b></div><div>Money spent<b>${fmt(spent)}</b></div><div>Money left<b>${fmt(got-spent)}</b></div><div>Still to receive<b>${fmt(sum(I,r=>n(r.amt)-n(r.paid)))}</b></div><div>Bills not yet paid<b class="red">${fmt(sum(E,r=>n(r.amt)-n(r.paid)))}</b></div><div>Money I owe<b class="red">${fmt(sum(owe,bal))}</b></div></div><h2>Money details</h2>`+dash().det+helpFold()+
- groupBlock('Where my money came from','inc',I,r=>r.src||'Unspecified',r=>n(r.amt),r=>r.src||'Unspecified','','')+
- groupBlock('Where my money went','exp',E,catOf,r=>n(r.amt),r=>r.item,'','')+
- groupBlock('Who owes me','debt',owed,r=>r.person||'Unknown',bal,due,'','')+
- groupBlock('Who I owe','debt',owe,r=>r.person||'Unknown',bal,due,'','red')+`
+ return bar(true)+`<p class="mu">Showing: ${S.m||'all months'}</p><div class="g"><div>Money received<b class="grn">${fmt(got)}</b></div><div>Money spent<b>${fmt(spent)}</b></div><div>Money left<b>${fmt(got-spent)}</b></div><div>Still to receive<b>${fmt(sum(I,r=>n(r.amt)-n(r.paid)))}</b></div><div>Bills not yet paid<b class="red">${fmt(sum(E,r=>n(r.amt)-n(r.paid)))}</b></div><div>Money I owe<b class="red">${fmt(sum(owe,bal))}</b></div></div><h2>Money details</h2>`+dash().det+helpFold()+`
  <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Shown on every amount in the app. Changing it does not convert your amounts, it only changes the sign.</p></div>
  ${subCard()}${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
@@ -487,7 +472,7 @@ function wrapF(t,L,extra){const a=L.filter(x=>ESS[t].includes(x.k)).map(x=>x.h).
 function backup(){D.lastBackup=Date.now();save();dl('PREPFIX-money-backup-'+today()+'.json',JSON.stringify(D,null,2),'application/json');go()}
 function homeTop(){return syncBanner()+homeTop0()}
 function homeTop0(){const has=['inc','exp','bud','xin','debt'].some(t=>D[t].length),old=D.lastBackup?(Date.now()-D.lastBackup)/864e5:999;
- return curCard()+`<div class="r"><button class="b" onclick="openF('inc')">+ Money received</button><button class="b" onclick="openF('exp')">+ Money spent</button></div>`+
+ return curCard()+
  
  (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Your last backup is ${D.lastBackup?'more than 2 weeks old':'not done yet'}. Save one now so you never lose your records.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
 function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Plan</b>: set what you expect to spend each month, or tick “repeats every month”.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>Reminder</b>: on Debts, tap <b>WhatsApp reminder</b> under someone who owes you. Write your own message, then send.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
@@ -501,7 +486,7 @@ const gget=k=>{try{return localStorage.getItem(KS+k)}catch(e){return null}};
 const gset=(k,v)=>{try{if(v==null)localStorage.removeItem(KS+k);else localStorage.setItem(KS+k,String(v))}catch(e){}};
 const gReady=()=>GCID.indexOf('PASTE_')!==0;
 let GFID=null,GREM=null,GT=null,GTX=0,GTC=null,GBUSY=false,GQ=false,GTIMER=null,GTAP=false,GSTAT=gget('on')==='1'?'idle':'off';
-const STXT={idle:'Google sync is on',ok:'✓ Saved to Google',busy:'Syncing…',offline:'Waiting for internet',auth:'Tap Sync now to reconnect Google',err:'Could not sync, will retry',off:''};
+const STXT={idle:'Google connected. Tap Sync now to save',ok:'✓ Saved to Google',busy:'Syncing…',offline:'No internet. Tap Sync now when online',auth:'Tap Sync now to reconnect Google',err:'Could not sync. Tap Sync now to try again',off:''};
 const lastTxt=()=>{const l=+gget('last')||0;return l?'Last synced: '+new Date(l).toLocaleString():'Not synced yet'};
 function gstat(s){GSTAT=s;document.querySelectorAll('.gst').forEach(e=>{e.textContent=STXT[s]||''});document.querySelectorAll('.gls').forEach(e=>{e.textContent=lastTxt()})}
 
@@ -527,6 +512,7 @@ function loadGIS(){return new Promise((res,rej)=>{
  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})}
 async function getToken(interactive,pick){
  if(!pick&&GT&&Date.now()<GTX-300000)return GT;
+ if(!interactive&&!pick)throw new Error('auth');   // never open any Google page on its own: only when the user taps
  await loadGIS();
  const hint=pick?'':(gget('email')||'');
  const ask=(prompt,h)=>new Promise((res,rej)=>{
@@ -537,8 +523,8 @@ async function getToken(interactive,pick){
   try{GTC.requestAccessToken(o)}catch(e){rej(new Error('auth'))}});
  let tk;
  if(pick)tk=await ask('select_account');
- else if(hint){try{tk=await ask('none',hint)}catch(e){if(!interactive)throw e;tk=await ask('',hint)}}
- else tk=await ask(interactive?'':'none');
+ else if(hint)tk=await ask('',hint);
+ else tk=await ask('');
  if(pick||!gget('email'))rememberEmail(tk);
  return tk}
 async function rememberEmail(tk){
@@ -587,7 +573,7 @@ async function syncNow(interactive,ex){
   let fid=GFID||await findFile(tk),remote=null;
   if(fid){try{remote=await readFile(tk,fid)}catch(e){if(String(e&&e.message)==='http404'){GFID=null;fid=await findFile(tk);remote=fid?await readFile(tk,fid):null}else throw e}}
   const formOpen=!!S.f;
-  if(formOpen&&!ex){syncSoon(6000);return}             // never change data on screen while a form is open
+  if(formOpen&&!ex&&!interactive){return}             // never change data on screen while a form is open
   const first=gget('init')!=='1';
   const hasL=TB.some(t=>D[t].length),hasR=!!remote&&TB.some(t=>(remote[t]||[]).length);
   if(first&&!hasL&&hasR&&remote.cur)D.cur=remote.cur;
@@ -608,12 +594,12 @@ async function syncNow(interactive,ex){
   const c=String(e&&e.message);
   if(c==='auth'){
    if(interactive&&gget('init')!=='1'){gset('on',null);gstat('off');go()}
-   else{gstat('auth');if(!interactive)armTap()}
+   else{gstat('auth')}
   }else if(c==='net'||e instanceof TypeError)gstat('offline');
   else gstat('err');
  }finally{GBUSY=false;if(GQ){GQ=false;syncSoon(1500)}}
 }
-function syncSoon(ms){if(!gReady()||gget('on')!=='1')return;clearTimeout(GTIMER);GTIMER=setTimeout(()=>syncNow(false),ms||4000)}
+function syncSoon(){}   // sync is manual only: nothing syncs by itself, only when the user taps Sync now
 function armTap(){if(GTAP)return;GTAP=true;const h=()=>{GTAP=false;document.removeEventListener('click',h,true);syncNow(true)};document.addEventListener('click',h,true)}
 function gOn(){if(!gReady())return;gset('on','1');GSTAT='idle';syncNow(true)}
 function gOff(){if(!confirm('Stop syncing with Google on this device? Your records stay on this device and the copy on Google is not deleted.'))return;
@@ -627,18 +613,16 @@ function syncBanner(){
  if(gget('on')==='1')return `<p class="mu" style="margin:4px 0">☁ <span class="gst">${esc(STXT[GSTAT]||'')}</span>${gget('email')?` · <span class="gem">${esc(gget('email'))}</span>`:''} <button class="s" style="padding:4px 10px;font-size:12px" onclick="syncNow(true)">Sync now</button></p>`;
  const has=TB.some(t=>D[t].length);
  if(has&&gget('dis')==='1')return '';
- return `<div class="c" style="border-color:var(--gd)"><b>${has?'Use this on your phone and computer':'New phone or computer?'}</b><p class="mu">${has?'Save your records in your Google account so they stay in step on every device where you open this app with the same number.':'Connect the Google account you used before to bring your records here.'}</p><div class="act"><button class="b" onclick="gOn()">Connect Google</button>${has?'<button class="s" onclick="gDis()">Not now</button>':''}</div></div>`}
+ return `<div class="c" style="border-color:var(--gd)"><b>${has?'Use this on your phone and computer':'New phone or computer?'}</b><p class="mu">${has?'Save your records in your Google account, and bring them to another phone or computer whenever you tap Sync now.':'Connect the Google account you used before to bring your records here.'}</p><div class="act"><button class="b" onclick="gOn()">Connect Google</button>${has?'<button class="s" onclick="gDis()">Not now</button>':''}</div></div>`}
 function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null)return '';
  const cls=d<=7?'x':d<=30?'w':'',dt=new Date(e).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
  return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · KSh 600 per year</p>${d<=30?`<div class="act"><a class="b" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${renewLink()}">Renew on WhatsApp</a></div>`:''}</div>`}
 function syncCard(){
  const h='<h2>Sync between phone &amp; computer</h2>';
  if(!gReady())return h+'<div class="c"><p class="mu">Not switched on yet. The app owner needs to add the Google Client ID (see SYNC-SETUP.md).</p></div>';
- if(gget('on')!=='1')return h+'<div class="c"><p class="mu">Keep your records in your own Google account (a hidden app folder only this app can open). Open the app on another phone or computer with the same number, connect the same Google account, and your records appear. Changes sync by themselves.</p><button class="b" onclick="gOn()">Connect Google account</button></div>';
- return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu">Google account: <b class="gem" style="color:var(--tx)">${esc(gget('email')||'remembered on this device')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Changes are saved to Google automatically while you use the app and when you leave it, as long as you are online. On a new device: sign in with your number, then connect the same Google account.</p><div class="act"><button class="b" onclick="syncNow(true)">Sync now</button><button class="s" onclick="changeAcct()">Change account</button><button class="s dl" onclick="gOff()">Disconnect</button></div></div>`}
+ if(gget('on')!=='1')return h+'<div class="c"><p class="mu">Keep your records in your own Google account (a hidden app folder only this app can open). Open the app on another phone or computer with the same number, connect the same Google account, and your records appear. Nothing is sent to Google until you tap Sync now.</p><button class="b" onclick="gOn()">Connect Google account</button></div>';
+ return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu">Google account: <b class="gem" style="color:var(--tx)">${esc(gget('email')||'remembered on this device')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Nothing syncs by itself. Tap Sync now when you want to save your latest records to Google or bring in changes from another device. On a new device: sign in with your number, then connect the same Google account.</p><div class="act"><button class="b" onclick="syncNow(true)">Sync now</button><button class="s" onclick="changeAcct()">Change account</button><button class="s dl" onclick="gOff()">Disconnect</button></div></div>`}
 
-addEventListener('online',()=>syncSoon(1000));
-addEventListener('focus',()=>syncSoon(800));
 // leaving the app (switching app, closing tab, locking phone): send unsaved changes to Google straight away
 function flushNow(){
  if(!gReady()||gget('on')!=='1')return;
@@ -652,10 +636,6 @@ function flushNow(){
     .then(r=>{if(r.ok){GREM=snapD;gset('last',Date.now())}else syncSoon(1500)}).catch(()=>syncSoon(1500))}catch(e){syncSoon(1500)}
   return}
  syncNow(false,true)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)flushNow();else syncSoon(800)});
-addEventListener('pagehide',flushNow);
-setInterval(()=>{if(!document.hidden)syncSoon(100)},30000);
-if(gReady()&&gget('on')==='1'){loadGIS().catch(()=>{});syncSoon(400)}
 
 // ===== App lock: (1) fingerprint / face / device screen lock (WebAuthn) OR (2) a PIN or password made in the app =====
 const LK='pflock_'+PH,LP='pflockpin_'+PH;
@@ -741,10 +721,10 @@ const tget=()=>{try{return localStorage.getItem(TOURK)}catch(e){return null}};
 const tset=()=>{try{localStorage.setItem(TOURK,'1')}catch(e){}};
 const TSLIDES=[
  ['👋','Welcome','Keep all your money in one place. It takes <b>3 simple steps</b>: <b>Track it</b>, <b>Plan it</b>, <b>Keep it</b>. This quick guide takes under a minute.'],
- ['📝','Track it','When you get paid, tap <b>+ Money received</b>. When you pay for something, tap <b>+ Money spent</b>. Only paid part of it? Type what you paid; the rest is saved as <b>credit</b> and you can pay it later.'],
+ ['📝','Track it','When you get paid, open <b>Money In</b> and tap <b>Add one</b>. When you pay for something, open <b>Money Out</b> and tap <b>Add one</b>. Only paid part of it? Type what you paid; the rest is saved as <b>credit</b> and you can pay it later.'],
  ['🗓️','Plan it','Open <b>Plan</b> and add what you expect to earn and spend. Mark things like rent as <b>every month</b>, so you never forget them.'],
  ['🤝','Debts','Open <b>Debts</b> to write down <b>who you owe</b> and <b>who owes you</b>. Add part payments as they come.'],
- ['🔒','Keep it','<b>Home</b> shows your balance and what to do next. In <b>Reports</b> you can save a backup, lock the app and connect Google so your records are safe. Tap <b>?</b> at the top any time to see this again.']];
+ ['🔒','Keep it','<b>Home</b> shows your balance. In <b>Reports</b> you can save a backup, lock the app and connect Google so your records are safe. Tap <b>?</b> at the top any time to see this again.']];
 function showTour(i){
  i=i||0;let t=document.getElementById('tour');if(!t){t=document.createElement('div');t.id='tour';document.body.appendChild(t)}
  const sl=TSLIDES[i],last=i===TSLIDES.length-1;
