@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MY MONEY TOOLKIT · Track it. Plan it. Keep it.</title>
-<meta name="description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. To install, contact Cyrus Ireri 0720872582.">
+<meta name="description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. KSh 600 per year. To buy, contact Cyrus Ireri 0720872582.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PREPFIX">
 <meta property="og:title" content="PREPFIX My Money Toolkit · Track it. Plan it. Keep it.">
-<meta property="og:description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. To install, contact Cyrus Ireri 0720872582.">
+<meta property="og:description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. KSh 600 per year. To buy, contact Cyrus Ireri 0720872582.">
 <meta property="og:url" content="https://prepfix.github.io/Money-Toolkit/">
 <meta property="og:image" content="https://prepfix.github.io/Money-Toolkit/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -19,87 +19,149 @@
 <meta name="theme-color" content="#0b5d3f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#0e1a15;--card:#162620;--tx:#eaf5ef;--mu:#9bb8a9;--ac:#12a06c;--ln:#3b5b4c;--sf:#1f352b;--rd:#ff8a7a;--gn:#4cd196;--gd:#f2b600;--am:#ffc233;color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:#f1f8f4;--card:#fff;--tx:#12261d;--mu:#587566;--ac:#0b7a52;--ln:#9cbcab;--sf:#e4f1ea;--rd:#c0392b;--gn:#0f7a52;--am:#b36b00;color-scheme:light}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Arial,Helvetica,sans-serif;padding:env(safe-area-inset-top,0) 0 calc(120px + env(safe-area-inset-bottom,0))}
-header{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:12px;padding:10px 14px;color:#fff;background:linear-gradient(135deg,#073d29,#12a06c);border-bottom:3px solid var(--gd)}
-header h1{margin:0;font-size:20px;letter-spacing:2px;line-height:1.15}.lg{width:62px;height:62px;flex:0 0 62px;border-radius:50%;object-fit:contain;background:#fff;filter:drop-shadow(0 0 5px #ffe36b) drop-shadow(0 0 11px #ffd000);animation:softGlow 3.5s ease-in-out infinite alternate}@keyframes softGlow{from{filter:drop-shadow(0 0 3px #ffe36b) drop-shadow(0 0 7px #ffd000)}to{filter:drop-shadow(0 0 7px #fff2a6) drop-shadow(0 0 16px #ffc400)}}header small{color:#ffe08a;font-weight:600;font-size:12px}
-main{padding:8px 12px;max-width:820px;margin:auto}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0));background:var(--card);border-top:3px solid var(--gd)}
-nav button{flex:1;border:2px solid var(--ln);border-radius:9px;background:var(--card);color:var(--tx);padding:9px 0;font-size:12px;font-weight:600}
-nav button.on{background:var(--ac);color:#fff;border-color:var(--gd)}
-.c{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;margin:8px 0}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:6px;overflow:hidden;margin:8px 0}
-.g div{background:var(--card);padding:8px;text-align:center;font-size:12px;color:var(--mu)}.g b{display:block;font-size:16px;color:var(--tx)}
-input,select{width:100%;padding:10px;border:1px solid var(--ln);border-radius:6px;background:var(--card);color:var(--tx);font:inherit;margin:3px 0}
-label{display:block;font-size:12px;color:var(--mu);margin-top:6px}
-.r{display:flex;gap:8px}.r>*{flex:1}
-button.b{background:var(--ac);color:#fff;border:1px solid var(--ac);box-shadow:0 2px 0 var(--gd);border-radius:6px;padding:10px 14px;font:inherit;font-weight:700}
-button.s{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;margin:6px 4px 0 0}
-.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.act button.s{margin:0}.act .dl{margin-left:auto;color:var(--rd);border-color:var(--rd)}
-.row{display:flex;justify-content:space-between;gap:8px}.row b{overflow-wrap:anywhere}
-.mu{color:var(--mu);font-size:12px}.red{color:var(--rd)}.amb{color:var(--am)}.g b{overflow-wrap:anywhere}.grn{color:var(--gn)}
-.t{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--ln);white-space:nowrap;color:var(--mu)}
-.bar{height:8px;background:var(--sf);border-radius:4px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.bar i.over{background:var(--am)}
-.tile{cursor:pointer;border:0;color:var(--mu);font:inherit}.tile:active{filter:brightness(1.2)}details.fold{background:transparent;border:0;border-radius:0;margin:12px 0;padding:0}details.fold>summary{cursor:pointer;list-style:none;padding:12px 12px;font-weight:700;color:#fff;background:linear-gradient(100deg,#102f78,#123b91);border-left:6px solid #ffd21a;border-radius:9px;display:flex;align-items:center;gap:9px;min-height:54px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary:before{content:"▶";font-size:12px;flex:0 0 auto}details.fold[open]>summary:before{content:"▼"}details.fold .c{margin:7px 0}details.fold>.fold-body{padding:5px 8px}
+@font-face{font-family:"DM Sans";src:url(./fonts/dmsans-var.woff) format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(./fonts/poppins-500.woff) format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url(./fonts/poppins-700.woff) format("woff");font-weight:600 800;font-style:normal;font-display:swap}
+:root{--bg:#09140f;--bg2:#0d1c15;--card:#12231b;--tx:#eef7f2;--mu:#93b0a1;--ac:#1cb67c;--ac2:#0b7a52;--ln:rgba(255,255,255,.10);--sf:#1a3027;--rd:#ff8f80;--gn:#4fd69b;--gd:#f5b82e;--am:#ffc94d;--sh:0 1px 2px rgba(0,0,0,.35),0 8px 24px -10px rgba(0,0,0,.55);--navy1:#10286b;--navy2:#1a45a3;--fb:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--fh:"Poppins","DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f3f7f3;--bg2:#e9f1ec;--card:#fff;--tx:#10231a;--mu:#5b7568;--ac:#0b8a5b;--ac2:#066544;--ln:#dbe6df;--sf:#eaf3ee;--rd:#c0392b;--gn:#0f7a52;--am:#a96200;--sh:0 1px 2px rgba(16,35,26,.06),0 10px 28px -12px rgba(16,35,26,.18);color-scheme:light}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,input,select{font-family:inherit}
+body{margin:0;background:radial-gradient(900px 420px at 85% -80px,rgba(28,182,124,.14),transparent 70%),var(--bg);background-attachment:fixed;color:var(--tx);font:15px/1.5 var(--fb);font-feature-settings:"tnum" 1,"lnum" 1;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 calc(138px + env(safe-area-inset-bottom,0))}
+b,strong{font-weight:700}
+header{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:14px;padding:12px 16px;color:#fff;background:linear-gradient(120deg,#052f20 0%,#0a6b48 55%,#12a06c 100%);border-bottom:0;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);position:sticky}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#f5b82e,#ffe08a,#f5b82e)}
+header h1{margin:0;font:700 18px/1.15 var(--fh);letter-spacing:1.6px}
+.lg{width:54px;height:54px;flex:0 0 54px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25),0 0 18px rgba(255,208,0,.55);animation:softGlow 3.5s ease-in-out infinite alternate}
+@keyframes softGlow{from{box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 10px rgba(255,208,0,.35)}to{box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 24px rgba(255,208,0,.75)}}
+header small{display:block;margin-top:3px;color:#ffe08a;font-weight:600;font-size:12.5px;letter-spacing:.6px}
+main{padding:10px 14px;max-width:820px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:66;display:flex;gap:2px;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);box-shadow:0 -10px 30px -14px rgba(0,0,0,.45)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:14px;background:transparent;color:var(--mu);padding:7px 0 6px;font-size:11px;font-weight:600;letter-spacing:.2px;transition:background .2s,color .2s}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:linear-gradient(160deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 6px 14px -6px var(--ac)}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:var(--sh)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;border:0;border-radius:0;overflow:visible;margin:10px 0}
+.g div{background:var(--card);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh);padding:12px 8px;text-align:center;font-size:12px;font-weight:500;color:var(--mu)}
+.g b{display:block;margin-top:2px;font:700 17px/1.25 var(--fh);color:var(--tx);overflow-wrap:anywhere}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;margin:4px 0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.3px;color:var(--mu);margin-top:8px}
+.r{display:flex;gap:10px}.r>*{flex:1}
+button.b{background:linear-gradient(160deg,var(--ac),var(--ac2));color:#fff;border:0;box-shadow:0 8px 16px -8px var(--ac),inset 0 1px 0 rgba(255,255,255,.25);border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;letter-spacing:.2px;cursor:pointer;transition:transform .1s,filter .15s}
+button.b:active{transform:scale(.97)}button.b:hover{filter:brightness(1.07)}
+button.s{background:var(--sf);border:1px solid var(--ln);color:var(--tx);border-radius:10px;padding:9px 13px;font:inherit;font-size:14px;font-weight:600;margin:6px 4px 0 0;cursor:pointer;transition:background .15s}
+button.s:hover{border-color:var(--ac)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}.act button.s{margin:0}.act .dl{margin-left:auto;color:var(--rd);border-color:color-mix(in srgb,var(--rd) 50%,transparent);background:transparent}
+.row{display:flex;justify-content:space-between;gap:10px}.row b{overflow-wrap:anywhere}
+.mu{color:var(--mu);font-size:12.5px}.red{color:var(--rd)}.amb{color:var(--am)}.grn{color:var(--gn)}
+.t{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);white-space:nowrap;color:var(--mu)}
+.bar{height:8px;background:var(--sf);border-radius:99px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac2),var(--gn))}.bar i.over{background:linear-gradient(90deg,#d98a00,var(--am))}
+.tile{cursor:pointer;border:0;color:var(--mu);font:inherit}.tile:active{filter:brightness(1.2)}
+details.fold{background:transparent;border:0;border-radius:0;margin:12px 0;padding:0}
+details.fold>summary{cursor:pointer;list-style:none;padding:13px 14px;font-weight:700;color:#fff;background:linear-gradient(110deg,var(--navy1),var(--navy2));border-left:5px solid var(--gd);border-radius:14px;box-shadow:var(--sh);display:flex;align-items:center;gap:10px;min-height:54px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:before{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2.5px solid #ffd96b;border-bottom:2.5px solid #ffd96b;transform:rotate(-45deg);transition:transform .2s;margin:0 3px 0 1px}
+details.fold[open]>summary:before{transform:rotate(45deg)}
+details.fold .c{margin:8px 0}details.fold>.fold-body{padding:4px 2px}
 details.year-fold{background:transparent;border:0;border-radius:0;margin:12px 0;padding:0}
-details.year-fold>summary{background:linear-gradient(100deg,#102f78,#123b91);border-left:6px solid #ffd21a;border-radius:9px;padding:12px 12px;color:#fff;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}
+details.year-fold>summary{background:linear-gradient(110deg,var(--navy1),var(--navy2));border-left:5px solid var(--gd);border-radius:14px;box-shadow:var(--sh);padding:13px 14px;color:#fff;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none;cursor:pointer}
 details.year-fold>summary::-webkit-details-marker{display:none}
-details.year-fold>summary:before{content:"▶";font-size:12px;margin-right:2px}
-details.year-fold[open]>summary:before{content:"▼"}
+details.year-fold>summary:before{content:"";width:8px;height:8px;border-right:2.5px solid #ffd96b;border-bottom:2.5px solid #ffd96b;transform:rotate(-45deg);transition:transform .2s;margin-right:6px}
+details.year-fold[open]>summary:before{transform:rotate(45deg)}
 details.year-fold>summary:after{display:none}
-.month-row{display:grid;grid-template-columns:22% 36% 42%;align-items:center;gap:6px;padding:12px 10px;border:0;border-left:6px solid #ffd21a;border-radius:8px;background:linear-gradient(100deg,#102f78,#123b91);color:#fff;font:inherit;text-align:left;width:100%;cursor:pointer;font-weight:700}
-.month-row:first-child,.month-row:last-child{border-radius:8px}
-.month-row .amount{text-align:right;white-space:nowrap;font-size:13px}
-.month-row .mini-bar{height:10px;background:var(--sf);border-radius:8px;overflow:hidden}
-.month-row .mini-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#743de5,#19b5e9)}
-details.month-fold{margin:8px 0}details.month-fold>summary{display:grid;grid-template-columns:12px 22% 36% 1fr;list-style:none}details.month-fold>summary::-webkit-details-marker{display:none}details.month-fold>summary:before{content:"▶";font-size:11px}details.month-fold[open]>summary:before{content:"▼"}details.month-fold[open] .days{padding:7px 8px;border:1px solid var(--ln);border-top:0;background:var(--bg);border-radius:0 0 8px 8px}
-.month-records{border:1px solid var(--ln);border-radius:7px;overflow:hidden;margin:8px 0}
-@media(max-width:390px){.month-row{grid-template-columns:18% 43% 39%;font-size:12px;padding:8px 5px}.month-row .amount{font-size:12px}}
-h2{font-size:15px;margin:16px 0 6px;padding:7px 10px;background:var(--sf);border-left:5px solid var(--gd);border-radius:6px}
-.tot{display:flex;justify-content:space-between;align-items:center;margin:8px 0;padding:10px 14px;border-radius:8px;border:2px solid var(--gd);background:linear-gradient(135deg,#fff3c4,#ffd34d);color:#073d29}.tot b{font-size:20px}
-
+.month-row{display:grid;grid-template-columns:22% 36% 42%;align-items:center;gap:6px;padding:12px 12px;border:0;border-left:5px solid var(--gd);border-radius:12px;background:linear-gradient(110deg,var(--navy1),var(--navy2));box-shadow:var(--sh);color:#fff;font:inherit;text-align:left;width:100%;cursor:pointer;font-weight:700}
+.month-row:first-child,.month-row:last-child{border-radius:12px}
+.month-row .amount{text-align:right;white-space:nowrap;font-size:13px;font-family:var(--fh);font-weight:700}
+.month-row .mini-bar{height:9px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.month-row .mini-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd96b,#ff9f43)}
+details.month-fold{margin:8px 0}details.month-fold>summary{display:grid;grid-template-columns:12px 22% 36% 1fr;list-style:none}details.month-fold>summary::-webkit-details-marker{display:none}
+details.month-fold>summary:before{content:"";width:7px;height:7px;border-right:2.5px solid #ffd96b;border-bottom:2.5px solid #ffd96b;transform:rotate(-45deg);transition:transform .2s;margin:0}
+details.month-fold[open]>summary:before{transform:rotate(45deg)}
+details.month-fold[open] .days{padding:8px;border:1px solid var(--ln);border-top:0;background:var(--bg2);border-radius:0 0 14px 14px}
+.month-records{border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin:8px 0}
+@media(max-width:390px){.month-row{grid-template-columns:18% 43% 39%;font-size:12px;padding:9px 6px}.month-row .amount{font-size:12px}}
+h2{display:flex;align-items:center;gap:9px;font:700 15px/1.3 var(--fh);letter-spacing:.2px;margin:22px 0 8px;padding:0}
+h2:before{content:"";flex:0 0 auto;width:5px;height:18px;border-radius:99px;background:linear-gradient(180deg,var(--gd),#ff9f43)}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:13px 16px;border-radius:16px;border:0;background:linear-gradient(135deg,#fff3c4,#ffd34d 70%,#ffc233);box-shadow:0 12px 24px -14px rgba(245,184,46,.8),inset 0 1px 0 rgba(255,255,255,.7);color:#073d29;font-weight:600}
+.tot b{font:700 20px var(--fh)}
 .tot .red{color:#b3261e}.tot .amb{color:#8a4b00}.tot .grn{color:#0a6b3f}
-footer{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0));z-index:60;padding:6px 8px;text-align:center;white-space:nowrap;overflow:hidden;background:linear-gradient(135deg,#073d29,#12a06c);color:#ffe08a;font-size:11.5px;font-weight:700;letter-spacing:1px;border-top:2px solid var(--gd)}footer a{color:#fff;text-decoration:none}
-details.fold.sub{margin:6px 0}details.fold.sub>summary{min-height:0;padding:8px 10px;font-size:13px;background:var(--sf);color:var(--tx);border-left-color:var(--gd)}
-.cost{align-items:center;padding:5px 0;border-bottom:1px dashed var(--ln)}.cost .s{margin:0 0 0 4px}.cx{flex:0 0 44px!important;align-self:flex-end}.cx .s{margin:0;width:100%;color:var(--rd);border-color:var(--rd)}
-.tab-hint{font-size:13px}button.s{padding:9px 12px;font-size:14px}nav button{font-size:13px;padding:12px 0}input,select{padding:12px;font-size:16px}.help li{margin:6px 0}
-details.fold>summary>b{margin-left:auto;white-space:nowrap;font-size:14px}details.fold>summary>span{min-width:0}.tot{margin:8px 0 4px}
+footer{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0));z-index:60;padding:5px 8px;text-align:center;white-space:nowrap;overflow:hidden;background:linear-gradient(120deg,#052f20,#0a6b48);color:#ffe08a;font-size:10.5px;font-weight:700;letter-spacing:1.4px}
+footer a{color:#fff;text-decoration:none}
+details.fold.sub{margin:6px 0}details.fold.sub>summary{min-height:0;padding:9px 12px;font-size:13px;background:var(--sf);color:var(--tx);border-left-color:var(--gd);box-shadow:none}
+details.fold.sub>summary:before{border-color:var(--ac)}
+.cost{align-items:center;padding:6px 0;border-bottom:1px dashed var(--ln)}.cost .s{margin:0 0 0 4px}.cx{flex:0 0 44px!important;align-self:flex-end}.cx .s{margin:0;width:100%;color:var(--rd);border-color:color-mix(in srgb,var(--rd) 50%,transparent);background:transparent}
+.tab-hint{font-size:13px}.help li{margin:6px 0}
+details.fold>summary>b{margin-left:auto;white-space:nowrap;font:700 14px var(--fh)}details.fold>summary>span{min-width:0}.tot{margin:10px 0 4px}
 @media(min-width:1000px){
 body{padding-bottom:60px;font-size:16px}
-header{padding-left:24px}
-nav{z-index:65;top:88px;bottom:34px;right:auto;left:0;width:200px;flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 10px;border-top:0;border-right:3px solid var(--gd)}
-nav button{flex:0 0 auto;text-align:left;padding:14px 16px;font-size:15px;cursor:pointer}
-nav button:hover{border-color:var(--gd)}
+header{padding-left:26px}
+nav{top:84px;bottom:34px;right:auto;left:0;width:210px;flex-direction:column;justify-content:flex-start;gap:6px;padding:18px 12px;border-top:0;border-right:1px solid var(--ln);box-shadow:none;backdrop-filter:none;background:var(--card)}
+nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;text-align:left;padding:13px 16px;font-size:15px;cursor:pointer}
+nav button:hover{background:var(--sf);color:var(--tx)}nav button.on:hover{background:linear-gradient(160deg,var(--ac),var(--ac2));color:#fff}
 footer{bottom:0}
-main{max-width:none;margin:0 0 0 200px;padding:16px 28px}
+main{max-width:none;margin:0 0 0 210px;padding:18px 30px}
 #v.vw{column-width:440px;column-gap:24px}
 #v.vw>*{break-inside:avoid}
 #v.vw>.r,#v.vw>p,#v.vw>h2{column-span:all}
 #v.frm{max-width:680px;margin:0 auto}
 }
-
-#gate{position:fixed;inset:0;z-index:999;background:var(--bg);overflow:auto;display:flex;flex-direction:column;align-items:center;padding:calc(24px + env(safe-area-inset-top,0)) 18px 30px}
-#gate .gb{width:100%;max-width:380px;text-align:center}
-#gate img{width:110px;height:110px;border-radius:50%;background:#fff;object-fit:contain;margin:10px auto 6px;display:block}
-#gate h2{margin:6px 0 2px;font-size:20px;letter-spacing:1px}
+#gate{position:fixed;inset:0;z-index:999;background:radial-gradient(700px 380px at 50% -60px,rgba(245,184,46,.18),transparent 70%),radial-gradient(800px 500px at 100% 100%,rgba(28,182,124,.18),transparent 70%),var(--bg);overflow:auto;display:flex;flex-direction:column;align-items:center;padding:calc(26px + env(safe-area-inset-top,0)) 18px 34px}
+#gate .gb{width:100%;max-width:400px;text-align:center}
+#gate img{width:118px;height:118px;border-radius:50%;background:#fff;object-fit:contain;margin:10px auto 8px;display:block;box-shadow:0 0 0 4px rgba(245,184,46,.45),0 18px 40px -12px rgba(0,0,0,.6)}
+#gate h2{display:block;margin:12px 0 4px;font:700 22px/1.25 var(--fh);letter-spacing:1.4px}#gate h2:before{display:none}
 #gate p{color:var(--mu);margin:6px 0 12px}
-#gate input{text-align:center;font-size:20px;letter-spacing:4px}
+#gate p.wl:first-of-type{font:600 15px var(--fh);letter-spacing:.6px;color:var(--gd)!important}
+#gate input{text-align:center;font-size:20px;letter-spacing:4px;padding:14px}
 #gate input.pin{letter-spacing:12px;font-size:26px}
-#gate button.b{width:100%;margin-top:10px;font-size:16px}
+#gate button.b{width:100%;margin-top:10px;font-size:16px;padding:14px}
 #gate .lk{background:none;border:0;color:var(--mu);text-decoration:underline;margin-top:14px;font:inherit;font-size:13px}
 #gate .er{color:var(--rd);font-weight:700;min-height:20px;margin-top:8px}
-#gate .ct{margin-top:22px;font-size:14px;color:var(--mu)}#gate .ct p{margin:0 0 6px}#gate .ct a{color:var(--gd);font-weight:700}
-#gate .wl{font-size:15px;color:var(--tx);margin:4px 0 14px}
-#gate .ct a.num{display:block;font-size:24px;letter-spacing:1px;margin:4px 0 10px;text-decoration:none;color:var(--gn)}
+#gate .ct{margin-top:24px;padding:16px;border:1px solid var(--ln);border-radius:18px;background:var(--card);box-shadow:var(--sh);font-size:14px;color:var(--mu)}#gate .ct p{margin:0 0 6px}#gate .ct a{color:var(--gd);font-weight:700}
+#gate .wl{font-size:15px;color:var(--tx)!important;margin:4px 0 14px}
+#gate .ct a.num{display:block;font:700 24px var(--fh);letter-spacing:1px;margin:4px 0 12px;text-decoration:none;color:var(--gn)}
 #gate .cbs{display:flex;gap:8px}
-#gate .ct a.cb{flex:1;padding:11px 4px;border-radius:8px;border:2px solid var(--ln);background:var(--card);color:var(--tx);text-decoration:none;font-size:14px}
+#gate .ct a.cb{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px 4px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);text-decoration:none;font-size:14px;font-weight:700}
 #gate .ct a.cb.wa{background:#25d366;border-color:#25d366;color:#073d29}
-</style></head><body>
-<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
-<header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Track it. Plan it. Keep it.</small></div></header>
+header .hq{margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,224,138,.8);background:rgba(255,255,255,.12);color:#ffe08a;font:700 18px var(--fh);cursor:pointer}
+header .hq:active{transform:scale(.94)}
+#tour{position:fixed;inset:0;z-index:900;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,12,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px;animation:tf .25s}
+@keyframes tf{from{opacity:0}to{opacity:1}}
+#tour .tc{width:100%;max-width:440px;background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:26px 22px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);text-align:center;margin-bottom:max(8px,env(safe-area-inset-bottom,0))}
+@media(min-width:600px){#tour{align-items:center}}
+#tour .ti{width:78px;height:78px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,var(--ac),var(--ac2));box-shadow:0 14px 26px -12px var(--ac)}
+#tour h3{margin:0 0 8px;font:700 21px/1.25 var(--fh)}
+#tour p{margin:0;color:var(--mu);font-size:15.5px;line-height:1.55}#tour p b{color:var(--tx)}
+#tour .td{display:flex;justify-content:center;gap:7px;margin:18px 0 16px}
+#tour .td i{width:8px;height:8px;border-radius:99px;background:var(--ln);transition:all .2s}#tour .td i.on{width:24px;background:var(--gd)}
+#tour .tb{display:flex;gap:10px}#tour .tb button{flex:1;padding:14px}
+#tour .tb .sk{background:transparent;border:1px solid var(--ln);color:var(--mu);border-radius:12px;font:inherit;font-weight:600;cursor:pointer;flex:0 0 auto;padding:14px 18px}
+.qs{border-color:var(--gd)!important}.qs ol{list-style:none;margin:10px 0 0;padding:0}
+.qs li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed var(--ln)}.qs li:first-child{border-top:0}
+.qs .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--fh);background:linear-gradient(145deg,var(--gd),#ff9f43);color:#3a2600}
+.qs li span{flex:1;font-size:14px;line-height:1.35}.qs li span b{display:block;font-size:15px}
+.qs li button{flex:0 0 auto;margin:0}
+
+#gate .pay{margin-top:22px;padding:16px;border:1px solid var(--gd);border-radius:18px;background:var(--card);box-shadow:var(--sh);text-align:left}
+#gate .pay .pt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:1px dashed var(--ln)}
+#gate .pay .pt span{font:700 15px var(--fh);color:var(--am);letter-spacing:.4px}
+#gate .pay .pt b{font:700 24px var(--fh);color:var(--tx)}#gate .pay .pt small{font:600 12px var(--fb);color:var(--mu)}
+#gate .pay ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mu)}#gate .pay li{margin:8px 0;line-height:1.4}#gate .pay li b{color:var(--tx)}
+#gate .pay li.cp{list-style:none;margin-left:-20px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--sf)}
+#gate .pay li.cp b{flex:1;font:700 16px var(--fh);letter-spacing:.5px;overflow-wrap:anywhere}
+#gate .pay li.cp button{border:0;border-radius:8px;padding:6px 12px;background:var(--ac);color:#fff;font:700 12px var(--fb);cursor:pointer}
+#gate .pay .pi{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--ln);font-size:13px;color:var(--mu);text-align:left}#gate .pay .pi b{color:var(--tx)}
+#gate .pay a.pw{display:block;margin-top:12px;padding:13px;border-radius:12px;background:#25d366;color:#073d29;text-align:center;font-weight:700;text-decoration:none}
+#gate .pay label{margin-top:12px}
+#gate .pay input{text-align:left;letter-spacing:0;font-size:16px;padding:12px 14px;margin:4px 0 0}
+header .dl{display:inline-block;margin-top:5px;padding:2px 10px;border-radius:99px;font:700 11.5px var(--fb);letter-spacing:.3px;color:#073d29;background:#a8f0cf;text-decoration:none}
+header .dl[hidden]{display:none}header .dl.w{background:#ffd34d}header .dl.x{background:#ff9d8f;color:#4a0b05}header .dl[href]{cursor:pointer}
+.sub .big{font:700 32px var(--fh);line-height:1.1}.sub.w{border-color:var(--am)}.sub.x{border-color:var(--rd)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>KSh 600 <small>per year</small></b></div><ol><li>Open <b>M-Pesa</b> &rarr; Lipa na M-Pesa &rarr; <b>Paybill</b></li><li class="cp">Business no.: <b>247247</b><button type="button" onclick="cpy('247247',this)">Copy</button></li><li class="cp">Account no.: <b>0090194948283</b><button type="button" onclick="cpy('0090194948283',this)">Copy</button></li><li>Amount: <b>600</b>. Name shown: <b>Cyrus Ireri Njuguna</b></li><li>When the M-Pesa confirmation SMS arrives, type your details below, then <b>forward the SMS to us on WhatsApp</b>. You will be activated shortly.</li></ol><label for="pn">Your name (we use it to confirm your payment)</label><input id="pn" type="text" autocomplete="name" placeholder="e.g. Mary Wanjiku" oninput="payLink()"><label for="pp">Phone number to register</label><input id="pp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX" oninput="payLink()"><a class="pw" id="pw" href="https://wa.me/254720872582">Send payment message on WhatsApp</a><p class="pi"><b>Paying from abroad?</b> Wire to account <b>0090194948283</b> (Cyrus Ireri Njuguna, Equity Bank), then send us the bank confirmation and the phone number to register.</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
+
+<header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Track it. Plan it. Keep it.</small><a id="dl" class="dl" hidden></a></div><button class="hq" aria-label="How to use this app" onclick="window.showTour&&showTour()">?</button></header>
 <main id="v"></main>
 <footer>DEVELOPED BY CYRUS IRERI &nbsp;<a href="tel:0720872582">0720872582</a></footer>
 <nav id="nv"></nav>
@@ -172,7 +234,8 @@ function sourceGo(v){S.src=decodeURIComponent(v);S.v='inc';S.f=null;go()}
 function categoryGo(v){dashGo('exp',decodeURIComponent(v))}
 function render(){if(LOCKED)return;
  $('#v').className=S.f?'frm':'vw';
- $('#nv').innerHTML=TABS.map(t=>`<button class="${S.v===t[0]?'on':''}" onclick="S.v='${t[0]}';S.f=null;go();scrollTo(0,0)">${t[1]}</button>`).join('');
+ const NI={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',inc:'<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',exp:'<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>',bud:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',debt:'<path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/>',more:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+ $('#nv').innerHTML=TABS.map(t=>`<button class="${S.v===t[0]?'on':''}" onclick="S.v='${t[0]}';S.f=null;go();scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true">${NI[t[0]]||''}</svg><span>${t[1]}</span></button>`).join('');
  $('#v').innerHTML=S.f?formView():({home,inc:()=>bar(1)+list('inc',1)+'<details class="fold"'+fk('xin')+'><summary><span>Expected income (not yet received)</span><b>'+fmt(sum(D.xin.filter(inW).filter(budIn),b=>n(b.amt)))+'</b></summary>'+bud('xin',1)+'</details>',exp:()=>list('exp'),bud,debt,more})[S.v]();
  $('#v').querySelectorAll('details[data-k]').forEach(d=>{const k=S.v+'|'+d.dataset.k;if(OPEN.has(k))d.open=OPEN.get(k)});
 }
@@ -217,7 +280,7 @@ function home(){
  Dt.forEach(d=>{const l=n(d.amt)-n(d.paid);if(l>0&&d.due)up.push({d:d.due,t:(d.kind==='owe'?'Pay ':'Collect from ')+d.person,a:l,i:d.kind==='owed',k:'debt',id:d.id})});
  up.sort((a,b)=>a.d.localeCompare(b.d));
  const rec=[...XI.filter(b=>b.rec==='y').map(b=>({b,x:1})),...B.filter(b=>b.rec==='y').map(b=>({b}))];
- return bar(1)+homeTop()+`<p class="mu">Showing ${S.m?esc(S.m):'all time'}. Clear the month box to see all time.</p>${coach()}
+ return bar(1)+startCard()+homeTop()+`<p class="mu">Showing ${S.m?esc(S.m):'all time'}. Clear the month box to see all time.</p>${coach()}
  <div class="tot" onclick="dashGo('inc')" style="cursor:pointer"><span>Money in hand</span><b class="${cash<0?'amb':''}">${fmt(cash)}</b></div>
  <details class="fold"${fk('in')}><summary><span>Coming in</span><b>${fmt(comeIn)}</b></summary><div class="g"><div class="tile" onclick="dashGo('inc')">Pending from income<b>${fmt(pend)}</b></div><div class="tile" onclick="dashGo('inc')">Expected, not yet recorded<b>${fmt(xnew)}</b></div><div class="tile" onclick="dashGo('debt')">Who owes me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('inc')">Total coming in<b class="grn">${fmt(comeIn)}</b></div></div></details>
  <details class="fold"${fk('out')}><summary><span>Going out</span><b>${fmt(goOut)}</b></summary><div class="g"><div class="tile" onclick="dashGo('exp')">Credit to pay<b class="red">${fmt(cred)}</b></div><div class="tile" onclick="dashGo('debt')">Who I owe<b class="red">${fmt(owe)}</b></div><div class="tile" onclick="dashGo('bud')">Budget still to spend<b>${fmt(bleft)}</b></div><div class="tile" onclick="dashGo('exp')">Total going out<b>${fmt(goOut)}</b></div></div></details>
@@ -374,7 +437,7 @@ function more(){
  groupBlock('Who owes me','debt',owed,r=>r.person||'Unknown',bal,due,'','')+
  groupBlock('Who I owe','debt',owe,r=>r.person||'Unknown',bal,due,'','red')+`
  <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Shown on every amount in the app. Changing it does not convert your amounts, it only changes the sign.</p></div>
- ${lockCard()}${syncCard()}
+ ${subCard()}${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
  <button class="b" onclick="backup()">Save backup (keeps everything)</button>
  <button class="s" onclick="csv()">Send records to Excel</button>
@@ -424,15 +487,31 @@ function mergeData(a,b){
 function loadGIS(){return new Promise((res,rej)=>{
  if(window.google&&google.accounts&&google.accounts.oauth2)return res();
  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})}
-async function getToken(interactive){
- if(GT&&Date.now()<GTX-300000)return GT;
+async function getToken(interactive,pick){
+ if(!pick&&GT&&Date.now()<GTX-300000)return GT;
  await loadGIS();
- return new Promise((res,rej)=>{
+ const hint=pick?'':(gget('email')||'');
+ const ask=(prompt,h)=>new Promise((res,rej)=>{
   if(!GTC)GTC=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:()=>{},error_callback:()=>{}});
   GTC.callback=r=>{if(r&&r.access_token){GT=r.access_token;GTX=Date.now()+(+r.expires_in||3600)*1000;res(GT)}else rej(new Error('auth'))};
   GTC.error_callback=()=>rej(new Error('auth'));
-  try{GTC.requestAccessToken({prompt:interactive?'':'none'})}catch(e){rej(new Error('auth'))}
- })}
+  const o={prompt};if(h)o.hint=h;
+  try{GTC.requestAccessToken(o)}catch(e){rej(new Error('auth'))}});
+ let tk;
+ if(pick)tk=await ask('select_account');
+ else if(hint){try{tk=await ask('none',hint)}catch(e){if(!interactive)throw e;tk=await ask('',hint)}}
+ else tk=await ask(interactive?'':'none');
+ if(pick||!gget('email'))rememberEmail(tk);
+ return tk}
+async function rememberEmail(tk){
+ try{const r=await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+tk}});
+  const j=await r.json(),e=j&&j.user&&j.user.emailAddress;if(e){gset('email',e);document.querySelectorAll('.gem').forEach(x=>{x.textContent=e})}}catch(e){}}
+function changeAcct(){
+ if(GBUSY)return;
+ try{if(GT&&window.google&&google.accounts)google.accounts.oauth2.revoke(GT,()=>{})}catch(e){}
+ GT=null;GFID=null;gset('email',null);gset('init',null);gset('last',null);
+ GBUSY=false;gstat('busy');
+ (async()=>{GBUSY=true;try{await getToken(true,true)}catch(e){GBUSY=false;gstat('auth');go();return}GBUSY=false;go();syncNow(true)})()}
 async function drv(tk,url,opt){
  opt=opt||{};
  const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tk},opt.headers||{})}));
@@ -507,15 +586,18 @@ function gDis(){gset('dis','1');go()}
 // ---- screens ----
 function syncBanner(){
  if(!gReady())return '';
- if(gget('on')==='1')return `<p class="mu" style="margin:4px 0">☁ <span class="gst">${esc(STXT[GSTAT]||'')}</span> <button class="s" style="padding:4px 10px;font-size:12px" onclick="syncNow(true)">Sync now</button></p>`;
+ if(gget('on')==='1')return `<p class="mu" style="margin:4px 0">☁ <span class="gst">${esc(STXT[GSTAT]||'')}</span>${gget('email')?` · <span class="gem">${esc(gget('email'))}</span>`:''} <button class="s" style="padding:4px 10px;font-size:12px" onclick="syncNow(true)">Sync now</button></p>`;
  const has=TB.some(t=>D[t].length);
  if(has&&gget('dis')==='1')return '';
  return `<div class="c" style="border-color:var(--gd)"><b>${has?'Use this on your phone and computer':'New phone or computer?'}</b><p class="mu">${has?'Save your records in your Google account so they stay in step on every device where you open this app with the same number.':'Connect the Google account you used before to bring your records here.'}</p><div class="act"><button class="b" onclick="gOn()">Connect Google</button>${has?'<button class="s" onclick="gDis()">Not now</button>':''}</div></div>`}
+function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null)return '';
+ const cls=d<=7?'x':d<=30?'w':'',dt=new Date(e).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+ return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · KSh 600 per year</p>${d<=30?`<div class="act"><a class="b" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${renewLink()}">Renew on WhatsApp</a></div>`:''}</div>`}
 function syncCard(){
  const h='<h2>Sync between phone &amp; computer</h2>';
  if(!gReady())return h+'<div class="c"><p class="mu">Not switched on yet. The app owner needs to add the Google Client ID (see SYNC-SETUP.md).</p></div>';
  if(gget('on')!=='1')return h+'<div class="c"><p class="mu">Keep your records in your own Google account (a hidden app folder only this app can open). Open the app on another phone or computer with the same number, connect the same Google account, and your records appear. Changes sync by themselves.</p><button class="b" onclick="gOn()">Connect Google account</button></div>';
- return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Changes are saved to Google automatically while you use the app and when you leave it, as long as you are online. On a new device: sign in with your number, then connect the same Google account.</p><div class="act"><button class="b" onclick="syncNow(true)">Sync now</button><button class="s dl" onclick="gOff()">Disconnect</button></div></div>`}
+ return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu">Google account: <b class="gem" style="color:var(--tx)">${esc(gget('email')||'remembered on this device')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Changes are saved to Google automatically while you use the app and when you leave it, as long as you are online. On a new device: sign in with your number, then connect the same Google account.</p><div class="act"><button class="b" onclick="syncNow(true)">Sync now</button><button class="s" onclick="changeAcct()">Change account</button><button class="s dl" onclick="gOff()">Disconnect</button></div></div>`}
 
 addEventListener('online',()=>syncSoon(1000));
 addEventListener('focus',()=>syncSoon(800));
@@ -614,12 +696,35 @@ render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
 navigator.serviceWorker.register('sw.js?v=23',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
+
+// ===== Easy-start help: first-time tour, ? button, and a get-started card =====
+const TOURK='pftour_'+PH;
+const tget=()=>{try{return localStorage.getItem(TOURK)}catch(e){return null}};
+const tset=()=>{try{localStorage.setItem(TOURK,'1')}catch(e){}};
+const TSLIDES=[
+ ['👋','Welcome','Keep all your money in one place. It takes <b>3 simple steps</b>: <b>Track it</b>, <b>Plan it</b>, <b>Keep it</b>. This quick guide takes under a minute.'],
+ ['📝','Track it','When you get paid, tap <b>+ Money received</b>. When you pay for something, tap <b>+ Money spent</b>. Only paid part of it? Type what you paid; the rest is saved as <b>credit</b> and you can pay it later.'],
+ ['🗓️','Plan it','Open <b>Plan</b> and add what you expect to earn and spend. Mark things like rent as <b>every month</b>, so you never forget them.'],
+ ['🤝','Debts','Open <b>Debts</b> to write down <b>who you owe</b> and <b>who owes you</b>. Add part payments as they come.'],
+ ['🔒','Keep it','<b>Home</b> shows your balance and what to do next. In <b>Reports</b> you can save a backup, lock the app and connect Google so your records are safe. Tap <b>?</b> at the top any time to see this again.']];
+function showTour(i){
+ i=i||0;let t=document.getElementById('tour');if(!t){t=document.createElement('div');t.id='tour';document.body.appendChild(t)}
+ const sl=TSLIDES[i],last=i===TSLIDES.length-1;
+ t.innerHTML=`<div class="tc" role="dialog" aria-modal="true"><div class="ti">${sl[0]}</div><h3>${sl[1]}</h3><p>${sl[2]}</p><div class="td">${TSLIDES.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="tb">${last?'':'<button class="sk" onclick="endTour()">Skip</button>'}<button class="b" onclick="${last?'endTour()':'showTour('+(i+1)+')'}">${last?'Start using the app':'Next'}</button></div></div>`}
+function endTour(){tset();const t=document.getElementById('tour');if(t)t.remove()}
+window.showTour=showTour;
+function startCard(){
+ if(TB.some(t=>D[t].length))return '';
+ return `<div class="c qs"><b>Get started in 3 taps</b><ol><li><div class="n">1</div><span><b>Record money you received</b>Salary, sales, any money in.</span><button class="b" onclick="openF('inc')">Add</button></li><li><div class="n">2</div><span><b>Record money you spent</b>Rent, food, transport, airtime.</span><button class="b" onclick="openF('exp')">Add</button></li><li><div class="n">3</div><span><b>Plan next month</b>Decide before you spend.</span><button class="b" onclick="S.v='bud';S.f=null;go();scrollTo(0,0)">Open</button></li></ol></div>`}
+if(tget()!=='1')setTimeout(()=>showTour(0),400);
 </script>
 <script>
 // ===== PREPFIX registration gate (Google Sheet via Apps Script) =====
 const API='https://script.google.com/macros/s/AKfycbxHkfxElLBk59dyv0iP9oZkZQ0XaZMamFa_5CofjqE04JCudO-vg5SOdf-YW6nLbjj6/exec';   // <- from Apps Script "Deploy > Web app"
 const GRACE_DAYS=7;                         // days the app may work offline before it must reconnect
 const CONTACT='0720 872 582';
+window.payLink=function(){const n=(document.getElementById('pn').value||'').trim(),p=(document.getElementById('pp').value||'').trim();const t='Hello Cyrus, I have paid KSh 600 for My Money Toolkit.\n\nName of person who paid: '+n+'\nPhone number to register: '+p+'\n\n(M-Pesa payment message forwarded below)';document.getElementById('pw').href='https://wa.me/254720872582?text='+encodeURIComponent(t)};
+window.cpy=function(t,b){const ok=()=>{const o=b.textContent;b.textContent='Copied \u2713';setTimeout(()=>{b.textContent=o},1500)};try{navigator.clipboard.writeText(t).then(ok,ok)}catch(e){ok()}};
 (function(){
 const $g=s=>document.querySelector(s);
 const box=()=>$g('#gc');
@@ -628,6 +733,20 @@ const W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const digits=s=>String(s||'').replace(/\D/g,'');
 const nine=s=>{let d=digits(s);if(d.length>=9)d=d.slice(-9);return d};
 const okPhone=s=>/^[17]\d{8}$/.test(nine(s))&&digits(s).length>=9;
+window.subExp=function(){try{return +localStorage.getItem('pf_exp')||0}catch(e){return 0}};
+window.subDays=function(){const e=subExp();return e?Math.ceil((e-Date.now())/864e5):null};
+function saveExp(r){let e=0;const d=r.days!=null?r.days:r.daysLeft!=null?r.daysLeft:r.left;
+ if(d!=null&&d!==''&&!isNaN(+d))e=Date.now()+(+d)*864e5;
+ else{let v=r.exp!=null?r.exp:r.expiry!=null?r.expiry:r.expires!=null?r.expires:r.expiresAt!=null?r.expiresAt:r.until;
+  if(v!=null&&v!==''){if(typeof v==='number'||/^\d+$/.test(String(v))){v=+v;e=v>1e11?v:v>0&&v<100000?Date.now()+v*864e5:0}
+   else{const t=/^\d{4}-\d{2}-\d{2}$/.test(String(v))?Date.parse(v+'T23:59:59'):Date.parse(v);e=isNaN(t)?0:t}}}
+ if(e)W('pf_exp',String(e))}
+window.renewLink=function(){const ph=L('pf_ph')||'';return 'https://wa.me/254720872582?text='+encodeURIComponent('Hello Cyrus, I want to renew My Money Toolkit (KSh 600 per year).\n\nPhone number: '+ph+'\nName of person who paid: \n\n(M-Pesa payment message forwarded below)')};
+window.updateDays=function(){const a=document.getElementById('dl');if(!a)return;const d=subDays();
+ if(d==null){a.hidden=true;return}
+ a.hidden=false;a.className='dl'+(d<=7?' x':d<=30?' w':'');
+ a.textContent=d<=0?'Expires today':d===1?'1 day left':d+' days left';
+ if(d<=30){a.href=renewLink();a.target='_blank';a.rel='noopener';a.textContent+=' · Renew'}else{a.removeAttribute('href');a.removeAttribute('target')}};
 function devId(ph){return 'pf-'+ph}   // same code on every phone/PC for one number
 async function call(o){
   if(API.indexOf('PASTE_')===0)return{ok:false,code:'setup',msg:'App not set up yet (server link missing).'};
@@ -639,7 +758,7 @@ function start(ph){
   window.__PH=ph;
   const s=document.createElement('script');s.textContent=document.getElementById('appcode').textContent;document.body.appendChild(s);
   if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}
-  $g('#gate').remove();
+  $g('#gate').remove();updateDays();
 }
 function msg(code,m){
   const map={unregistered:'This number is not registered. Please contact '+CONTACT+' to be registered.',
@@ -655,7 +774,7 @@ function numberScreen(err){
     const ph=nine(v);$g('#gn').disabled=true;$g('#ge').textContent='Checking…';
     const r=await call({a:'login',p:ph,d:devId(ph)});
     $g('#gn').disabled=false;
-    if(r.ok){W('pf_ph',ph);W('pf_t',String(Date.now()));start(ph);return}
+    if(r.ok){W('pf_ph',ph);W('pf_t',String(Date.now()));saveExp(r);start(ph);return}
     $g('#ge').textContent=r.code==='net'?'Please connect to the internet to sign in.':msg(r.code,r.msg);
   };
   $g('#gn').onclick=go;$g('#gp').onkeydown=e=>{if(e.key==='Enter')go()};
@@ -663,14 +782,15 @@ function numberScreen(err){
 async function auto(ph){
   box().innerHTML='<p>Opening…</p>';
   const r=await call({a:'login',p:ph,d:devId(ph)});
-  if(r.ok){W('pf_t',String(Date.now()));start(ph);return}
+  if(r.ok){W('pf_t',String(Date.now()));saveExp(r);start(ph);return}
   if(r.code==='net'){
     if(Date.now()-(+L('pf_t')||0)<GRACE_DAYS*864e5){start(ph);return}
     numberScreen('Please connect to the internet to verify your access.');return;
   }
-  ['pf_ph','pf_t'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  ['pf_ph','pf_t','pf_exp'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   numberScreen(msg(r.code,r.msg));
 }
+try{payLink()}catch(e){}
 const saved=L('pf_ph');
 saved&&/^\d{9}$/.test(saved)?auto(saved):numberScreen();
 })();
