@@ -2,18 +2,21 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MY MONEY TOOLKIT · Track it. Plan it. Keep it.</title>
-<meta name="description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. KSh 600 per year. To buy, contact Cyrus Ireri 0720872582.">
+<meta name="description" content="Track your money in and out, plan your budget and follow your debts on your phone. Works offline. KSh 600 per year.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PREPFIX">
-<meta property="og:title" content="PREPFIX My Money Toolkit · Track it. Plan it. Keep it.">
-<meta property="og:description" content="Track it. Plan it. Keep it. Welcome to My Money Toolkit. Trace your income, expenses, budget, debtors and creditors. KSh 600 per year. To buy, contact Cyrus Ireri 0720872582.">
+<meta property="og:title" content="My Money Toolkit: Track it. Plan it. Keep it.">
+<meta property="og:description" content="Track your money in and out, plan your budget and follow your debts on your phone. Works offline. KSh 600 per year.">
 <meta property="og:url" content="https://prepfix.github.io/Money-Toolkit/">
-<meta property="og:image" content="https://prepfix.github.io/Money-Toolkit/link-preview.png">
+<meta property="og:image" content="https://prepfix.github.io/Money-Toolkit/link-preview-2.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PREPFIX My Money Toolkit app on a phone: Track it. Plan it. Keep it.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PREPFIX My Money Toolkit · Track it. Plan it. Keep it.">
-<meta name="twitter:image" content="https://prepfix.github.io/Money-Toolkit/link-preview.png">
+<meta name="twitter:title" content="My Money Toolkit: Track it. Plan it. Keep it.">
+<meta name="twitter:description" content="Track your money in and out, plan your budget and follow your debts on your phone. Works offline. KSh 600 per year.">
+<meta name="twitter:image" content="https://prepfix.github.io/Money-Toolkit/link-preview-2.png">
 <link rel="icon" type="image/png" sizes="64x64" href="./app-favicon-64.png">
 <link rel="apple-touch-icon" href="./app-icon-180.png">
 <meta name="theme-color" content="#0b5d3f">
@@ -298,7 +301,7 @@ function dash(){
  <details class="fold"${fk('cats')}><summary><span>Where my money is going · ${cats.length}</span><b>${fmt(ct)}</b></summary>${cats.map(([k,v])=>`<div class="c" onclick="categoryGo('${encodeURIComponent(k)}')" style="cursor:pointer"><div class="row"><span>${esc(k)}</span><b>${fmt(v)} · ${ct?Math.round(v/ct*100):0}%</b></div><div class="bar"><i style="background:var(--gd);width:${ct?v/ct*100:0}%"></i></div></div>`).join('')||'<p class="mu">No spending recorded yet.</p>'}</details>
  <details class="fold"${fk('up')}><summary>Coming up (dates) · ${up.length} items</summary>${up.map(u=>`<div class="c"><div class="row"><span>${esc(u.t)}<br><span class="mu">${esc(u.d)} ${u.d<today()?'<b class="red">Overdue</b>':''}</span></span><b class="${u.i?'grn':'red'}">${fmt(u.a)}</b></div><div class="act"><button class="s" onclick="openF('${u.k}','${u.id}')">Edit</button><button class="s dl" onclick="del('${u.k}','${u.id}')">Delete</button></div></div>`).join('')||'<p class="mu">No due dates set yet.</p>'}</details>
  <details class="fold"${fk('rec')}><summary>Monthly recurring (${esc(curM())}) · ${rec.length} items</summary>${rec.length?rec.map(({b,x})=>{const s=doneOn(x?'xin':'bud',b),ok=s>=n(b.amt);const k=x?'xin':'bud';return `<div class="c"><div class="row"><span>${esc(b.item)} ${tag(x?'Income':'Expense')} </span><b class="${ok?'grn':''}">${ok?'Done ✓':fmt(n(b.amt)-s)+(x?' to come':' due')}</b></div><div class="act"><button class="s" onclick="openF('${k}','${b.id}')">Edit</button><button class="s dl" onclick="del('${k}','${b.id}')">Delete</button></div></div>`}).join(''):'<p class="mu">No monthly items yet. Add them in Income or Budget.</p>'}</details>`;
- const exp=` <div class="tot" onclick="dashGo('home')" style="cursor:pointer"><span>Expected balance (once everything comes in and goes out)</span><b class="${proj<0?'amb':''}">${fmt(proj)}</b></div>`;
+ const exp=` <div class="tot" onclick="dashGo('home')" style="cursor:pointer"><span>Expected balance<br><span class="mu">once all comes in and goes out</span></span><b class="${proj<0?'amb':''}">${fmt(proj)}</b></div>`;
  const tiles=`<div class="g"><div class="tile" onclick="dashGo('inc')">Received<b class="grn">${fmt(got)}</b></div><div class="tile" onclick="dashGo('exp')">Spent<b class="red">${fmt(spent)}</b></div><div class="tile" onclick="dashGo('inc')">Still to come in<b class="grn">${fmt(comeIn)}</b></div><div class="tile" onclick="dashGo('exp')">Still to go out<b class="red">${fmt(goOut)}</b></div><div class="tile" onclick="dashGo('debt')">Who owes me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('debt')">Who I owe<b class="red">${fmt(owe)}</b></div></div>
  <h2>What you have added</h2><div class="g"><div class="tile" onclick="dashGo('inc')">Money In<b>${D.inc.filter(inW).length}</b></div><div class="tile" onclick="dashGo('exp')">Money Out<b>${D.exp.filter(inW).length}</b></div><div class="tile" onclick="dashGo('bud')">Plan items<b>${D.bud.filter(inW).length+D.xin.filter(inW).length}</b></div><div class="tile" onclick="dashGo('debt')">Debts<b>${Dt.length}</b></div></div>
  <p><button class="s" onclick="dashGo('more')">See the full details in Reports</button></p>`;
