@@ -155,7 +155,7 @@ function bar(m){return m?`<div class="r"><label class="mu" style="flex:1;align-s
 function dashGo(v,cat=''){S.v=v;S.f=null;S.cat=cat;S.src='';go();scrollTo(0,0)}
 function sourceGo(v){S.src=decodeURIComponent(v);S.v='inc';S.f=null;go()}
 function categoryGo(v){dashGo('exp',decodeURIComponent(v))}
-function render(){
+function render(){if(LOCKED)return;
  $('#v').className=S.f?'frm':'vw';
  $('#nv').innerHTML=TABS.map(t=>`<button class="${S.v===t[0]?'on':''}" onclick="S.v='${t[0]}';S.f=null;go();scrollTo(0,0)">${t[1]}</button>`).join('');
  $('#v').innerHTML=S.f?formView():({home,inc:()=>bar(1)+list('inc',1)+'<details class="fold"'+fk('xin')+'><summary><span>Expected income (not yet received)</span><b>'+fmt(sum(D.xin.filter(inW).filter(budIn),b=>n(b.amt)))+'</b></summary>'+bud('xin',1)+'</details>',exp:()=>list('exp'),bud,debt,more})[S.v]();
@@ -351,7 +351,7 @@ function more(){
  groupBlock('People who owe me','debt',owed,r=>r.person||'Unknown',bal,due,'','')+
  groupBlock('People I owe','debt',owe,r=>r.person||'Unknown',bal,due,'','red')+`
  <h2>Currency</h2><div class="c"><input id="cur" value="${esc(D.cur)}" onchange="D.cur=this.value||'KSh';save();go()"></div>
- ${syncCard()}
+ ${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
  <button class="b" onclick="backup()">Save backup (keeps everything)</button>
  <button class="s" onclick="csv()">Send records to Excel</button>
@@ -496,9 +496,54 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSoon(8
 setInterval(()=>{if(!document.hidden)syncSoon(100)},120000);
 if(gReady()&&gget('on')==='1'){loadGIS().catch(()=>{});syncSoon(400)}
 
+// ===== App lock: fingerprint / face / phone screen lock (WebAuthn, this device only) =====
+const LK='pflock_'+PH;
+let LOCKED=!!(()=>{try{return localStorage.getItem(LK)}catch(e){return null}})(),HID=0,LBUSY=false;
+const lget=()=>{try{return localStorage.getItem(LK)}catch(e){return null}};
+const b2s=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b)));
+const s2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function lockAvail(){try{return !!(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+async function verifyUser(){
+ const id=lget();if(!id)return true;
+ try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:'public-key',id:s2b(id),transports:['internal']}],userVerification:'required',timeout:60000}});return true}
+ catch(e){return false}}
+async function lockOn(){
+ if(!await lockAvail()){alert('This device has no fingerprint, face or screen lock that the app can use. Set a screen lock in your phone or computer settings first, then try again.');return}
+ try{
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PREPFIX My Money Toolkit',id:location.hostname},
+   user:{id:new TextEncoder().encode('pf-'+PH),name:PH,displayName:'My Money Toolkit '+PH},
+   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+   authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
+  try{localStorage.setItem(LK,b2s(c.rawId))}catch(e){alert('Could not save the lock on this device.');return}
+  alert('App lock is ON for this device. Next time you open the app, use your fingerprint, face or screen lock.');go()
+ }catch(e){alert('The lock was not turned on.')}
+}
+async function lockOff(){if(!await verifyUser())return;try{localStorage.removeItem(LK)}catch(e){}go()}
+function lockReset(){
+ const v=prompt('To remove the lock, type your registered phone number:');if(v==null)return;
+ if(String(v).replace(/\D/g,'').slice(-9)===PH){try{localStorage.removeItem(LK)}catch(e){}unlocked()}else alert('That is not the registered number.')}
+function unlocked(){LOCKED=false;const d=document.getElementById('lockscr');if(d)d.remove();render();syncSoon(300)}
+async function tryUnlock(){
+ if(LBUSY)return;LBUSY=true;
+ const ok=await verifyUser();LBUSY=false;
+ if(ok)unlocked();else{const m=document.getElementById('lkm');if(m)m.textContent='Could not unlock. Tap Unlock to try again.'}}
+function showLock(auto){
+ let d=document.getElementById('lockscr');
+ if(!d){d=document.createElement('div');d.id='lockscr';
+  d.style.cssText='position:fixed;inset:0;z-index:9998;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center';
+  d.innerHTML='<img src="./logo-256.png" alt="" style="width:100px;height:100px;border-radius:50%;background:#fff;object-fit:contain"><h2 style="margin:12px 0 4px;background:none;border:0;font-size:20px;letter-spacing:1px">MY MONEY TOOLKIT</h2><p class="mu" style="font-size:14px">Locked. Use your fingerprint, face or phone screen lock to open.</p><button class="b" id="lkb" style="width:100%;max-width:300px;font-size:16px">Unlock</button><p class="mu" id="lkm" style="min-height:18px"></p><button class="s" id="lkr">Can’t unlock?</button>';
+  document.body.appendChild(d);document.getElementById('lkb').onclick=tryUnlock;document.getElementById('lkr').onclick=lockReset}
+ if(auto)tryUnlock()}
+function lockCard(){const on=!!lget();
+ return '<h2>App lock</h2><div class="c"><p class="mu">Open the app only with your fingerprint, face or phone screen lock (PIN, pattern or password). It is set on each device separately.</p>'+(on?'<p><b class="grn">✓ Lock is ON for this device</b></p><button class="s dl" onclick="lockOff()">Turn off lock</button>':'<button class="b" onclick="lockOn()">Turn on app lock</button>')+'</div>'}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){HID=Date.now()}
+ else if(lget()&&HID&&Date.now()-HID>60000&&!LOCKED){LOCKED=true;showLock(true)}});
+if(LOCKED)showLock(true);
+
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=17',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=18',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 </script>
 <script>
