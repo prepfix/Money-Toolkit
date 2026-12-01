@@ -60,6 +60,23 @@ button.s.wa{border-color:color-mix(in srgb,#25d366 60%,transparent);color:var(--
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}.act button.s{margin:0}.act .dl{margin-left:auto;color:var(--rd);border-color:color-mix(in srgb,var(--rd) 50%,transparent);background:transparent}
 .row{display:flex;justify-content:space-between;gap:10px}.row b{overflow-wrap:anywhere}
 .mu{color:var(--mu);font-size:12.5px}.red{color:var(--rd)}.amb{color:var(--am)}.grn{color:var(--gn)}
+.c.owe{border-left:5px solid var(--rd);background:color-mix(in srgb,var(--rd) 7%,var(--card))}.c.owed{border-left:5px solid var(--gn)}
+.xlw{overflow:auto;max-height:62vh;border:1px solid var(--ln);border-radius:10px 10px 0 0;background:var(--card);margin-top:8px}
+table.xl{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;white-space:nowrap}
+table.xl th,table.xl td{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:6px 10px;text-align:left}
+table.xl .ltr th{background:var(--sf);color:var(--mu);font-weight:600;font-size:11px;text-align:center;padding:2px 6px;position:sticky;top:0;z-index:2}
+table.xl th.hd{background:#217346;color:#fff;font-weight:700;position:sticky;top:21px;z-index:2}
+table.xl .rn{background:var(--sf);color:var(--mu);text-align:center;font-size:11px;position:sticky;left:0;z-index:1;min-width:34px}
+table.xl thead .rn{z-index:3}
+table.xl td.num{text-align:right;font-variant-numeric:tabular-nums}
+table.xl tbody tr{cursor:pointer}table.xl tbody tr:nth-child(even) td:not(.rn){background:color-mix(in srgb,var(--sf) 55%,transparent)}
+table.xl tr.r td:not(.rn){color:var(--rd);background:color-mix(in srgb,var(--rd) 10%,var(--card))!important;font-weight:600}
+table.xl tr.g td:not(.rn){color:var(--gn)}
+table.xl tfoot td{position:sticky;bottom:0;background:var(--sf);font-weight:700;border-top:2px solid #217346}
+.xltabs{display:flex;gap:2px;overflow-x:auto;border:1px solid var(--ln);border-top:0;border-radius:0 0 10px 10px;background:var(--sf);padding:0 6px}
+.xltabs button{border:0;background:transparent;color:var(--mu);font:inherit;font-size:13px;font-weight:600;padding:9px 14px;cursor:pointer;border-top:3px solid transparent;white-space:nowrap}
+.xltabs button span{font-size:11px;opacity:.8}.xltabs button.on{background:var(--card);color:var(--tx);border-top-color:#217346}.xltabs button.dt{color:var(--rd)}
+.dtag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px;letter-spacing:.2px}.dtag.owe{color:var(--rd);border:1px solid var(--rd);background:color-mix(in srgb,var(--rd) 12%,transparent)}.dtag.owed{color:var(--gn);border:1px solid var(--gn);background:color-mix(in srgb,var(--gn) 12%,transparent)}
 .t{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);white-space:nowrap;color:var(--mu)}
 .bar{height:8px;background:var(--sf);border-radius:99px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac2),var(--gn))}.bar i.over{background:linear-gradient(90deg,#d98a00,var(--am))}
 .tile{cursor:pointer;border:0;color:var(--mu);font:inherit}.tile:active{filter:brightness(1.2)}
@@ -222,7 +239,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
 let OPEN=new Map();
 const fk=(...a)=>' data-k="'+esc(a.join('|'))+'"';
-let S={v:'home',who:'',m:today().slice(0,7),f:null,cat:'',src:''};
+let S={v:'home',who:'',m:today().slice(0,7),f:null,cat:'',src:'',rs:'Income'};
 const inW=()=>true;
 const inM=r=>!S.m||(r.date||'').slice(0,7)===S.m;
 const curM=()=>S.m||today().slice(0,7);
@@ -338,8 +355,8 @@ function bud(k,nb){
 }
 function debt(){
  const A=D.debt.filter(inW),left=d=>n(d.amt)-n(d.paid);
- const card=(d,k)=>{const l=left(d);return `<div class="c"><div class="row"><b>${esc(d.person)}</b><b>${fmt(d.amt)}</b></div>
- <div class="mu">${d.due?'due '+esc(d.due):''}${l>0&&d.due&&d.due<today()?` · <b class="red">overdue</b>`:''}${d.phone?(d.due?' · ':'')+esc(d.phone):''}</div><div>${k==='owe'?'I have paid':'They have paid me'}: ${fmt(d.paid)} · ${k==='owe'?'Still to pay':'Still owes me'}: <span class="${l>0&&k==='owe'?'red':'grn'}">${l>0?fmt(l):'Cleared ✓'}</span></div>${d.note?`<div class="mu">${esc(d.note)}</div>`:''}
+ const card=(d,k)=>{const l=left(d);return `<div class="c ${k}"><div class="row"><b class="${k==='owe'?'red':''}">${esc(d.person)}</b><b class="${k==='owe'?'red':''}">${fmt(d.amt)}</b></div>
+ <div class="mu"><span class="dtag ${k}">${k==='owe'?'I owe':'Owes me'}</span>${d.due?'due '+esc(d.due):''}${l>0&&d.due&&d.due<today()?` · <b class="red">overdue</b>`:''}${d.phone?(d.due?' · ':'')+esc(d.phone):''}</div><div>${k==='owe'?'I have paid':'They have paid me'}: ${fmt(d.paid)} · ${k==='owe'?'Still to pay':'Still owes me'}: <span class="${l>0&&k==='owe'?'red':'grn'}">${l>0?fmt(l):'Cleared ✓'}</span></div>${d.note?`<div class="mu">${esc(d.note)}</div>`:''}
  <div class="act">${l>0?`<button class="s" onclick="addPay('debt','${d.id}')">${k==='owe'?'+ I paid':'+ They paid'}</button>`:''}${k==='owed'&&l>0?`<button class="s wa" onclick="remind('${d.id}')">WhatsApp reminder</button>`:''}<button class="s" onclick="openF('debt','${d.id}')">Edit</button><button class="s dl" onclick="del('debt','${d.id}')">Delete</button></div></div>`};
  const blk=(k,title,empty)=>{const L=A.filter(d=>d.kind===k),by={};
   L.forEach(d=>{const p=(d.person||'').trim()||'Unknown',key=p.toLowerCase();(by[key]=by[key]||{p,L:[]}).L.push(d)});
@@ -446,6 +463,86 @@ function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const 
  D.bud.forEach(r=>rows.push(['Budget',r.date,r.item,'',r.amt,'','','',r.rec==='y'?'Yes':'No']));
  D.debt.forEach(r=>rows.push(['Debt',r.due,r.person,r.kind==='owe'?'I owe':'Owed to me',r.amt,r.paid,n(r.amt)-n(r.paid),r.due,'']));
  dl('money-records.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
+/* ===== Reports: spreadsheet view + real Excel (.xlsx) export, works offline ===== */
+function xlSheets(){
+ const m=S.m,cur=D.cur,bl=r=>n(r.amt)-n(r.paid),td=today();
+ const inMr=r=>!m||(r.date||'').slice(0,7)===m,
+  recIn=r=>!m||(r.rec==='y'?(r.date||'').slice(0,7)<=m:(r.date||'').slice(0,7)===m),
+  dIn=r=>!m||!r.due||(r.due||'').slice(0,7)===m||bl(r)>0,
+  byDate=(a,b)=>String(a.date||'').localeCompare(String(b.date||''));
+ const A=`Amount (${cur})`;
+ const inc={name:'Income',t:'inc',cols:[{h:'Date',t:'d',w:12},{h:'Source',t:'t',w:26},{h:A,t:'n',w:16,sum:1},{h:`Received (${cur})`,t:'n',w:16,sum:1},{h:`Balance (${cur})`,t:'n',w:16,sum:1},{h:'Balance expected on',t:'d',w:19},{h:'Note',t:'t',w:30}],
+  rows:D.inc.filter(inMr).sort(byDate).map(r=>({id:r.id,v:[r.date,r.src,n(r.amt),n(r.paid),bl(r),r.due,r.note]}))};
+ const exp={name:'Money Out',t:'exp',cols:[{h:'Date',t:'d',w:12},{h:'Item',t:'t',w:26},{h:'Category',t:'t',w:18},{h:A,t:'n',w:16,sum:1},{h:`Paid (${cur})`,t:'n',w:16,sum:1},{h:`On credit (${cur})`,t:'n',w:17,sum:1},{h:'Pay by',t:'d',w:12},{h:'Note',t:'t',w:30}],
+  rows:D.exp.filter(inMr).sort(byDate).map(r=>({id:r.id,v:[r.date,r.item,r.cat,n(r.amt),n(r.paid),bl(r),r.due,r.note]}))};
+ const plan={name:'Plan',t:'bud',cols:[{h:'Type',t:'t',w:17},{h:'Start date',t:'d',w:12},{h:'Item',t:'t',w:26},{h:`Planned (${cur})`,t:'n',w:16,sum:1},{h:'Repeats monthly',t:'t',w:16}],
+  rows:[...D.bud.filter(recIn).map(r=>({id:r.id,t:'bud',v:['Budget (spend)',r.date,r.item,n(r.amt),r.rec==='y'?'Yes':'No']})),...D.xin.filter(recIn).map(r=>({id:r.id,t:'xin',tone:'g',v:['Expected income',r.date,r.item,n(r.amt),r.rec==='y'?'Yes':'No']}))]};
+ const dRows=D.debt.filter(dIn).slice().sort((a,b)=>(a.kind===b.kind?0:a.kind==='owe'?-1:1)||bl(b)-bl(a));
+ const debt={name:'Debts',t:'debt',cols:[{h:'Type',t:'t',w:12},{h:'Person',t:'t',w:24},{h:'Phone',t:'t',w:15},{h:A,t:'n',w:16,sum:1},{h:`Paid (${cur})`,t:'n',w:16,sum:1},{h:`Balance (${cur})`,t:'n',w:16,sum:1},{h:'Due',t:'d',w:12},{h:'Status',t:'t',w:11},{h:'Note',t:'t',w:30}],
+  rows:dRows.map(r=>{const b=bl(r);return{id:r.id,tone:r.kind==='owe'?'r':'g',v:[r.kind==='owe'?'I owe':'Owes me',r.person,r.phone,n(r.amt),n(r.paid),b,r.due,b<=0?'Cleared':(r.due&&r.due<td?'Overdue':'Open'),r.note]}})};
+ return [inc,exp,plan,debt]}
+
+/* on-screen spreadsheet */
+function xlTable(sh){
+ const L=i=>String.fromCharCode(65+i),nf=v=>n(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ const tot=sh.cols.map((c,j)=>c.sum?sum(sh.rows,r=>n(r.v[j])):null);
+ const cell=(c,v)=>c.t==='n'?`<td class="num">${nf(v)}</td>`:`<td>${esc(v==null?'':v)}</td>`;
+ return `<div class="xlw"><table class="xl"><thead><tr class="ltr"><th class="rn"></th>${sh.cols.map((c,j)=>`<th>${L(j)}</th>`).join('')}</tr><tr><th class="rn">1</th>${sh.cols.map(c=>`<th class="hd">${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${sh.rows.map((r,i)=>`<tr class="${r.tone||''}" onclick="openF('${r.t||sh.t}','${r.id}')"><td class="rn">${i+2}</td>${sh.cols.map((c,j)=>cell(c,r.v[j])).join('')}</tr>`).join('')||`<tr><td class="rn">2</td><td colspan="${sh.cols.length}" class="mu">No records for this period.</td></tr>`}</tbody><tfoot><tr><td class="rn">${sh.rows.length+2}</td>${sh.cols.map((c,j)=>j===0?'<td><b>TOTAL</b></td>':c.sum?`<td class="num"><b>${nf(tot[j])}</b></td>`:'<td></td>').join('')}</tr></tfoot></table></div>`}
+function xlBlock(){
+ const SH=xlSheets(),cur=SH.find(x=>x.name===S.rs)||SH[0];
+ return `<h2>Reports (Excel style)</h2><div class="r"><button class="b" onclick="xlsx()">Download Excel file (.xlsx)</button></div>
+ <p class="mu">Showing: ${S.m||'all months'}. The Excel file has the same period, with a Summary sheet, totals and filters. Tap any row to edit it.</p>
+ ${xlTable(cur)}<div class="xltabs">${SH.map(x=>`<button class="${x===cur?'on':''}${x.name==='Debts'?' dt':''}" onclick="S.rs='${x.name}';go()">${x.name} <span>${x.rows.length}</span></button>`).join('')}</div>`}
+
+/* real .xlsx writer: no library, no internet */
+const XLZ={
+ crc:(()=>{const t=[];for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})(),
+ zip(files){const enc=new TextEncoder(),parts=[],cd=[],u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255];let off=0;
+  files.forEach(([name,text])=>{const nb=enc.encode(name),db=enc.encode(text),c=XLZ.crc(db),common=[...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)];
+   const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...common,...nb]);parts.push(lh,db);
+   cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...common,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off),...nb]));off+=lh.length+db.length});
+  const cdSize=cd.reduce((s,a)=>s+a.length,0);
+  return new Blob([...parts,...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}};
+function xlsx(){
+ const x=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+  col=i=>String.fromCharCode(65+i),
+  ser=d=>{const mm=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return mm?Math.round(Date.UTC(+mm[1],+mm[2]-1,+mm[3])/864e5)+25569:null},
+  ST={'':{t:2,n:3,d:4},r:{t:7,n:8,d:9},g:{t:10,n:11,d:12}},
+  T=(ref,v,s)=>`<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`,
+  N=(ref,v,s,f)=>`<c r="${ref}" s="${s}">${f?`<f>${x(f)}</f>`:''}<v>${n(v)}</v></c>`;
+ const SH=xlSheets(),out=[];const ref={};
+ const pack=(cols,rowsXml,lastRow,filterTo,extra)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">${extra||'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'}</sheetView></sheetViews><cols>${cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c.w}" customWidth="1"/>`).join('')}</cols><sheetData>${rowsXml}</sheetData>${filterTo?`<autoFilter ref="A1:${filterTo}"/>`:''}</worksheet>`;
+ SH.forEach(sh=>{
+  const nr=sh.rows.length,q=`'${sh.name}'`;let xml=`<row r="1" ht="22" customHeight="1">${sh.cols.map((c,j)=>T(col(j)+'1',c.h,1)).join('')}</row>`;
+  sh.rows.forEach((r,i)=>{const rn=i+2,tn=r.tone||'';xml+=`<row r="${rn}">`+sh.cols.map((c,j)=>{const a=col(j)+rn,v=r.v[j];
+   if(c.t==='n')return N(a,v,ST[tn].n);
+   if(c.t==='d'){const s=ser(v);return s==null?T(a,v,ST[tn].t):N(a,s,ST[tn].d)}
+   return T(a,v,ST[tn].t)}).join('')+'</row>'});
+  const tr=nr+2;xml+=`<row r="${tr}">`+sh.cols.map((c,j)=>{const a=col(j)+tr;
+   if(j===0)return T(a,'TOTAL',5);
+   if(c.sum){const tv=sum(sh.rows,r=>n(r.v[j]));ref[sh.name+j]=`${q}!${a}`;return N(a,tv,6,nr?`SUM(${col(j)}2:${col(j)}${nr+1})`:'')}
+   return T(a,'',5)}).join('')+'</row>';
+  out.push([sh.name,pack(sh.cols,xml,0,nr?col(sh.cols.length-1)+(nr+1):'')]);
+ });
+ /* Summary sheet (formulas point at the totals in the other sheets) */
+ const [I,E,P,Dt]=SH,dn=Dt.rows.length,bv=k=>sum(Dt.rows.filter(r=>r.v[0]===k),r=>n(r.v[5])),
+  dRef=k=>dn?`SUMIF(Debts!A2:A${dn+1},"${k}",Debts!F2:F${dn+1})`:'';
+ const rcv=sum(I.rows,r=>n(r.v[3])),sp=sum(E.rows,r=>n(r.v[4])),
+  L=[['Money received',rcv,'g',ref['Income3']?ref['Income3']:''],['Money spent',sp,'',ref['Money Out4']||''],['Money left',rcv-sp,'','B4-B5'],['Still to receive',sum(I.rows,r=>n(r.v[4])),'g',ref['Income4']||''],['Bills not yet paid (on credit)',sum(E.rows,r=>n(r.v[5])),'r',ref['Money Out5']||''],['Money I owe',bv('I owe'),'r',dRef('I owe')],['Money owed to me',bv('Owes me'),'g',dRef('Owes me')]];
+ let sx=`<row r="1" ht="26" customHeight="1">${T('A1','MY MONEY TOOLKIT – Report',13)}</row><row r="2">${T('A2','Period',14)}${T('B2',S.m||'All months',14)}</row><row r="3">${T('A3','Currency / date made',14)}${T('B3',D.cur+' · '+today(),14)}</row><row r="4">${T('A4','Item',1)}${T('B4','Amount ('+D.cur+')',1)}</row>`;
+ /* rows start at 5, so shift the "Money left" formula to B5-B6 */
+ L.forEach((r,i)=>{const rn=i+5,st=ST[r[2]];let f=r[3];if(i===2)f='B5-B6';sx+=`<row r="${rn}">${T('A'+rn,r[0],st.t)}${N('B'+rn,r[1],st.n,f)}</row>`});
+ out.unshift(['Summary',pack([{w:34},{w:20}],sx,0,'','<pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/>')]);
+ const names=out.map(o=>o[0]);
+ const files=[
+  ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${names.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((nm,i)=>`<sheet name="${x(nm)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr fullCalcOnLoad="1"/></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${names.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="8"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FFC00000"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FF0A6B3F"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFC00000"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF0A6B3F"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF217346"/><name val="Calibri"/></font></fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF217346"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7EEE9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDECEA"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F5EE"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="15"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="5" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="165" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="0" fontId="4" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="6" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="165" fontId="4" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="0" fontId="7" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ...out.map((o,i)=>[`xl/worksheets/sheet${i+1}.xml`,o[1]])];
+ dl('money-report-'+(S.m||'all')+'.xlsx',XLZ.zip(files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+
 function itemCard(t,r,labelFn,amountFn){return `<div class="c"><div class="row"><span><b>${esc(labelFn(r))}</b><br><span class="mu">${esc(r.date||r.due||'Undated')}</span></span><b>${fmt(amountFn(r))}</b></div><div class="act"><button class="s" onclick="openF('${t}','${r.id}')">Edit</button><button class="s dl" onclick="del('${t}','${r.id}')">Delete</button></div></div>`}
 function groupBlock(title,t,rows,gkey,amountFn,labelFn,head,cls){
  const gs=Object.entries(rows.reduce((o,r)=>{const k=gkey(r);(o[k]=o[k]||[]).push(r);return o},{})).sort((a,b)=>sum(b[1],amountFn)-sum(a[1],amountFn));
@@ -456,10 +553,10 @@ function analysisBlock(title, type, rows, amountFn, labelFn){
  return `<details class="fold"${fk('an',title)}><summary>${title} · ${rows.length} records <span style="margin-left:auto">${fmt(total)}</span></summary><div class="fold-body">${byMonth.map(([m,items])=>`<details class="month-fold"${fk('anm',title,m)}><summary class="month-row"><span>${esc(m)}</span><span class="amount">${fmt(sum(items,amountFn))}</span><span class="mini-bar"><i style="width:${Math.max(3,sum(items,amountFn)/(total||1)*100)}%"></i></span></summary><div class="days">${items.map(r=>itemCard(type,r,labelFn,amountFn)).join('')}</div></details>`).join('')||'<p class="mu">No records.</p>'}</div></details>`;
 }
 function more(){
- const I=D.inc.filter(inM),E=D.exp.filter(inM),Q=D.debt.filter(r=>!S.m||(r.due||'').slice(0,7)===S.m);
+ const I=D.inc.filter(inM),E=D.exp.filter(inM),Q=D.debt.filter(r=>!S.m||!r.due||(r.due||'').slice(0,7)===S.m||n(r.amt)-n(r.paid)>0);
  const got=sum(I,r=>n(r.paid)),spent=sum(E,r=>n(r.paid)),bal=r=>Math.max(0,n(r.amt)-n(r.paid));
  const owed=Q.filter(r=>r.kind==='owed'&&bal(r)>0),owe=Q.filter(r=>r.kind==='owe'&&bal(r)>0),due=r=>r.due?'Due '+r.due:'No due date';
- return bar(true)+`<p class="mu">Showing: ${S.m||'all months'}</p><div class="g"><div>Money received<b class="grn">${fmt(got)}</b></div><div>Money spent<b>${fmt(spent)}</b></div><div>Money left<b>${fmt(got-spent)}</b></div><div>Still to receive<b>${fmt(sum(I,r=>n(r.amt)-n(r.paid)))}</b></div><div>Bills not yet paid<b class="red">${fmt(sum(E,r=>n(r.amt)-n(r.paid)))}</b></div><div>Money I owe<b class="red">${fmt(sum(owe,bal))}</b></div></div><h2>Money details</h2>`+dash().det+helpFold()+`
+ return bar(true)+`<p class="mu">Showing: ${S.m||'all months'}</p><div class="g"><div>Money received<b class="grn">${fmt(got)}</b></div><div>Money spent<b>${fmt(spent)}</b></div><div>Money left<b>${fmt(got-spent)}</b></div><div>Still to receive<b>${fmt(sum(I,r=>n(r.amt)-n(r.paid)))}</b></div><div>Bills not yet paid<b class="red">${fmt(sum(E,r=>n(r.amt)-n(r.paid)))}</b></div><div>Money I owe<b class="red">${fmt(sum(owe,bal))}</b></div></div>`+xlBlock()+`<h2>Money details</h2>`+dash().det+helpFold()+`
  <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Shown on every amount in the app. Changing it does not convert your amounts, it only changes the sign.</p></div>
  ${subCard()}${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
