@@ -68,13 +68,27 @@ main{max-width:none;margin:0 0 0 200px;padding:16px 28px}
 #v.vw>.r,#v.vw>p,#v.vw>h2{column-span:all}
 #v.frm{max-width:680px;margin:0 auto}
 }
+
+#gate{position:fixed;inset:0;z-index:999;background:var(--bg);overflow:auto;display:flex;flex-direction:column;align-items:center;padding:calc(24px + env(safe-area-inset-top,0)) 18px 30px}
+#gate .gb{width:100%;max-width:380px;text-align:center}
+#gate img{width:110px;height:110px;border-radius:50%;background:#fff;object-fit:contain;margin:10px auto 6px;display:block}
+#gate h2{margin:6px 0 2px;font-size:20px;letter-spacing:1px}
+#gate p{color:var(--mu);margin:6px 0 12px}
+#gate input{text-align:center;font-size:20px;letter-spacing:4px}
+#gate input.pin{letter-spacing:12px;font-size:26px}
+#gate button.b{width:100%;margin-top:10px;font-size:16px}
+#gate .lk{background:none;border:0;color:var(--mu);text-decoration:underline;margin-top:14px;font:inherit;font-size:13px}
+#gate .er{color:var(--rd);font-weight:700;min-height:20px;margin-top:8px}
+#gate .ct{margin-top:18px;font-size:13px;color:var(--mu)}#gate .ct a{color:var(--gd);font-weight:700}
 </style></head><body>
+<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>MY MONEY TOOLKIT</h2><div id="gc"><p>Please wait…</p></div><div class="ct">Need access? Call/WhatsApp <a href="tel:0720872582">0720 872 582</a></div></div></div>
+
 <header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Money in · Money out · Plan · Debts</small><small style="display:block;opacity:.8">Version 2 · simple &amp; easy</small></div></header>
 <main id="v"></main>
 <footer>DEVELOPED BY CYRUS IRERI &nbsp;<a href="tel:0720872582">0720872582</a></footer>
 <nav id="nv"></nav>
-<script>
-const K='moneytoolkit1';
+<script type="text/plain" id="appcode">
+const K='moneytoolkit1_'+(window.__PH||'');
 function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&typeof d==='object')return d}catch(e){}return{inc:[],exp:[],bud:[],xin:[],debt:[],cur:'KSh'}}
 let D=load();
 ['inc','exp','bud','xin','debt'].forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});
@@ -324,5 +338,93 @@ function helpFold(){return `<details class="fold help"${fk('help')}><summary>How
 function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!['inc','exp','bud','xin','debt'].some(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace all current records with this backup? Export your current backup first if needed.')){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],cur:'KSh'},d);['inc','exp','bud','xin','debt'].forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();alert('Backup imported successfully.')}}catch(e){alert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=15',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+
+</script>
+<script>
+// ===== PREPFIX registration gate (Google Sheet via Apps Script) =====
+const API='PASTE_YOUR_WEB_APP_URL_HERE';   // <- from Apps Script "Deploy > Web app"
+const GRACE_DAYS=7;                         // days the app may work offline before it must reconnect
+const CONTACT='0720 872 582';
+(function(){
+const $g=s=>document.querySelector(s);
+const box=()=>$g('#gc');
+const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const digits=s=>String(s||'').replace(/\D/g,'');
+const nine=s=>{let d=digits(s);if(d.length>=9)d=d.slice(-9);return d};
+const okPhone=s=>/^[17]\d{8}$/.test(nine(s))&&digits(s).length>=9;
+const okPin=p=>/^\d{4}$/.test(p);
+function devId(){let d=L('pf_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));W('pf_dev',d)}return d}
+async function hashPin(ph,pin){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ph+':'+pin+':prepfix-money'));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function call(o){
+  if(API.indexOf('PASTE_')===0)return{ok:false,code:'setup',msg:'App not set up yet (server link missing).'};
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify(o),signal:c.signal});clearTimeout(t);return await r.json()}
+  catch(e){clearTimeout(t);return{ok:false,code:'net',msg:'No internet connection.'}}
+}
+function start(ph){
+  window.__PH=ph;
+  const s=document.createElement('script');s.textContent=document.getElementById('appcode').textContent;document.body.appendChild(s);
+  $g('#gate').remove();
+}
+function msg(code,m){
+  const map={unregistered:'This number is not registered. Please contact '+CONTACT+' to be registered.',
+   blocked:'This number has been blocked. Please contact '+CONTACT+'.',
+   expired:'Your access has expired. Please contact '+CONTACT+' to renew.',
+   device:'This number is already used on another phone. Please contact '+CONTACT+' to move it to this phone.',
+   setup:m};
+  return map[code]||m||'Something went wrong. Try again.';
+}
+function numberScreen(err){
+  box().innerHTML='<p>Enter your phone number</p><input id="gp" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel"><button class="b" id="gn">Continue</button><div class="er" id="ge">'+(err||'')+'</div>';
+  $g('#gn').onclick=async()=>{
+    const v=$g('#gp').value;if(!okPhone(v)){$g('#ge').textContent='Enter a valid phone number, e.g. 0712345678.';return}
+    const ph=nine(v);$g('#gn').disabled=true;$g('#ge').textContent='Checking…';
+    const r=await call({a:'status',p:ph,d:devId()});
+    $g('#gn').disabled=false;
+    if(!r.ok){$g('#ge').textContent=msg(r.code,r.msg);return}
+    r.hasPin?pinScreen(ph,false):createScreen(ph);
+  };
+}
+function createScreen(ph){
+  box().innerHTML='<p>Welcome! Create your own 4-digit PIN.<br>You will use it every time you open the app.</p><input class="pin" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><input class="pin" id="p2" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><p style="margin:2px 0">Type the PIN again to confirm</p><button class="b" id="gs">Save PIN & open</button><div class="er" id="ge"></div><button class="lk" id="gx">Use another number</button>';
+  $g('#gx').onclick=()=>numberScreen();
+  $g('#gs').onclick=async()=>{
+    const a=$g('#p1').value,b=$g('#p2').value;
+    if(!okPin(a)){$g('#ge').textContent='PIN must be exactly 4 digits.';return}
+    if(a!==b){$g('#ge').textContent='The two PINs do not match.';return}
+    $g('#gs').disabled=true;$g('#ge').textContent='Saving…';
+    const h=await hashPin(ph,a);
+    const r=await call({a:'login',p:ph,d:devId(),h:h,create:true});
+    $g('#gs').disabled=false;
+    if(!r.ok){$g('#ge').textContent=msg(r.code,r.msg);return}
+    W('pf_ph',ph);W('pf_h',h);W('pf_t',String(Date.now()));start(ph);
+  };
+}
+function pinScreen(ph,saved){
+  const shown='0'+ph.slice(0,3)+' *** '+ph.slice(-3);
+  box().innerHTML='<p>Number: <b>'+shown+'</b><br>Enter your PIN</p><input class="pin" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autofocus><button class="b" id="gs">Open</button><div class="er" id="ge"></div><button class="lk" id="gx">Use another number</button><br><button class="lk" id="gf">Forgot PIN?</button>';
+  $g('#gx').onclick=()=>{['pf_ph','pf_h','pf_t'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});numberScreen()};
+  $g('#gf').onclick=()=>{$g('#ge').textContent='Call/WhatsApp '+CONTACT+' to reset your PIN.'};
+  const go=async()=>{
+    const a=$g('#p1').value;if(!okPin(a)){$g('#ge').textContent='PIN must be exactly 4 digits.';return}
+    $g('#gs').disabled=true;$g('#ge').textContent='Checking…';
+    const h=await hashPin(ph,a);
+    const r=await call({a:'login',p:ph,d:devId(),h:h});
+    $g('#gs').disabled=false;
+    if(r.ok){W('pf_ph',ph);W('pf_h',h);W('pf_t',String(Date.now()));start(ph);return}
+    if(r.code==='net'){ // offline: allow only if this phone verified recently and PIN matches the saved one
+      const t=+L('pf_t')||0;
+      if(L('pf_ph')===ph&&L('pf_h')===h&&Date.now()-t<GRACE_DAYS*864e5){start(ph);return}
+      $g('#ge').textContent=(L('pf_h')&&L('pf_h')!==h)?'Wrong PIN.':'Please connect to the internet to verify your access.';return;
+    }
+    if(['unregistered','blocked','expired','device'].includes(r.code)){['pf_ph','pf_h','pf_t'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})}
+    $g('#ge').textContent=msg(r.code,r.msg);
+  };
+  $g('#gs').onclick=go;$g('#p1').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+const saved=L('pf_ph');
+saved&&/^\d{9}$/.test(saved)?pinScreen(saved,true):numberScreen();
+})();
 </script></body></html>
