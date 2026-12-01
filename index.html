@@ -57,7 +57,6 @@ button.s:hover{border-color:var(--ac)}
 textarea{resize:vertical;min-height:130px;line-height:1.45}
 input[type=checkbox]{width:22px;height:22px;padding:0;margin:0;flex:0 0 auto;accent-color:var(--ac)}
 button.s.wa{border-color:color-mix(in srgb,#25d366 60%,transparent);color:var(--gn)}
-.mpk{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--tx);letter-spacing:0}.mpd{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;color:var(--rd);border:1px solid color-mix(in srgb,var(--rd) 55%,transparent)}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}.act button.s{margin:0}.act .dl{margin-left:auto;color:var(--rd);border-color:color-mix(in srgb,var(--rd) 50%,transparent);background:transparent}
 .row{display:flex;justify-content:space-between;gap:10px}.row b{overflow-wrap:anywhere}
 .mu{color:var(--mu);font-size:12.5px}.red{color:var(--rd)}.amb{color:var(--am)}.grn{color:var(--gn)}
@@ -326,7 +325,6 @@ function list(t,nb){
  else body=group(A,r=>r.date?r.date.slice(0,4):'Undated').sort((a,b)=>b[0].localeCompare(a[0])).map(([y,YR],yi)=>fd(['y',y],`${esc(y)} · ${YR.length} records`,YR,group(YR,r=>(r.date||'Undated').slice(0,7)).sort((a,b)=>b[0].localeCompare(a[0])).map(([m,MR],mi)=>fd(['m',m],`${esc(ml(m))} · ${MR.length}`,MR,cards(MR),yi===0&&mi===0,'fold sub')).join(''),yi===0,'fold')).join('');
  return (nb?'':bar(1))+`<div class="tot"><span>${t==='inc'?'Total income':'Total spent'}</span><b>${fmt(tot)}</b></div><p class="mu" style="margin:0 0 6px">${lbl[0]} ${fmt(pd)} · ${lbl[1]} ${fmt(tot-pd)}</p>`+
  `${t==='exp'&&S.cat?`<p class="mu">Category: ${esc(S.cat)} <button class="s" onclick="S.cat='';go()">Clear</button></p>`:''}${t==='inc'&&S.src?`<p class="mu">Source: ${esc(S.src)} <button class="s" onclick="S.src='';go()">Clear</button></p>`:''}<div class="r"><button class="b" onclick="openF('${t}')">+ Add ${TITLE[t]}</button><button class="s" onclick="openB('${t}')">+ Add several</button></div>`+
-  `<div class="r"><button class="s" onclick="openMp()">Paste M-Pesa message</button></div>`+
   `<div class="r"><button class="${by==='date'?'b':'s'}" onclick="S.grp='date';go()">By date</button><button class="${by==='key'?'b':'s'}" onclick="S.grp='key';go()">By ${t==='inc'?'source':'category'}</button></div>`+body}
 const doneOn=(k,b)=>k==='xin'?sum(D.inc.filter(e=>(e.date||'').slice(0,7)===curM()&&(e.src||'').trim().toLowerCase()===(b.item||'').trim().toLowerCase()),e=>n(e.paid)):spentOn(b);
 function gap(){const B=D.bud.filter(budIn),XI=D.xin.filter(budIn),m=curM(),I=D.inc.filter(r=>(r.date||'').slice(0,7)===m);
@@ -367,7 +365,7 @@ function recFromPlan(k,id){const b=D[k].find(x=>x.id===id);if(!b)return;const le
 function receiveExpected(id){const b=D.xin.find(x=>x.id===id);if(!b)return;const left=Math.max(0,n(b.amt)-doneOn('xin',b));if(!left)return;D.inc.push({id:uid(),date:today(),who:b.who,src:b.item,amt:left,paid:left,due:'',note:'Received from expected income'});if(b.rec!=='y')D.xin=D.xin.filter(x=>x.id!==id);save();go()}
 function openF(t,id,pre){const r=id?D[t].find(x=>x.id===id):null;S.y=scrollY;S.f={t,id,pre:pre||{}};go();scrollTo(0,0)}
 function formView(){
- if(S.f.mp)return mpView();
+ if(S.f.rem)return remView();
  if(S.f.bulk)return bulkView();
  const {t,id,pre}=S.f,r=id?D[t].find(x=>x.id===id):null;
  const def={date:today(),rec:'y',kind:'owe'};
@@ -436,68 +434,20 @@ function remind(id,all){
  const key=(d.person||'').trim().toLowerCase(),left=x=>n(x.amt)-n(x.paid),same=x=>x.kind==='owed'&&(x.person||'').trim().toLowerCase()===key;
  const L=all?D.debt.filter(x=>same(x)&&left(x)>0):[d];
  const ph=d.phone||(D.debt.find(x=>same(x)&&x.phone)||{}).phone||'';
- let wa=waPhone(ph);
- if(!wa){const v=prompt('WhatsApp number for '+(d.person||'this person')+' (for example 0712 345 678):',ph);if(v==null)return;wa=waPhone(v);if(!wa){alert('That number does not look right. Please check it and try again.');return}d.phone=v.trim();save();go()}
  const tot=sum(L,left),due=L.map(x=>x.due).filter(Boolean).sort()[0]||'';
  let m='Hello '+(d.person||'').trim()+', this is a friendly reminder that you owe me '+fmt(tot)+'.';
  if(due)m+=(due<today()?' It was due on ':' It is due on ')+dShow(due)+'.';
  m+=' Please pay when you can. Thank you.';
- window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(m),'_blank')}
+ S.y=scrollY;S.f={rem:1,id,phone:ph,msg:m,person:d.person||''};go();scrollTo(0,0)}
+function remView(){const f=S.f;
+ return `<h2>WhatsApp reminder</h2><div class="c"><label for="rm_p">WhatsApp number of ${esc(f.person||'this person')}</label><input id="rm_p" type="tel" inputmode="tel" placeholder="0712 345 678" value="${esc(f.phone)}"><label for="rm_t">Message (write what you want)</label><textarea id="rm_t" rows="7">${esc(f.msg)}</textarea><div class="r" style="margin-top:12px"><button class="b" onclick="remSend()">Open WhatsApp</button><button class="s" onclick="closeF()">Cancel</button></div></div>`}
+function remSend(){const f=S.f,p=$('#rm_p').value.trim(),m=$('#rm_t').value.trim(),wa=waPhone(p);
+ if(!wa){alert('That number does not look right. Please check it and try again.');return}
+ if(!m){alert('Please write a message.');return}
+ window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(m),'_blank');
+ const d=D.debt.find(x=>x.id===f.id);if(d&&d.phone!==p){d.phone=p;save()}
+ closeF()}
 
-/* ---- Paste an M-Pesa message ---- */
-function mpDup(code){code=(code||'').toUpperCase();return !!code&&D.inc.concat(D.exp).some(r=>(r.code||'').toUpperCase()===code||(r.note||'').toUpperCase().indexOf(code)>-1)}
-function mpOne(txt,code){
- const t=txt.replace(/\s+/g,' ').trim(),o={code:code||'',type:'',name:'',amt:0,date:today(),cat:'',note:''},K='(?:Ksh|KES)\\.?\\s*',pad=v=>String(v).padStart(2,'0');
- let m=t.match(new RegExp(K+'([\\d,]+(?:\\.\\d+)?)','i'));if(m)o.amt=n(m[1].replace(/,/g,''));
- if(/revers/i.test(t))o.type='';
- else if(/you have received|received\s+(?:Ksh|KES)/i.test(t))o.type='inc';
- else if(/sent to|paid to|you bought|withdraw|airtime/i.test(t))o.type='exp';
- let acct='';
- if(o.type==='inc'){m=t.match(/from\s+(.+?)\s+(?=\+?\d[\d*]{6,}|on\s+\d)/i);if(m)o.name=m[1].replace(/\.$/,'')}
- else if(o.type==='exp'){
-  if(/withdraw/i.test(t)){o.name='Cash withdrawal';o.cat='Cash withdrawal'}
-  else if(/airtime/i.test(t)&&!/sent to|paid to/i.test(t)){o.name='Airtime';o.cat='Airtime & data'}
-  else{m=t.match(/(?:sent to|paid to)\s+(.+?)\.?\s+(?:for account\s+(\S+)\s+)?(?=(?:\+?\d[\d*]{6,}\s+)?on\s+\d)/i);if(m){o.name=m[1];acct=m[2]||''}}}
- m=t.match(/\bon\s+(\d{1,2})\/(\d{1,2})\/(\d{2,4})/i);
- if(m){let y=+m[3];if(y<100)y+=2000;const mo=+m[2],dd=+m[1];if(mo>=1&&mo<=12&&dd>=1&&dd<=31)o.date=y+'-'+pad(mo)+'-'+pad(dd)}
- m=t.match(new RegExp('Transaction cost,?\\s*'+K+'([\\d,]+(?:\\.\\d+)?)','i'));
- o.note=['M-Pesa'+(o.code?' '+o.code:''),acct?'account '+acct:'',m&&n(m[1].replace(/,/g,''))>0?'fee '+m[1].replace(/,/g,''):''].filter(Boolean).join(' · ');
- return o}
-function mpParse(text){
- const re=/\b([A-Z0-9]{10})\s+Confirmed\b/g,hits=[];let m;
- while((m=re.exec(text)))hits.push({i:m.index,c:m[1]});
- if(!hits.length){const r=mpOne(text,'');return r.amt?[r]:[]}
- return hits.map((h,k)=>mpOne(text.slice(h.i,k+1<hits.length?hits[k+1].i:undefined),h.c)).filter(r=>r.amt)}
-function openMp(){S.y=scrollY;S.f={mp:1,text:'',rows:null,err:''};go();scrollTo(0,0)}
-function mpRead(){const tx=$('#mp_t').value,rows=mpParse(tx),seen=new Set();
- if(!rows.length){S.f.text=tx;S.f.err='I could not find an M-Pesa message here. Paste the whole message, starting with the code (for example SGH7K2L9QW Confirmed).';go();return}
- rows.forEach(r=>{r.dup=mpDup(r.code)||(r.code&&seen.has(r.code));if(r.code)seen.add(r.code);r.ok=!r.dup&&!!r.type;if(!r.name)r.name=r.type==='inc'?'M-Pesa received':'M-Pesa payment'});
- S.f.rows=rows;S.f.err='';go();scrollTo(0,0)}
-function mpSync(){const f=S.f;if(!f.rows)return;f.rows.forEach((r,i)=>{r.ok=$('#m'+i+'ok').checked;r.type=$('#m'+i+'t').value;r.name=$('#m'+i+'n').value.trim();r.amt=n($('#m'+i+'a').value);r.date=$('#m'+i+'d').value||today()})}
-function mpBack(){S.f.rows=null;go()}
-function mpView(){
- const f=S.f;
- if(!f.rows)return `<h2>Paste M-Pesa message</h2><div class="c"><label for="mp_t">Copy your M-Pesa message and paste it here. You can paste many messages at once.</label><textarea id="mp_t" rows="7" placeholder="SGH7K2L9QW Confirmed. You have received Ksh1,500.00 from ...">${esc(f.text)}</textarea><p class="mu">The message is read on your phone only. You will check every record before it is saved.</p>${f.err?`<p class="red"><b>${esc(f.err)}</b></p>`:''}<div class="r"><button class="b" onclick="mpRead()">Read message</button><button class="s" onclick="closeF()">Cancel</button></div></div>`;
- return `<h2>Check the records</h2><p class="mu">Found ${f.rows.length} ${f.rows.length===1?'message':'messages'}. Ticked records will be saved. You can change anything first.</p>`+f.rows.map((r,i)=>`<div class="c"><div class="row"><label class="mpk"><input type="checkbox" id="m${i}ok" ${r.ok?'checked':''}><b>${esc(r.code||'No code')}</b></label>${r.dup?'<span class="mpd">Already recorded</span>':''}</div>
-<label for="m${i}t">Type</label><select id="m${i}t"><option value="">Choose…</option><option value="inc" ${r.type==='inc'?'selected':''}>Money In</option><option value="exp" ${r.type==='exp'?'selected':''}>Money Out</option></select>
-<label for="m${i}n">Name</label><input id="m${i}n" value="${esc(r.name)}">
-<div class="r"><div><label for="m${i}a">Amount</label><input id="m${i}a" type="number" inputmode="decimal" step="any" value="${esc(r.amt)}"></div><div><label for="m${i}d">Date</label><input id="m${i}d" type="date" value="${esc(r.date)}"></div></div>
-<div class="mu">${esc(r.note)}</div></div>`).join('')+`<div class="r" style="margin-top:12px"><button class="b" onclick="mpSave()">Save ticked records</button><button class="s" onclick="mpBack()">Back</button></div><div class="r"><button class="s" onclick="closeF()">Cancel</button></div>`}
-function mpSave(){
- mpSync();const rows=S.f.rows.filter(r=>r.ok);
- if(!rows.length){alert('Nothing is ticked.');return}
- for(const r of rows){const i=S.f.rows.indexOf(r)+1;if(!r.type){alert('Message '+i+': choose Money In or Money Out.');return}if(!r.name){alert('Message '+i+': please type a name.');return}if(!(r.amt>0)){alert('Message '+i+': please enter the amount.');return}}
- const dups=rows.filter(r=>mpDup(r.code));
- if(dups.length&&!confirm(dups.length+' of the ticked messages ('+dups.map(r=>r.code).join(', ')+') are already recorded. Add them again?'))return;
- const seen=new Set(),out=[];
- rows.forEach(r=>{if(r.code&&seen.has(r.code)&&!dups.includes(r))return;if(r.code)seen.add(r.code);
-  const b={id:uid(),date:r.date,amt:r.amt,paid:r.amt,due:'',note:r.note,code:r.code};
-  out.push(r.type==='inc'?['inc',Object.assign(b,{src:r.name})]:['exp',Object.assign(b,{item:r.name,cat:r.cat})])});
- out.forEach(([t,o])=>{D[t].push(o);reveal(t,o.date)});
- const ts=[...new Set(out.map(x=>x[0]))],hidden=S.m&&out.some(([,o])=>(o.date||'').slice(0,7)!==S.m);
- if(hidden)S.m='';if(ts.length===1)S.v=ts[0];
- save();S.f=null;go();scrollTo(0,0);
- alert('Saved '+out.length+(out.length===1?' record.':' records.')+(hidden?'\nShowing all months so you can see them.':''))}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=[['Type','Date','Name','Category/Kind','Total','Paid/Received','Balance','Due','Repeats monthly']];
  D.inc.forEach(r=>rows.push(['Income',r.date,r.src,'',r.amt,r.paid,n(r.amt)-n(r.paid),r.due,'']));
@@ -540,7 +490,7 @@ function homeTop0(){const has=['inc','exp','bud','xin','debt'].some(t=>D[t].leng
  return curCard()+`<div class="r"><button class="b" onclick="openF('inc')">+ Money received</button><button class="b" onclick="openF('exp')">+ Money spent</button></div>`+
  
  (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Your last backup is ${D.lastBackup?'more than 2 weeks old':'not done yet'}. Save one now so you never lose your records.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
-function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Plan</b>: set what you expect to spend each month, or tick “repeats every month”.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>M-Pesa message</b>: on Money In or Money Out, tap <b>Paste M-Pesa message</b>, paste it, check the details, then save.</li><li><b>Reminder</b>: on Debts, tap <b>WhatsApp reminder</b> under someone who owes you.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
+function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Plan</b>: set what you expect to spend each month, or tick “repeats every month”.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>Reminder</b>: on Debts, tap <b>WhatsApp reminder</b> under someone who owes you. Write your own message, then send.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
 function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!['inc','exp','bud','xin','debt'].some(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nGoogle sync is ON: this will also replace the records on your other devices.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],cur:'KSh'},d);['inc','exp','bud','xin','debt'].forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();alert('Backup imported successfully.')}}catch(e){alert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
 // ===== Google sync: saves one JSON file in the user's hidden Google Drive app folder =====
 const GCID='1019270389969-00g1j1h0iuehl86bog9s59u019rh5njd.apps.googleusercontent.com';   // <- OAuth "Web application" Client ID (see SYNC-SETUP.md)
