@@ -11,6 +11,7 @@ A one-page app that works offline. All records stay on your own phone/computer (
 - **More**: add identities, change currency, download backup, restore, export CSV for Excel.
 - **Clickable dashboard**: tap key totals to open the relevant detailed records.
 - **Foldable records**: expand/collapse months and days to manage large volumes of daily entries.
+- **Google sync**: records can be saved in the user's own Google account and kept in step across phone and computer. See `SYNC-SETUP.md`.
 - **PREPFIX branding**: supplied logo is used in the header and as the install/app icon.
 
 ## Put it online (one time, about 5 minutes)
