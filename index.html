@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MY MONEY TOOLKIT · Track it. Plan it. Keep it.</title>
+<title>Money Toolkit · Track it. Plan it. Keep it.</title>
 <meta name="description" content="Stays on your phone. Track income, spending, budget and debts. Works offline. $12 per year.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PREPFIX">
@@ -17,12 +17,13 @@
 <meta name="twitter:title" content="My Money Toolkit">
 <meta name="twitter:description" content="Track. Plan. Keep. $12 per year">
 <meta name="twitter:image" content="https://prepfix.github.io/Money-Toolkit/link-preview-4.png">
-<link rel="icon" type="image/png" sizes="64x64" href="./app-favicon-64.png">
-<link rel="apple-touch-icon" href="./app-icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./mt-favicon-64.png">
+<link rel="apple-touch-icon" href="./mt-icon-180.png">
 <meta name="theme-color" content="#0b5d3f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PREPFIX Money">
+<meta name="apple-mobile-web-app-title" content="Money Toolkit">
+<meta name="application-name" content="Money Toolkit">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <style>
@@ -255,15 +256,36 @@ details.sm{margin:6px 0 0;font-size:13px}details.sm summary{cursor:pointer;color
 
 .lpk{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:18px}
 .lpc{background:var(--card);color:var(--tx);border-radius:16px;padding:16px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)}.lpc input{margin:2px 0}.lpc button{width:100%;margin:0}
+.uibox{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px;animation:uif .15s ease-out}
+@keyframes uif{from{opacity:0}to{opacity:1}}
+.uicard{max-width:420px;width:100%;margin:0!important;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.uit{display:block;font-size:17px;margin-bottom:2px}
+.uitx{font-size:15px;line-height:1.55;margin:8px 0 0;overflow-wrap:anywhere}
+.uiin{margin-top:12px!important}
+.uib{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.uib button{min-width:100px;margin:0!important}
+.uidel{background:#c62828!important;box-shadow:0 8px 16px -8px #c62828!important}
+.kesl{display:block;margin-top:8px;font-size:12.5px;color:var(--mu);text-align:center}
+.qd .qa b{color:#ffd96b}
+.qd .qn{margin-top:10px;background:transparent;border:1px solid rgba(255,217,107,.45);color:#ffd96b;border-radius:99px;padding:5px 12px;font:600 12.5px var(--fb);cursor:pointer}
+.qd .qn:hover{background:rgba(255,217,107,.12)}
+.ftb{all:unset;cursor:pointer;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font:inherit;letter-spacing:inherit;color:#ffe08a}
+.ftb span{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.ftb:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+@media(max-width:999px){nav{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;padding-bottom:8px!important}footer{bottom:0!important;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px))!important;line-height:14px}}
+@media(max-width:400px){footer{letter-spacing:.6px!important;font-size:10px!important}}
+.ctb a{display:flex;align-items:center;gap:12px;margin:8px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);text-decoration:none;font-weight:600}
+.ctb a i{font-style:normal;font-size:20px;width:26px;text-align:center}.ctb a small{display:block;font-weight:400;color:var(--mu);font-size:12.5px}
 </style></head><body>
-<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your phone number, tap Pay, then enter your M-Pesa PIN on your phone. The app opens by itself once paid.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or paying from outside Kenya?</b> Call or WhatsApp us using the contacts below and we will help you pay.</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
+<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your phone number, tap Pay, then enter your M-Pesa PIN on your phone. The app opens by itself once paid.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or paying from outside Kenya?</b> Call or WhatsApp us using the contacts below and we will help you pay.</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
 <header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Track it. Plan it. Keep it.</small><a id="dl" class="dl" hidden></a></div><button class="hq" aria-label="How to use this app" onclick="window.showTour&&showTour()">?</button></header>
 <main id="v"></main>
-<footer>DEVELOPED BY CYRUS IRERI &nbsp;<a href="tel:0720872582">0720872582</a></footer>
 <nav id="nv"></nav>
+<footer><button type="button" class="ftb" onclick="contactBox()" aria-label="Contact the developer, Cyrus Ireri, 0720 872 582">DEVELOPED BY CYRUS IRERI · 0720872582 · <span>CONTACT</span></button></footer>
 <script type="text/plain" id="appcode">
-const QUOTES=[["Record each M-Pesa payment the same day. Records made from memory a week later are usually wrong.", ""], ["Spend two minutes each evening adding the day's spending. It is easier than catching up on a whole month.", ""], ["Write down small buys too: airtime, snacks and boda fares often add up to more than rent.", ""], ["Record money received as soon as it arrives, even small amounts. Income you do not track is easy to spend without noticing.", ""], ["Once a week, open Reports and look at where your money went. Pick one category to reduce by a small amount.", ""], ["Use the same item name each time you record, for example \"Fuel\" not \"petrol\", \"fuel\" and \"gas\". It keeps your totals correct.", ""], ["If you paid only part of a bill, record the part you paid and leave the rest as credit, so you do not forget it.", ""], ["Keep one record per person or item you owe. It makes part payments easy to follow.", ""], ["Save a backup file every week and send it to yourself on WhatsApp. A lost phone should not mean lost records.", ""], ["Check your records against your M-Pesa statement once a month. Missing entries are easy to spot.", ""], ["Look at last month's totals before you plan this month. Your real past spending is the best guide for your plan.", ""], ["Add recurring items such as rent, electricity and school fees to Plan as \"every month\" so they never surprise you.", ""], ["Plan your month on the day your income arrives, before spending begins.", ""], ["Write down your bills with their due dates at the start of the month. Pay the most urgent ones first.", ""], ["Keep your plan realistic. A plan you can actually follow beats a strict one you will quit in a week.", ""], ["If a plan item keeps going over budget, raise it to a realistic figure and cut elsewhere.", ""], ["Plan for food, transport, rent and bills first. Then decide what is left for wants.", ""], ["Add a small \"unexpected\" line to your plan every month, such as 5% of your income. It stops surprises from becoming debt.", ""], ["When your plan is short, reduce wants or find extra income before the month starts, not after it ends.", ""], ["At the end of each month, compare the plan with what happened. Use what you learn to improve the next one.", ""], ["Save first, spend second. When income arrives, move your savings amount aside straight away.", ""], ["Start with a savings amount you can keep up, even KSh 50 or 100 a day. Steady saving matters more than the size.", ""], ["Aim for an emergency fund of one month of basic expenses first, then build towards three.", ""], ["Keep your emergency money separate from the money you spend daily. This makes it harder to use by accident.", ""], ["Do not touch emergency savings for wants. Use it only for real emergencies such as illness or lost income.", ""], ["Save a fixed amount for known big costs such as school fees, rent deposits and festive seasons, a little each month.", ""], ["Set a specific savings goal with an amount and a date, for example KSh 12,000 by June. A clear goal is easier to reach.", ""], ["When income rises, raise your savings amount first before raising your spending.", ""], ["Put unexpected money, such as a bonus or a gift, partly into savings before you spend any of it.", ""], ["Use a chama or savings group if it helps you stay disciplined, but only join one you trust and understand.", ""], ["Do not leave all your savings in cash at home. Keep it somewhere safe and separate from your daily money.", ""], ["Before a big purchase, wait 24 hours. If you still need it and can pay without borrowing, then buy.", ""], ["Compare prices at two or three places before buying anything costly. It can save a real amount.", ""], ["Buy basic items in bulk only when you can afford it and will use them. Do not stock up with money you need for bills.", ""], ["Look for the cheapest option that still does the job. Paying more does not always mean getting more.", ""], ["Before you buy on credit, add up the full amount you will pay in the end, not just the first payment.", ""], ["Cook at home when you can. Eating out regularly costs far more than people expect.", ""], ["Review your subscriptions, data bundles and airtime habits monthly and cut what you do not use.", ""], ["Avoid buying only because others have it. Ask whether it helps your life or only your image.", ""], ["Repair and maintain what you own. A small repair costs far less than a replacement.", ""], ["Do not carry more cash than you need for the day. Money in your pocket tends to get spent.", ""], ["Only borrow for things that help you earn or solve real needs, and only what you can repay on time.", ""], ["Before borrowing, write down the amount, the repayment date and how you will find the money.", ""], ["Avoid borrowing from many lenders at once. It becomes hard to track and harder to repay.", ""], ["Pay more than the minimum when you can. It shortens the debt and reduces what you pay overall.", ""], ["When you have several debts, list them all. Pay the smallest first for quick wins, or the most expensive first to save more. Pick one and stick to it.", ""], ["Always agree repayment dates and amounts clearly, and record them. Clear terms protect friendships.", ""], ["Remind people who owe you early and politely, on or just before the due date. Delays often start with forgetting.", ""], ["Record part payments from people who owe you as they arrive, so the balance is always correct.", ""], ["Do not lend more than you could afford to lose. Treat large loans to friends and family carefully.", ""], ["If you cannot pay on time, tell the person early and propose a new date. Silence makes things worse.", ""], ["Clear small debts quickly. Each one you finish frees money and reduces stress.", ""], ["Stop adding new debt while you are paying off old debt, if you can.", ""], ["Check the interest and fees on any loan before accepting it. Cheap-looking loans can become costly.", ""], ["Never borrow to pay for a loan unless there is no other choice and you have a plan to stop.", ""], ["Keep one list of everyone you owe and everyone who owes you. Clarity makes it easier to plan.", ""], ["Record every source of income separately so you can see which one actually pays well.", ""], ["If you rely on one source of income, begin planning a small second source with the skills you already have.", ""], ["When income is irregular, plan with your lowest recent month and treat anything above it as a bonus.", ""], ["In good months, put extra money aside for the lean months that usually follow.", ""], ["Record business income and personal spending separately. Mixed money hides whether the business is really profitable.", ""], ["Pay yourself a fixed amount from your business each month, instead of taking money whenever you need it.", ""], ["Mark expected income in Plan so you can see the gap between what you expect and what you need.", ""], ["Do not count on money until it arrives. Plan with what you have received, not what you hope for.", ""], ["Raise your prices or ask for pay that matches your costs, at least once a year.", ""], ["Keep learning a skill that earns. The best long-term income boost is something people will pay you for.", ""], ["Treat every payment you receive as something to plan, not something to spend at once.", ""], ["Small improvements add up. Cutting KSh 100 a day from spending frees up KSh 3,000 a month.", ""], ["Check your records and your plan at the same time each week. A fixed time makes it a habit.", ""], ["Do one money task each day, however small: record, plan, save or follow up on a debt.", ""], ["Tell one trusted person about your money goal. It is easier to stay on track when someone knows.", ""], ["Do not aim for a perfect month. Aim to record honestly and improve a little each month.", ""], ["If you overspend, record it honestly and adjust the next week. Hiding it only makes it repeat.", ""], ["Decide in advance what you will do with extra money, so it does not simply disappear.", ""], ["Say no to requests you cannot afford, and offer what you can instead. Helping others should not put you into debt.", ""], ["Review your goals every month. Remove those that no longer matter and focus on the important ones.", ""], ["Be patient. Money habits usually take a few months to show results.", ""], ["Start today with what you have. A simple record kept regularly is better than a perfect system you never begin.", ""], ["Spend a few minutes talking about money with your family once a month. Shared plans work better than secret ones.", ""], ["Teach children to save a little of any money they receive. Early habits last.", ""], ["Agree on household spending together, so everyone knows the plan and the limits.", ""], ["If you earn together, track each person's income and the shared costs so the household plan is clear.", ""], ["Do not hide debts from the people who share your finances. Plans made together are easier to keep.", ""], ["School fees come at the same time every term. Save a little each month so they never arrive as a shock.", ""], ["Prepare for festive seasons early. Set a limit for gifts, travel and food, and save towards it.", ""], ["Plan for annual costs such as insurance, licences and renewals by dividing each by 12 and saving monthly.", ""], ["Keep copies of important documents and receipts in a safe place. You will need them for loans, claims and school.", ""], ["Insurance and medical cover cost money now but can prevent a large loss later. Consider what you can afford.", ""], ["Check that your savings are somewhere safe and that you know how to reach them quickly.", ""], ["Review your finances at the end of each year and write down three things to improve next year.", ""], ["At the start of each year, set a savings target and divide it by 12 so you know the monthly amount.", ""], ["Use dates and reminders for payments you must make. A late fee is money wasted.", ""], ["Keep your PIN and passwords private, and be careful with fake messages asking for money or codes.", ""], ["Never share your M-Pesa PIN or the codes you receive. Real companies will not ask for them.", ""], ["Be careful with offers that promise quick, large returns. If it sounds too good to be true, it usually is.", ""], ["Before putting money into any scheme or investment, ask who runs it, how it makes money and whether you can afford to lose it.", ""], ["Never invest money you will need for rent, food or school fees.", ""], ["Understand any contract before you sign it. Ask for it in writing and keep a copy.", ""], ["Check your M-Pesa and bank messages for charges and fees. Small fees repeated often add up.", ""], ["Withdraw only what you need. Keeping money in your account makes it harder to overspend.", ""], ["Lock the app with a PIN on your phone so your records stay private.", ""], ["Remember the purpose of your savings. A picture or note of your goal can help you stay committed.", ""], ["Celebrate small wins, such as a debt cleared or a savings target reached. Progress keeps you going.", ""], ["Your money skills grow every time you record and review. Keep going, one entry at a time.", ""], ["Look back at your first month of records and compare. Seeing progress is a strong reason to continue.", ""], ["Good money habits are boring, and that is why they work. Stay consistent.", ""], ["A month of honest records teaches you more about your money than a year of guessing.", ""], ["You do not need a big income to start. You need a plan, honest records and steady habits.", ""], ["Set a weekly spending limit for food and transport. Weekly limits are easier to follow than one big monthly figure.", ""], ["Keep your cash in separate envelopes or accounts for rent, food and savings, so each one has a clear job.", ""], ["Before month end, check how much is left in each plan item. Adjust spending for the last week instead of overspending.", ""], ["Pay rent and other fixed bills as soon as income arrives, so the money is not spent on something else.", ""], ["If your income is paid late, plan a small buffer so you are not forced to borrow for basic needs.", ""], ["When you pay a bill on credit, record the due date. A clear date is the best reminder.", ""], ["Round up your savings. If you plan to save KSh 470, save KSh 500.", ""], ["List your three biggest spending categories each month. Cutting 10% from these makes the biggest difference.", ""], ["Take five minutes at the end of every month to write what worked and what did not.", ""], ["Treat saving like a bill you owe to yourself. Pay it every month.", ""], ["Keep a note of one lesson from each month. After a year you will have your own money guide.", ""], ["Track it. Plan it. Keep it.", ""]];
+const PRINCIPLES={"Saving": [["Pay yourself first. Move your saving on the day money comes in, before you spend anything.", "When you record income, tap Move money and send your saving to your savings account the same day."], ["Save a fixed share of every income, even if it is only 10%. The habit matters more than the amount.", "In Goals & Plan, set a savings goal and add to it every time you record money in."], ["Build an emergency fund that covers 3 to 6 months of your basic needs before anything else.", "Check Reports for what you spend in a normal month, then create a goal called Emergency fund with that target."], ["Keep savings in a different account from spending money. What you cannot see easily, you spend less.", "Add your SACCO, chama or savings account in Accounts so its balance stays separate from M-Pesa."], ["Small amounts saved regularly beat big amounts saved once in a while.", "Look at your goal’s progress bar every week and add something, however small."], ["Give every saving a purpose and a date. A clear target keeps you going.", "Each savings goal has a target and a date; the app shows how much you need to put away each month."], ["Save at least half of any unexpected money: bonus, gift, harvest sale or refund.", "Record it in Money In, then use Move money to put half into a goal right away."], ["Savings are for their purpose or a real emergency, not for wants.", "If you take money out of a goal, record it with Move money so you can see the gap and refill it."], ["Make saving automatic so it does not depend on willpower: a standing order or a locked savings account.", "Still record each automatic saving with Move money so your account balances stay true."], ["If you cannot save this month, cut one expense instead of skipping saving.", "Open Reports, find your biggest spending category, and reduce it by the amount you wanted to save."], ["Save monthly for big yearly costs like school fees or insurance, so they never catch you unprepared.", "Add them in Plan with the month you need them; anything not covered is carried forward so you see it."], ["When your income goes up, raise your saving before you raise your spending.", "When a new income shows in Money In, increase the monthly amount for your savings goal."], ["A chama or SACCO gives saving discipline. Know its rules for withdrawals, loans and meetings.", "Add the chama or SACCO as an account and record each contribution as a money move into it."], ["Money kept for a near goal should be safe and easy to reach, not in something risky.", "Keep short-term goals linked to a savings account, and longer goals to investments."], ["Celebrate when you reach a saving milestone, but do not spend the savings to celebrate.", "When a goal reaches 100%, set the next one straight away in Goals & Plan."]], "Investing": [["Invest only money you will not need soon. Build your emergency fund first.", "Check that your Emergency fund goal is full before moving money into investments."], ["Understand what you invest in: how it makes money, the risks, and how you get your money out.", "Write these answers in the note when you record the investment."], ["If someone promises high, quick or guaranteed returns, walk away. That is how pyramid schemes trap people.", "Only record investments you can check. If you cannot explain where the profit comes from, do not invest."], ["Do not put all your money in one place. Spread it across different investments.", "Look at What I have in your report: if one item is most of your wealth, plan your next investment elsewhere."], ["Start early, even with small amounts. Time lets returns grow on top of returns.", "Set a monthly investing goal in Goals & Plan and add to it regularly."], ["Check the fees and charges. High costs can eat most of your returns.", "Record fees as their own spending category so you can see what investing really costs you."], ["Investing in your own skills often pays the best return: training that helps you earn more.", "Add a goal for a course or tool that will raise your income."], ["Before starting a business, test it small and keep records from the first day.", "Use a separate account for the business so its money in and out does not mix with your personal money."], ["Use licensed institutions only. Check that a bank, SACCO or fund is registered with the right regulator.", "Add the institution as an account only after you have confirmed it is licensed."], ["Never put borrowed money into anything risky. If it fails, you still owe the loan.", "Before investing, check the Debts tab: clear expensive debt first."], ["Reinvest your returns instead of spending them, and your investment keeps growing.", "When a dividend or profit arrives, record it in Money In, then move it back into the investment."], ["Review your investments once or twice a year, calmly. Do not panic over daily ups and downs.", "Update each investment’s value in Assets every six months."], ["Before buying land, do a title search and get a written agreement before you pay anything.", "Record the land in Assets only after the documents are confirmed, and note where they are kept."], ["Know why you are investing and when you will need the money. The goal decides the investment.", "Write the purpose and target date in the note of each investment or goal."], ["Never invest because of pressure or excitement. Take time and ask more than one person you trust.", "Wait at least a week before recording a new investment and moving money into it."]], "Income": [["Know exactly how much reaches your hand each month after all deductions. Plan with that figure.", "Record every amount you receive in Money In, even small ones."], ["Build more than one source of income so one loss does not stop everything.", "Money In shows each source separately. Aim to add one more source this year."], ["Plan your monthly needs with your regular income, and treat irregular income as a bonus.", "Use expected income for regular pay, and record irregular money only when it arrives."], ["Follow up on money people owe you. Unpaid income is still lost income.", "In Debts, list people who owe you and use WhatsApp reminder to follow up politely."], ["Grow your income by improving your skills, adding side work or charging fairly for what you offer.", "Compare months in Reports to see whether your income is growing."], ["Price your goods or services to cover all your costs plus a profit, not just what others charge.", "Record all costs of your work in Money Out so you know your real cost before setting a price."], ["Know your busy and slow months. Save from the busy months to carry you through the slow ones.", "Look at This month compared with last month in your report, and plan ahead for slow months."], ["Agree payment terms in writing and ask to be paid on time.", "Record expected payments with their due date so the app reminds you what is coming."], ["Keep business money separate from personal money. Mixing them hides whether the business makes profit.", "Create a separate account for the business in Accounts."], ["Track income by source to see which work is really worth your time.", "Use the same source name each time in Money In so your totals per source stay correct."], ["When income rises, do not let spending rise just as fast. Keep the difference.", "After a pay rise, move the extra amount into a savings goal before it gets spent."], ["Protect your ability to earn: your health, your tools and your good name.", "Plan for health cover and tool repairs in Plan so they do not interrupt your income."], ["Do not spend money before it is received. Expected is not the same as earned.", "Keep expected money in expected income until it arrives, then record it in Money In."], ["Give receipts and keep records of every sale. They protect you and show your real income.", "Record each sale the same day with a short note of who paid."], ["Review your income every quarter and look for one way to increase it.", "Open Reports every three months and compare your income sources."]], "Expenses": [["Track every shilling for one month. You will be surprised where your money goes.", "Record every purchase in Money Out, including airtime, snacks and fares."], ["Needs come before wants. Food, rent, school fees and transport first, then the rest.", "Use categories in Money Out so Reports shows how much went to needs and how much to wants."], ["Wait 24 hours before buying any want above an amount you set. Many wants disappear by the next day.", "Add the item to Plan instead of buying it now, and decide the next day."], ["Small daily spending adds up. A little each day can be more than your rent by month end.", "Look at your smallest categories in Reports; together they are often surprisingly big."], ["Plan your spending before the month starts, not after the money is gone.", "At the start of each month, add your planned costs in Plan and your regular costs in Bills."], ["Compare prices before buying, and buy in bulk only what you will really use.", "Use the note field to record where you found a better price."], ["Watch the charges: M-Pesa fees, bank charges and penalties are expenses too.", "Record charges in their own category so you can see and reduce them."], ["Check that the account has enough before you spend from it.", "Choose the paying account when you record spending; the app warns you if it will go below zero."], ["To spend less, cut your biggest category first. Small cuts there save more than big cuts elsewhere.", "Open Reports, find your largest spending category and set a lower amount for it next month."], ["Avoid shopping when you are emotional, tired or under pressure.", "If you made a purchase you regret, note why. The pattern helps you avoid it next time."], ["Set a monthly amount for contributions like harambees and family support, and stay within it.", "Add a Contributions bill or plan item so this giving is planned, not a surprise."], ["Review regular costs often: subscriptions, data bundles, memberships. Cancel what you do not use.", "Go through your list in Bills and remove anything you no longer need."], ["Pay bills on time to avoid penalties and disconnection costs.", "Bills shows what is due and what is in arrears. Clear arrears first."], ["Spend on things that last and give value, not just things that are cheap today.", "Note in Money Out what you expect an item to last, and see whether it was worth it."], ["Before any big purchase, check how it fits your goals and bills for the month.", "Look at What I am left with in your report before making the purchase."]], "Debts": [["Borrow only for needs or for things that will earn money, never for wants.", "Before borrowing, note in Debts what the loan is for and how it will be repaid."], ["Know the full cost of a loan: interest, fees and penalties, not just the monthly payment.", "Record the full amount you will repay, not just what you received."], ["Mobile loans are fast but costly. Avoid taking a new one to repay an old one.", "List every mobile loan in Debts so you can see the true total you owe."], ["Pay on time. Late payments bring penalties and can get you listed with a credit bureau.", "Record each repayment with + I paid so you always know what is left."], ["List all your debts. Pay the most expensive first, while paying at least the minimum on the others.", "Debts shows everything you owe in one place. Sort out the costliest one first."], ["Keep all your loan repayments below one third of your monthly income.", "Compare your monthly repayments with your total in Money In."], ["If you cannot pay, talk to the lender early. Hiding makes it worse.", "Note any new agreement in the debt’s note so you remember the new terms."], ["Lend only what you can afford to lose, and write it down, even with family and friends.", "Record money you lend in Debts as money owed to you, with the date and amount."], ["Guaranteeing someone’s loan means you may have to pay it. Agree only if you could afford that.", "Note any guarantee in Debts so you remember the risk."], ["Unpaid bills become debt. Clear arrears before they grow.", "Bills shows arrears carried forward from past months. Pay them before new wants."], ["When you finish paying a debt, keep paying the same amount into your savings.", "As soon as a debt is cleared, set a savings goal with the same monthly amount."], ["Read and understand all loan terms before you sign.", "Write the interest rate and the due date in the debt’s note."], ["Avoid buying on credit things that lose value quickly, like phones and clothes.", "Before buying on credit, add the item to Plan and save for it instead."], ["Check your credit status once a year so there are no surprises when you need a loan.", "Add a yearly reminder in Plan to check your credit report."], ["Being free of debt is a goal worth planning for.", "Track your total debt in Reports each month and watch it go down."]], "Assets": [["An asset puts money in your pocket or keeps its value. A liability takes money out.", "Record what you own in Assets, and ask of each: does it earn, or does it cost?"], ["Know your net worth: everything you own minus everything you owe. Watch it grow over time.", "Your report shows What I have and what you owe. Check it every month."], ["Value your assets honestly, at what you could sell them for today, not what you paid.", "Update each asset’s value in Assets when prices change."], ["Protect your assets with insurance and safe storage of documents.", "Note in each asset where its title deed, logbook or receipt is kept."], ["Keep copies of important documents in a second safe place.", "Use the asset’s note to record where the copies are."], ["Maintain what you own. Small repairs now prevent big losses later.", "Plan regular maintenance costs in Plan so they never catch you unprepared."], ["Things that lose value, like a car or a phone, are costs, not investments.", "Record their value in Assets and lower it each year to see their real worth."], ["Before buying land, do a search and a survey and get a written sale agreement before paying.", "Record the land in Assets only once the documents are clear."], ["Keep records of farm and livestock costs and sales to know whether they make a profit.", "Use a separate account or category for the farm in Money In and Money Out."], ["Own different kinds of assets so one loss does not wipe out everything.", "Look at the list in Assets: is most of your value in just one thing?"], ["Let your family know where your important documents are, and plan for who inherits what.", "Your PDF report lists your assets and accounts. Keep a copy somewhere safe."], ["Do not sell productive assets to pay for everyday spending.", "If spending is more than income, cut spending in Reports before you think of selling anything."], ["Grow assets that earn: tools, machines, rental space, livestock.", "Set a savings goal for an asset that will bring income."], ["For assets owned with others, agree the shares in writing.", "Note the co-owners and their shares in the asset’s note."], ["Review what you own every six months. Sell or fix what is wasting money.", "Open Assets twice a year and update each value."]]};
+const PCATS=["Saving", "Investing", "Income", "Expenses", "Debts", "Assets"];
 const K='moneytoolkit1_'+(window.__PH||'');
 function curList(){return [
 ['KSh','Kenyan Shilling','KE'],['USh','Ugandan Shilling','UG'],['TSh','Tanzanian Shilling','TZ'],['RF','Rwandan Franc','RW'],['Br','Ethiopian Birr','ET'],['₦','Nigerian Naira','NG'],['GH₵','Ghanaian Cedi','GH'],['R','South African Rand','ZA'],['E£','Egyptian Pound','EG'],['ZK','Zambian Kwacha','ZM'],['MK','Malawian Kwacha','MW'],['P','Botswana Pula','BW'],['CFA','West/Central African CFA Franc','SN,CI,CM,ML,BF,BJ,TG,NE,GA,CG,TD'],['MAD','Moroccan Dirham','MA'],
@@ -276,7 +298,7 @@ function guessCur(){try{const l=(navigator.languages&&navigator.languages[0])||n
 function curOpts(sel){const L=curList();let h=L.map(c=>`<option value="${esc(c[0])}" ${c[0]===sel?'selected':''}>${esc(c[0])} — ${esc(c[1])}</option>`).join('');
  if(!L.some(c=>c[0]===sel))h=`<option value="${esc(sel)}" selected>${esc(sel)} — my own</option>`+h;
  return h+'<option value="__other">Other… (type my own sign)</option>'}
-function setCur(v){if(v==='__other'){v=prompt('Type your currency sign or short name (for example: KSh, $, €, £, ₦, ¥):','');if(v==null||!v.trim()){go();return}}
+async function setCur(v){if(v==='__other'){v=await uiPrompt('Type your currency sign or short name (for example: KSh, $, €, £, ₦, ¥):','');if(v==null||!v.trim()){go();return}}
  D.cur=v.trim().slice(0,8);gset('curok','1');save();go()}
 function curCard(){const has=TB.some(t=>D[t].length);if(has||gget('curok')==='1')return '';
  return `<div class="c" style="border-color:var(--gd)"><b>Choose your money</b><p class="mu">Pick the currency you use. It shows on every amount. You can change it any time in Reports.</p><select id="curHome" onchange="setCur(this.value)">${curOpts(D.cur)}</select><div class="act"><button class="b" onclick="gset('curok','1');go()">Continue with ${esc(D.cur)}</button></div></div>`}
@@ -317,13 +339,13 @@ function accHist(id){const a=D.acc.find(x=>x.id===id),st=a?(a.date||''):'',ok=r=
  D.debt.forEach(r=>{if(r.acc===id)L.push(['',r.kind==='owe'?'Borrowed from '+r.person:'Lent to '+r.person,r.kind==='owe'?n(r.amt):-n(r.amt),'debt',r.id])});
  return L.sort((x,y)=>String(y[0]).localeCompare(String(x[0])))}
 function accSel(f,v,x){return `<select id="${f}" data-acc="1" onchange="newAccQuick(this)">`+(x?`<option value="">Outside (not one of my accounts)</option>`:`<option value="">— Not linked —</option>`)+D.acc.map(a=>`<option value="${a.id}" ${a.id===v?'selected':''}>${esc(a.name)} · ${fmt(accBal(a.id))}</option>`).join('')+`<option value="__new">+ Add a new account…</option></select>`}
-function fixBal(id){const a=D.acc.find(x=>x.id===id);if(!a)return;const b=accBal(id);
- const v=prompt('How much is really in "'+a.name+'" right now?\n(Check your M-Pesa message, bank app or count the cash.)\n\nThe app shows '+fmt(b)+'.',String(Math.round(b*100)/100));if(v==null||v.trim()==='')return;
- const real=parseFloat(v.replace(/,/g,''));if(isNaN(real)){alert('Please type a number.');return}const d=Math.round((real-b)*100)/100;if(!d){alert('The balance is already correct.');return}
- if(!confirm('Correct "'+a.name+'" from '+fmt(b)+' to '+fmt(real)+'?\n\nThis adds a correction of '+(d>0?'+':'−')+fmt(Math.abs(d))+'. It is not counted as income or spending. If you find the missing record later, add it and correct the balance again.'))return;
+async function fixBal(id){const a=D.acc.find(x=>x.id===id);if(!a)return;const b=accBal(id);
+ const v=await uiPrompt('How much is really in "'+a.name+'" right now?\n(Check your M-Pesa message, bank app or count the cash.)\n\nThe app shows '+fmt(b)+'.',String(Math.round(b*100)/100));if(v==null||v.trim()==='')return;
+ const real=parseFloat(v.replace(/,/g,''));if(isNaN(real)){uiAlert('Please type a number.');return}const d=Math.round((real-b)*100)/100;if(!d){uiAlert('The balance is already correct.');return}
+ if(!await uiConfirm('Correct "'+a.name+'" from '+fmt(b)+' to '+fmt(real)+'?\n\nThis adds a correction of '+(d>0?'+':'−')+fmt(Math.abs(d))+'. It is not counted as income or spending. If you find the missing record later, add it and correct the balance again.'))return;
  D.tr.push({id:uid(),date:today(),from:d<0?id:'',to:d>0?id:'',amt:Math.abs(d),note:'Balance corrected to '+fmt(real),adj:1});save();go()}
-function newAccQuick(el){if(el.value!=='__new')return;const nm=(prompt('Name of the new account (e.g. M-Pesa, Equity Bank, Stima SACCO, Cash at home):','')||'').trim();if(!nm){el.value='';return}
- const ob=prompt('How much money is in "'+nm+'" today? (type 0 if nothing)','0');if(ob==null){el.value='';return}
+async function newAccQuick(el){if(el.value!=='__new')return;const nm=(await uiPrompt('Name of the new account (e.g. M-Pesa, Equity Bank, Stima SACCO, Cash at home):','')||'').trim();if(!nm){el.value='';return}
+ const ob=await uiPrompt('How much money is in "'+nm+'" today? (type 0 if nothing)','0');if(ob==null){el.value='';return}
  const a={id:uid(),name:nm,kind:guessKind(nm),amt:n(ob),date:today(),note:''};D.acc.push(a);save();
  document.querySelectorAll('select[data-acc]').forEach(s=>{const o=document.createElement('option');o.value=a.id;o.textContent=nm+' · '+fmt(a.amt);s.insertBefore(o,s.lastElementChild)});el.value=a.id}
 /* ---- bills: amount every month; what is not paid is carried forward (arrears) ---- */
@@ -389,9 +411,9 @@ function billView(){const M=curM(),B=billsM(M),t0=today();
  <div class="r"><button class="b" onclick="openF('bill')">+ Add bill</button><button class="s" onclick="openB('bill')">+ Add several</button></div>`+
  (L.length?'<div class="dg">'+L.map(card).join('')+'</div>':'<p class="mu">No bills for this month.</p>')+
  (other.length?`<details class="fold"${fk('bill-oth')}><summary><span>Other bills (not started, or ended and cleared) · ${other.length}</span></summary>${other.map(b=>`<div class="c"><div class="row"><b>${esc(b.item)}</b><b>${fmt(b.amt)}</b></div><div class="mu">From ${esc(b.start||'')}${b.end?' to '+esc(b.end):''}</div><div class="act"><button class="s" onclick="openF('bill','${b.id}')">Edit</button><button class="s dl" onclick="del('bill','${b.id}')">Delete</button></div></div>`).join('')}</details>`:'')}
-function payBill(id,full){const b=D.bill.find(x=>x.id===id);if(!b)return;const M=curM(),s=bState(b,M);if(s.left<=0)return;
+async function payBill(id,full){const b=D.bill.find(x=>x.id===id);if(!b)return;const M=curM(),s=bState(b,M);if(s.left<=0)return;
  if(!full){openF('exp',null,{item:b.item,cat:'Bills',amt:s.left,acc:b.acc||'',bill:b.id,bm:M});return}
- if(b.acc){const bl=accBal(b.acc);if(s.left>bl&&!confirm(accN(b.acc)+' has only '+fmt(bl)+'. After paying '+fmt(s.left)+' it will be '+fmt(bl-s.left)+'.\n\nRecord the payment anyway?'))return}
+ if(b.acc){const bl=accBal(b.acc);if(s.left>bl&&!await uiConfirm(accN(b.acc)+' has only '+fmt(bl)+'. After paying '+fmt(s.left)+' it will be '+fmt(bl-s.left)+'.\n\nRecord the payment anyway?'))return}
  D.exp.push({id:uid(),date:today(),item:b.item,cat:'Bills',amt:s.left,paid:s.left,due:'',note:'Bill for '+ml(M)+(s.carried>0?' (arrears included)':''),acc:b.acc||'',bill:b.id,bm:M});save();go()}
 
 /* ---------- Plan screen ---------- */
@@ -412,7 +434,7 @@ function planView(){const M=curM(),P=planM(),cur=P.P.filter(b=>!pCarried(b)),car
  (fut.length?`<details class="fold"${fk('pl-fut')}><summary><span>Coming months · ${fut.length}</span><b>${fmt(sum(fut,b=>n(b.amt)))}</b></summary>${grpM(fut).sort((a,b)=>a[0].localeCompare(b[0])).map(([m,L])=>`<details class="fold sub"${fk('pl-f',m)}><summary>${esc(ml(m))} · ${L.length} <span style="margin-left:auto">${fmt(sum(L,b=>n(b.amt)))}</span></summary>${L.map(b=>card(b,0)).join('')}</details>`).join('')}</details>`:'')+
  (past.length?`<details class="fold"${fk('pl-past')}><summary><span>Done or dropped · ${past.length}</span></summary>${past.map(b=>card(b,0)).join('')}</details>`:'')}
 function spendPlan(id){const b=D.bud.find(x=>x.id===id);if(!b)return;const lf=pLeft(b);openF('exp',null,{item:b.item,amt:lf||n(b.amt),acc:b.acc||'',plan:b.id})}
-function dropPlan(id,on){const b=D.bud.find(x=>x.id===id);if(!b)return;if(on&&!confirm('Drop "'+b.item+'"? It will stop being carried forward. You can bring it back later.'))return;if(on)b.drop=1;else delete b.drop;save();go()}
+async function dropPlan(id,on){const b=D.bud.find(x=>x.id===id);if(!b)return;if(on&&!await uiConfirm('Drop "'+b.item+'"? It will stop being carried forward. You can bring it back later.'))return;if(on)b.drop=1;else delete b.drop;save();go()}
 
 /* ---------- Home cards ---------- */
 function haveCard(){const H=haveNow();
@@ -641,9 +663,9 @@ function quickView(){const f=S.f,X=f.k==='inc',A=(X?D.inc:D.exp).slice().sort((a
  <p class="mu" style="margin-bottom:0">Saved with today’s date, fully paid. For credit, another date, a bill or a plan item, use the <a href="#" onclick="qFull();return false">full form</a>.</p></div>`}
 function qVals(){const a=n((document.getElementById('q_amt')||{}).value),nm=((document.getElementById('q_nm')||{}).value||'').trim(),e=document.getElementById('q_acc');let ac=e?e.value:'';if(ac==='__new')ac='';return{a,nm,ac}}
 function qFull(){const f=S.f,v=qVals(),X=f.k==='inc';S.f=null;openF(f.k,null,{amt:v.a||'',[X?'src':'item']:v.nm,acc:v.ac})}
-function quickSave(){const f=S.f,X=f.k==='inc',v=qVals();
- if(!(v.a>0)){alert('Please enter the amount.');return}if(!v.nm){alert(X?'Who paid you? Type it or tap one of the names.':'What was it for? Type it or tap one of the names.');return}
- if(!X&&v.ac){const bl=accBal(v.ac);if(v.a>bl&&!confirm(accN(v.ac)+' has only '+fmt(bl)+'. After this it will be '+fmt(bl-v.a)+' (below zero).\n\nSave anyway?'))return}
+async function quickSave(){const f=S.f,X=f.k==='inc',v=qVals();
+ if(!(v.a>0)){uiAlert('Please enter the amount.');return}if(!v.nm){uiAlert(X?'Who paid you? Type it or tap one of the names.':'What was it for? Type it or tap one of the names.');return}
+ if(!X&&v.ac){const bl=accBal(v.ac);if(v.a>bl&&!await uiConfirm(accN(v.ac)+' has only '+fmt(bl)+'. After this it will be '+fmt(bl-v.a)+' (below zero).\n\nSave anyway?'))return}
  const r={id:uid(),date:today(),amt:v.a,paid:v.a,due:'',note:'',acc:v.ac};
  if(X)r.src=v.nm;else{r.item=v.nm;const p=D.exp.slice().reverse().find(e=>(e.item||'').trim().toLowerCase()===v.nm.toLowerCase()&&e.cat);r.cat=p?p.cat:''}
  D[f.k].push(r);if(v.ac)gset('la_'+f.k,v.ac);save();S.f=null;go();scrollTo(0,S.y||0);toast((X?'Money in':'Money out')+' saved: '+fmt(v.a)+(v.ac?' · '+accN(v.ac)+' now '+fmt(accBal(v.ac)):''))}
@@ -690,10 +712,10 @@ function pdfReport(){let d=document.getElementById('printrep');if(!d){d=document
  d.innerHTML='<div class="ptb"><button class="b" onclick="pdfPrint()">Print / Save as PDF</button><button class="s" onclick="pdfClose()">Close</button><span>On a phone: choose <b>Save as PDF</b> or your printer. If nothing opens, use your browser’s Share or Print option.</span></div>'+pdfHTML();
  document.body.classList.add('printing');window.__ot=window.__ot||document.title;document.title='My-Money-Report-'+(S.m||'all')+'-'+today();scrollTo(0,0);
  const im=d.querySelector('img');if(im&&!im.complete){im.onload=im.onerror=()=>pdfPrint()}else setTimeout(pdfPrint,250)}
-function pdfPrint(){try{window.print()}catch(e){alert('Printing is not available here. Use your browser’s Share or Print option.')}}
+function pdfPrint(){try{window.print()}catch(e){uiAlert('Printing is not available here. Use your browser’s Share or Print option.')}}
 function pdfClose(){document.body.classList.remove('printing');if(window.__ot){document.title=window.__ot;window.__ot=null}go()}
 
-function persist(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('Could not save on this device.')}}
+function persist(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){uiAlert('Could not save on this device.')}}
 function stamp(){
  D._t=(D._t&&typeof D._t==='object')?D._t:{};
  const now=Date.now(),seen=new Set();let ch=false;
@@ -906,53 +928,53 @@ function bulkView(){
 function saveB(){
  syncB();const f=S.f,t=f.t,out=[],SH=SHF[t];
  for(let i=0;i<f.rows.length;i++){const r=f.rows[i];if(!BF[t].some(([k,,ty])=>ty!=='yn'&&r[k]!==''))continue;
-  if(!r[BF[t][0][0]]||(t!=='acc'&&!(n(r.amt)>0))){alert('Row '+(i+1)+': please fill the name and the amount.');return}
+  if(!r[BF[t][0][0]]||(t!=='acc'&&!(n(r.amt)>0))){uiAlert('Row '+(i+1)+': please fill the name and the amount.');return}
   const o={};SH.forEach(k=>o[k]=f.sh[k]);BF[t].forEach(([k,,ty])=>o[k]=ty==='number'?(r[k]===''?'':n(r[k])):r[k]);
   if('paid' in o){if(o.paid==='')o.paid=(t==='debt')?0:o.amt;if(o.paid>o.amt)o.paid=o.amt}
   if(t==='acc'){o.kind=guessKind(o.name);if(o.amt==='')o.amt=0}if(t==='bud')o.v2=1;if(t==='bill'){o.end='';o.note=''}
   out.push({id:uid(),...o})}
- if(!out.length){alert('Nothing to save yet.');return}
+ if(!out.length){uiAlert('Nothing to save yet.');return}
  D[t].push(...out);if(f.sh.acc)gset('la_'+t,f.sh.acc);save();out.forEach(o=>reveal(t,o.date));closeF();
 }
-function saveF(){
+async function saveF(){
  const {t,id}=S.f,o={};
  FD[t].forEach(([k,,ty])=>{const e=$('#f_'+k);if(!e)return;let v=e.value.trim();if(v==='__new')v='';o[k]=ty==='number'?(v===''?'':n(v)):v});
  const old=id?D[t].find(x=>x.id===id):null,pre=S.f.pre||{};
  if('date' in o&&!o.date&&t!=='bud')o.date=today();
  if(t==='tr'&&o.goal){const g=D.goal.find(x=>x.id===o.goal);if(g&&g.acc&&o.from!==g.acc&&o.to!==g.acc)o.to=g.acc}
- if(t==='goal'&&!o.acc){alert('Choose the account where this money is kept (for example your SACCO or savings account). Tap “+ Add a new account…” if it is not there.');return}
- if(t==='tr'){if(!(o.amt>0)){alert('Please enter the amount.');return}if(o.from===o.to){alert('Choose two different accounts (from and to).');return}}
- if(!o[REQ[t]]){alert('Please fill in the name/description.');return}
+ if(t==='goal'&&!o.acc){uiAlert('Choose the account where this money is kept (for example your SACCO or savings account). Tap “+ Add a new account…” if it is not there.');return}
+ if(t==='tr'){if(!(o.amt>0)){uiAlert('Please enter the amount.');return}if(o.from===o.to){uiAlert('Choose two different accounts (from and to).');return}}
+ if(!o[REQ[t]]){uiAlert('Please fill in the name/description.');return}
  if(t==='goal'&&o.have==='')o.have=0;
- if(t==='acc'){if(o.amt==='')o.amt=0}else if(!(o.amt>0)){alert('Please enter the amount.');return}
- if(t==='bill'){if(!o.start)o.start=curMo();if(o.end&&o.end<o.start){alert('The last month cannot be before the first month.');return}}
+ if(t==='acc'){if(o.amt==='')o.amt=0}else if(!(o.amt>0)){uiAlert('Please enter the amount.');return}
+ if(t==='bill'){if(!o.start)o.start=curMo();if(o.end&&o.end<o.start){uiAlert('The last month cannot be before the first month.');return}}
  if(t==='exp'){if(o.bill){const b=D.bill.find(x=>x.id===o.bill);if(b&&!o.acc)o.acc=b.acc||'';if(!o.cat)o.cat='Bills';o.bm=pre.bill===o.bill&&pre.bm?pre.bm:(old&&old.bill===o.bill&&old.bm?old.bm:(o.date||today()).slice(0,7))}else o.bm='';if(!o.plan)o.plan=''}
  const out=t==='exp'?(o.paid===''?o.amt:Math.min(n(o.paid),n(o.amt))):t==='tr'?n(o.amt):0,src=t==='exp'?o.acc:t==='tr'?o.from:'';
  if(src&&out>0){const bl=accBal(src)+(old&&(t==='exp'?old.acc:old.from)===src?(t==='exp'?n(old.paid):n(old.amt)):0);
-  if(out>bl&&!confirm(accN(src)+' has only '+fmt(bl)+'. After this it will be '+fmt(bl-out)+' (below zero).\n\nSave anyway?'))return}
+  if(out>bl&&!await uiConfirm(accN(src)+' has only '+fmt(bl)+'. After this it will be '+fmt(bl-out)+' (below zero).\n\nSave anyway?'))return}
  if(o.acc)gset('la_'+t,o.acc);
   if('paid' in o){if(o.paid===''||o.paid===undefined)o.paid=(t==='debt')?0:o.amt;if(o.paid>o.amt)o.paid=o.amt}
  if(id)Object.assign(D[t].find(x=>x.id===id),o);else D[t].push(t==='bud'?{id:uid(),v2:1,...o}:{id:uid(),...o});
  save();reveal(t,o.date);closeF();
 }
 async function addPay(t,id){const r=D[t].find(x=>x.id===id),left=n(r.amt)-n(r.paid);
- const a=n(prompt('Amount ('+D.cur+'). Balance is '+left,left));if(!(a>0))return;
+ const a=n(await uiPrompt('Amount ('+D.cur+'). Balance is '+left,left));if(!(a>0))return;
  if(t==='debt'&&D.acc.length){const k=r.kind,c=await choose(k==='owe'?'Paid from which account?':'Received into which account?','Pick the account so that what is left in it stays right.',[...D.acc.map(x=>[x.name+' · '+fmt(accBal(x.id)),x.id]),['Not from my accounts','']]);
   if(c)D.tr.push({id:uid(),date:today(),from:k==='owe'?c:'',to:k==='owe'?'':c,amt:Math.min(a,left),note:(k==='owe'?'Paid debt to ':'Debt paid by ')+(r.person||''),link:'debt:'+id})}
  r.paid=Math.min(n(r.amt),n(r.paid)+a);save();go()}
-function del(t,id){const r=D[t].find(x=>x.id===id);if(!r)return;
+async function del(t,id){const r=D[t].find(x=>x.id===id);if(!r)return;
  if(t==='acc'){const c=[...D.inc,...D.exp,...D.debt,...D.bud,...D.bill,...D.goal].filter(x=>x.acc===id).length+D.tr.filter(x=>x.from===id||x.to===id).length;
-  if(!confirm('Delete the account "'+r.name+'"?'+(c?'\n\n'+c+' record(s) use this account. They will stay, but show as "Not linked".':'')))return;
+  if(!await uiConfirm('Delete the account "'+r.name+'"?'+(c?'\n\n'+c+' record(s) use this account. They will stay, but show as "Not linked".':'')))return;
   [D.inc,D.exp,D.debt,D.bud,D.bill,D.goal].forEach(A=>A.forEach(x=>{if(x.acc===id)x.acc=''}));D.tr.forEach(x=>{if(x.from===id)x.from='';if(x.to===id)x.to=''});D.tr=D.tr.filter(x=>x.from||x.to);D.acc=D.acc.filter(x=>x.id!==id);save();go();return}
- if(t==='bill'){if(!confirm('Delete the bill "'+r.item+'"? It will stop for all months. Payments already recorded stay in Money Out.'))return;D.bill=D.bill.filter(x=>x.id!==id);save();go();return}
- if(t==='debt'&&D.tr.some(x=>x.link==='debt:'+id)){if(!confirm('Delete this debt? Its payments recorded in your accounts are removed too.'))return;D.tr=D.tr.filter(x=>x.link!=='debt:'+id);D.debt=D.debt.filter(x=>x.id!==id);save();go();return}
- if(t==='goal'){if(!confirm('Delete the goal "'+r.item+'"? The money stays in '+accN(r.acc)+'.'))return;D.tr.forEach(x=>{if(x.goal===id)delete x.goal});D.goal=D.goal.filter(x=>x.id!==id);save();go();return}
- if(t==='ast'||t==='tr'||t==='bud'){if(!confirm('Delete this record?'))return;D[t]=D[t].filter(x=>x.id!==id);save();go();return}
+ if(t==='bill'){if(!await uiConfirm('Delete the bill "'+r.item+'"? It will stop for all months. Payments already recorded stay in Money Out.'))return;D.bill=D.bill.filter(x=>x.id!==id);save();go();return}
+ if(t==='debt'&&D.tr.some(x=>x.link==='debt:'+id)){if(!await uiConfirm('Delete this debt? Its payments recorded in your accounts are removed too.'))return;D.tr=D.tr.filter(x=>x.link!=='debt:'+id);D.debt=D.debt.filter(x=>x.id!==id);save();go();return}
+ if(t==='goal'){if(!await uiConfirm('Delete the goal "'+r.item+'"? The money stays in '+accN(r.acc)+'.'))return;D.tr.forEach(x=>{if(x.goal===id)delete x.goal});D.goal=D.goal.filter(x=>x.id!==id);save();go();return}
+ if(t==='ast'||t==='tr'||t==='bud'){if(!await uiConfirm('Delete this record?'))return;D[t]=D[t].filter(x=>x.id!==id);save();go();return}
  const X=t==='xin',T=X?'inc':'exp',F=X?'src':'item',nm=(r.item||'').trim().toLowerCase(),m0=(r.date||'').slice(0,7);
  const L=X?D[T].filter(e=>(e[F]||'').trim().toLowerCase()===nm&&(r.rec==='y'?(e.date||'').slice(0,7)>=m0:(e.date||'').slice(0,7)===m0)):[];
  let msg=r.rec==='y'?'This item repeats every month. Deleting it removes it from ALL months. Delete?':'Delete this record?';
  if(L.length)msg+='\n\nAlso removing '+L.length+' '+(X?'income':'spending')+' record(s) named "'+r.item+'" ('+fmt(sum(L,e=>n(e.amt)))+'), so nothing old is added back if you create it again.';
- if(confirm(msg)){const g=new Set(L.map(e=>e.id));D[t]=D[t].filter(x=>x.id!==id);if(g.size)D[T]=D[T].filter(e=>!g.has(e.id));save();go()}}
+ if(await uiConfirm(msg)){const g=new Set(L.map(e=>e.id));D[t]=D[t].filter(x=>x.id!==id);if(g.size)D[T]=D[T].filter(e=>!g.has(e.id));save();go()}}
 function waPhone(p){let x=String(p||'').replace(/[^\d+]/g,'');if(x[0]==='+')x=x.slice(1);else if(x.slice(0,2)==='00')x=x.slice(2);else if(x[0]==='0')x='254'+x.slice(1);else if(/^[17]\d{8}$/.test(x))x='254'+x;return /^\d{9,15}$/.test(x)?x:''}
 const dShow=iso=>{const d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
 function remind(id,all){
@@ -968,8 +990,8 @@ function remind(id,all){
 function remView(){const f=S.f;
  return `<h2>WhatsApp reminder</h2><div class="c"><label for="rm_p">WhatsApp number of ${esc(f.person||'this person')}</label><input id="rm_p" type="tel" inputmode="tel" placeholder="0712 345 678" value="${esc(f.phone)}"><label for="rm_t">Message (write what you want)</label><textarea id="rm_t" rows="7">${esc(f.msg)}</textarea><div class="r" style="margin-top:12px"><button class="b" onclick="remSend()">Open WhatsApp</button><button class="s" onclick="closeF()">Cancel</button></div></div>`}
 function remSend(){const f=S.f,p=$('#rm_p').value.trim(),m=$('#rm_t').value.trim(),wa=waPhone(p);
- if(!wa){alert('That number does not look right. Please check it and try again.');return}
- if(!m){alert('Please write a message.');return}
+ if(!wa){uiAlert('That number does not look right. Please check it and try again.');return}
+ if(!m){uiAlert('Please write a message.');return}
  window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(m),'_blank');
  const d=D.debt.find(x=>x.id===f.id);if(d&&d.phone!==p){d.phone=p;save()}
  closeF()}
@@ -1095,7 +1117,7 @@ function more(){
  const owed=Q.filter(r=>r.kind==='owed'&&bal(r)>0),owe=Q.filter(r=>r.kind==='owe'&&bal(r)>0),due=r=>r.due?'Due '+r.due:'No due date';
  return bar(true)+'<div class="rwide">'+repBlock()+'</div>'+xlBlock()+``+helpFold()+`
  <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Shown on every amount in the app. Changing it does not convert your amounts, it only changes the sign.</p></div>
- ${subCard()}${lockCard()}${syncCard()}
+ ${subCard()}<h2>Help &amp; contact</h2><div class="c"><p class="mu" style="margin-top:0">Questions, a problem, or an idea for the app? Cyrus is happy to help.</p><button class="b" onclick="contactBox()">Contact Cyrus · 0720 872 582</button></div>${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
  <button class="b" onclick="backup()">Save backup (keeps everything)</button>
  <button class="s" onclick="csv()">Send records to Excel</button>
@@ -1111,19 +1133,21 @@ function homeTop0(){const has=TB.some(t=>D[t].length),old=D.lastBackup?(Date.now
  
  (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Your last backup is ${D.lastBackup?'more than 2 weeks old':'not done yet'}. Save one now so you never lose your records.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
 function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Accounts</b>: add each place you keep money (M-Pesa, bank, SACCO, cash) and what is in it today. Then every Money In and Money Out names its account, so you always see what is left in each. Use <b>Move money</b> when you shift money between accounts. Add your <b>assets</b> here too.</li><li><b>Bills</b>: what you pay every month and which account pays it. Unpaid amounts move to the next month as <b>arrears</b>.</li><li><b>+ button</b>: record money in or out in seconds. Tap one of your usual names instead of typing.</li><li><b>Money Assistant</b> and <b>Money health</b> on Home: what your own records show, and what to fix first.</li><li><b>Savings goals</b> (in Goals &amp; Plan): set a target, choose the account where the money is kept, and tap <b>+ Save money</b> each time you put money in.</li><li><b>Plan</b>: things you intend to do or buy at a certain time. Unfinished items are carried forward until done or dropped.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>Reminder</b>: on Debts, tap <b>WhatsApp reminder</b> under someone who owes you. Write your own message, then send.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
-function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!TB.some(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nGoogle sync is ON: this will also replace the records on your other devices.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh'},d);TB.forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();alert('Backup imported successfully.')}}catch(e){alert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
-// ===== Google sync: saves one JSON file in the user's hidden Google Drive app folder =====
-const GCID='1019270389969-00g1j1h0iuehl86bog9s59u019rh5njd.apps.googleusercontent.com';   // <- OAuth "Web application" Client ID (see SYNC-SETUP.md)
-const GSCOPE='https://www.googleapis.com/auth/drive.appdata';
+function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!TB.some(k=>Array.isArray(d[k])))throw 0;if(await uiConfirm('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nSync is ON: this will also replace the records on your other devices.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh'},d);TB.forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();uiAlert('Backup imported successfully.')}}catch(e){uiAlert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
+// ===== Sync between devices through the PREPFIX server =====
+// Records are locked (AES-GCM) with a key made from the user's sync code BEFORE they leave the device.
+// The server keeps only the locked copy and a fingerprint of the code, so nobody else can read the records.
 const PH=window.__PH||'';
 const KS='pfsync_'+PH+'_';
 const gget=k=>{try{return localStorage.getItem(KS+k)}catch(e){return null}};
 const gset=(k,v)=>{try{if(v==null)localStorage.removeItem(KS+k);else localStorage.setItem(KS+k,String(v))}catch(e){}};
-const gReady=()=>GCID.indexOf('PASTE_')!==0;
-let GFID=null,GREM=null,GT=null,GTX=0,GTC=null,GBUSY=false,GQ=false,GTIMER=null,GTAP=false,GSTAT=gget('on')==='1'?'idle':'off';
-const STXT={idle:'Google connected. Tap Sync now to save',ok:'✓ Saved to Google',busy:'Syncing…',offline:'No internet. Tap Sync now when online',auth:'Tap Sync now to reconnect Google',err:'Could not sync. Tap Sync now to try again',off:''};
+const gReady=()=>typeof API==='string'&&API.indexOf('PASTE_')!==0&&!!(window.crypto&&crypto.subtle);
+if(gget('on')==='1'&&!gget('t'))['on','init','email','last'].forEach(k=>gset(k,null));   // old Google Drive sync: switch off, ask for a sync code instead
+let GREM=null,GBUSY=false,GQ=false,GTIMER=null,GKEY=null,GSTAT=gget('on')==='1'?'idle':'off';
+const STXT={idle:'Sync is on',ok:'✓ Synced',busy:'Syncing…',offline:'No internet. It will sync when you are back online',code:'Sync code needed. Tap “Type sync code”',limit:'Too many wrong sync codes. Try again in an hour',big:'Too many records to sync. Contact 0720 872 582',acc:'Sync paused: your subscription is not active',err:'Could not sync. Tap Sync now to try again',off:''};
 const lastTxt=()=>{const l=+gget('last')||0;return l?'Last synced: '+new Date(l).toLocaleString():'Not synced yet'};
 function gstat(s){GSTAT=s;document.querySelectorAll('.gst').forEach(e=>{e.textContent=STXT[s]||''});document.querySelectorAll('.gls').forEach(e=>{e.textContent=lastTxt()})}
+const syncNorm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
 
 // ---- merge logic (same result on every device, whatever order they sync in) ----
 const EMPTYD=()=>({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh',_cut:0,_t:{}});
@@ -1141,136 +1165,145 @@ function mergeData(a,b){
  o.cur=(b._cut||0)>(a._cut||0)?(b.cur||a.cur):a.cur;o._cut=Math.max(a._cut||0,b._cut||0);
  return o}
 
-// ---- Google sign-in (token only lives in memory) ----
-function loadGIS(){return new Promise((res,rej)=>{
- if(window.google&&google.accounts&&google.accounts.oauth2)return res();
- const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)})}
-async function getToken(interactive,pick){
- if(!pick&&GT&&Date.now()<GTX-300000)return GT;
- if(!interactive&&!pick)throw new Error('auth');   // never open any Google page on its own: only when the user taps
- await loadGIS();
- const hint=pick?'':(gget('email')||'');
- const ask=(prompt,h)=>new Promise((res,rej)=>{
-  if(!GTC)GTC=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSCOPE,callback:()=>{},error_callback:()=>{}});
-  GTC.callback=r=>{if(r&&r.access_token){GT=r.access_token;GTX=Date.now()+(+r.expires_in||3600)*1000;res(GT)}else rej(new Error('auth'))};
-  GTC.error_callback=()=>rej(new Error('auth'));
-  const o={prompt};if(h)o.hint=h;
-  try{GTC.requestAccessToken(o)}catch(e){rej(new Error('auth'))}});
- let tk;
- if(pick)tk=await ask('select_account');
- else if(hint)tk=await ask('',hint);
- else tk=await ask('');
- if(pick||!gget('email'))rememberEmail(tk);
- return tk}
-async function rememberEmail(tk){
- try{const r=await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)',{headers:{Authorization:'Bearer '+tk}});
-  const j=await r.json(),e=j&&j.user&&j.user.emailAddress;if(e){gset('email',e);document.querySelectorAll('.gem').forEach(x=>{x.textContent=e})}}catch(e){}}
-function changeAcct(){
- if(GBUSY)return;
- try{if(GT&&window.google&&google.accounts)google.accounts.oauth2.revoke(GT,()=>{})}catch(e){}
- GT=null;GFID=null;gset('email',null);gset('init',null);gset('last',null);
- GBUSY=false;gstat('busy');
- (async()=>{GBUSY=true;try{await getToken(true,true)}catch(e){GBUSY=false;gstat('auth');go();return}GBUSY=false;go();syncNow(true)})()}
-async function drv(tk,url,opt){
- opt=opt||{};
- const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tk},opt.headers||{})}));
- if(r.status===401){GT=null;throw new Error('auth')}
- if(!r.ok)throw new Error('http'+r.status);
- return r}
-async function findFile(tk){
- const q=encodeURIComponent("name='money-"+PH+".json' and trashed=false");
- const r=await drv(tk,'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&orderBy=createdTime&pageSize=10&fields=files(id)&q='+q);
- const j=await r.json();return j.files&&j.files[0]?j.files[0].id:null}
-async function readFile(tk,id){const r=await drv(tk,'https://www.googleapis.com/drive/v3/files/'+id+'?alt=media');return r.json()}
-async function writeFile(tk,id,data,ka){
- const body=JSON.stringify(data);
- if(id){await drv(tk,'https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',keepalive:!!ka&&body.length<60000,headers:{'Content-Type':'application/json'},body});return id}
- const bd='pf'+Date.now(),meta=JSON.stringify({name:'money-'+PH+'.json',parents:['appDataFolder']});
- const mp='--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+bd+'--';
- const r=await drv(tk,'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:mp});
- return (await r.json()).id}
+// ---- the app's own message boxes (instead of the browser's "prepfix.github.io says" pop-ups) ----
+function uiBox(o){return new Promise(res=>{
+ const prev=document.activeElement,d=document.createElement('div');
+ d.className='uibox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ const lines=String(o.text||'').split('\n').map(x=>esc(x)).join('<br>');
+ d.innerHTML='<div class="c uicard">'+(o.title?'<b class="uit">'+esc(o.title)+'</b>':'')+(lines?'<p class="uitx">'+lines+'</p>':'')+(o.input?'<input class="uiin" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"'+(o.mode?' inputmode="'+o.mode+'"':'')+' placeholder="'+esc(o.ph||'')+'">':'')+'<div class="uib">'+o.btns.map((b,i)=>'<button type="button" class="'+b[2]+'" data-i="'+i+'">'+esc(b[0])+'</button>').join('')+'</div></div>';
+ const inp=d.querySelector('.uiin');if(inp)inp.value=o.def==null?'':String(o.def);
+ const val=i=>o.btns[i][1]==='__in'?inp.value:o.btns[i][1];
+ const done=v=>{d.remove();document.removeEventListener('keydown',kd,true);try{prev&&prev.focus&&prev.focus()}catch(e){}res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(o.esc)}else if(e.key==='Enter'&&(!inp||e.target===inp)){e.preventDefault();e.stopPropagation();done(val(o.btns.length-1))}};
+ d.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)done(val(+b.dataset.i))});
+ document.addEventListener('keydown',kd,true);document.body.appendChild(d);
+ setTimeout(()=>{const f=inp||d.querySelector('button[data-i="'+(o.btns.length-1)+'"]');if(f)f.focus();if(inp)inp.select()},30)})}
+function uiAlert(text,title){return uiBox({title:title||'',text,btns:[['OK',true,'b']],esc:true})}
+function uiConfirm(text,opt){opt=opt||{};const del=opt.danger!=null?opt.danger:/^(delete|drop|remove)\b/i.test(String(text));
+ return uiBox({title:opt.title||'',text,btns:[[opt.no||'Cancel',false,'s'],[opt.ok||(del?(/^drop/i.test(String(text))?'Drop':'Delete'):'OK'),true,del?'b uidel':'b']],esc:false})}
+function uiPrompt(text,def,opt){opt=opt||{};return uiBox({title:opt.title||'',text,input:true,def,ph:opt.ph,mode:opt.mode,btns:[['Cancel',null,'s'],[opt.ok||'OK','__in','b']],esc:null})}
+function uiWait(t){const d=document.createElement('div');d.className='uibox';d.innerHTML='<div class="c uicard"><p class="uitx" style="margin:0">'+esc(t)+'</p></div>';document.body.appendChild(d);return()=>d.remove()}
 
 // ---- small choice box ----
 function choose(title,text,opts){return new Promise(res=>{
- const d=document.createElement('div');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:18px';
- d.innerHTML='<div class="c" style="max-width:420px;width:100%;margin:0"><b>'+esc(title)+'</b><p class="mu" style="font-size:14px">'+esc(text)+'</p>'+opts.map((o,i)=>'<button class="'+(i?'s':'b')+'" style="width:100%;margin:6px 0 0" data-i="'+i+'">'+esc(o[0])+'</button>').join('')+'</div>';
+ const d=document.createElement('div');d.className='uibox';
+ d.innerHTML='<div class="c uicard"><b class="uit">'+esc(title)+'</b><p class="mu" style="font-size:14px">'+esc(text)+'</p>'+opts.map((o,i)=>'<button class="'+(i?'s':'b')+'" style="width:100%;margin:6px 0 0" data-i="'+i+'">'+esc(o[0])+'</button>').join('')+'</div>';
  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();res(opts[+b.dataset.i][1])};
  document.body.appendChild(d)})}
 
+// ---- locking / unlocking the records with the sync code (Web Crypto) ----
+const TE=new TextEncoder(),TD=new TextDecoder();
+const b64=u=>{const a=u instanceof Uint8Array?u:new Uint8Array(u);let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=u=>Array.from(new Uint8Array(u),b=>b.toString(16).padStart(2,'0')).join('');
+async function syncDerive(code){   // one code -> a locking key (stays on the device) + a pass (the server keeps only its fingerprint)
+ const base=await crypto.subtle.importKey('raw',TE.encode(syncNorm(code)),'PBKDF2',false,['deriveBits']);
+ const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:TE.encode('prepfix-money-sync:'+PH),iterations:150000},base,512));
+ return{k:b64(b.slice(0,32)),t:hex(b.slice(32))}}
+async function aesKey(){if(!GKEY)GKEY=await crypto.subtle.importKey('raw',ub64(gget('k')),'AES-GCM',false,['encrypt','decrypt']);return GKEY}
+async function gzip(u8,on){if(!window.CompressionStream||!window.DecompressionStream)return null;
+ const st=new Blob([u8]).stream().pipeThrough(on?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function seal(obj){let body=TE.encode(JSON.stringify(obj)),z=0;try{const c=await gzip(body,1);if(c){body=c;z=1}}catch(e){}
+ const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(),body);
+ return JSON.stringify({v:1,z,iv:b64(iv),ct:b64(ct)})}
+async function unseal(s){const o=JSON.parse(s);let b;
+ try{b=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},await aesKey(),ub64(o.ct)))}catch(e){throw new Error('badcode')}
+ if(o.z){const u=await gzip(b,0);if(!u)throw new Error('browser');b=u}
+ return JSON.parse(TD.decode(b))}
+async function srv(o,ms){
+ const c=window.AbortController?new AbortController():null,tm=setTimeout(()=>c&&c.abort(),ms||30000);
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({p:PH},o)),signal:c?c.signal:undefined});clearTimeout(tm);return await r.json()}
+ catch(e){clearTimeout(tm);return{ok:false,code:'net'}}}
+
 // ---- the sync itself: download, merge, upload ----
 async function syncNow(interactive,ex){
- if(!gReady()||gget('on')!=='1')return;
+ if(!gReady()||gget('on')!=='1'||!gget('t'))return;
  if(GBUSY){GQ=true;return}
  if(!navigator.onLine){gstat('offline');return}
+ if(!interactive&&!ex&&(S.f||document.getElementById('lockscr'))){syncSoon(8000);return}   // never change data on screen while a form is open or the app is locked
  GBUSY=true;gstat('busy');
  try{
-  const tk=await getToken(!!interactive);
-  let fid=GFID||await findFile(tk),remote=null;
-  if(fid){try{remote=await readFile(tk,fid)}catch(e){if(String(e&&e.message)==='http404'){GFID=null;fid=await findFile(tk);remote=fid?await readFile(tk,fid):null}else throw e}}
-  const formOpen=!!S.f;
-  if(formOpen&&!ex&&!interactive){return}             // never change data on screen while a form is open
-  const first=gget('init')!=='1';
-  const hasL=TB.some(t=>D[t].length),hasR=!!remote&&TB.some(t=>(remote[t]||[]).length);
-  if(first&&!hasL&&hasR&&remote.cur)D.cur=remote.cur;
-  let m;
-  if(first&&hasL&&hasR){
-   const c=await choose('Records found on Google','This device has records, and your Google account already has a saved copy from another device. Merge keeps everything from both (you may see doubles if you typed the same records on both). Using the Google copy replaces what is on this device (a backup file is saved first).',[['Merge both','m'],['Use the Google copy','g'],['Cancel','x']]);
-   if(c==='x'){gset('on',null);gset('init',null);gstat('off');go();return}
-   if(c==='g'){backup();m=mergeData(Object.assign(EMPTYD(),{lastBackup:D.lastBackup}),remote)}
-   else m=mergeData(D,remote);
-  }else m=remote?mergeData(D,remote):D;
-  const chL=canon(m)!==canon(D);
-  if(chL&&!formOpen){D=m;snap();persist()}
-  if(!remote||canon(m)!==canon(remote)){const out=pack(chL&&formOpen?m:D);out.at=Date.now();fid=await writeFile(tk,fid,out,ex)}
-  GFID=fid;GREM=JSON.parse(JSON.stringify(pack(chL&&formOpen?m:D)));
-  gset('init','1');gset('last',Date.now());gstat('ok');
-  if(chL&&!S.f)go();
+  for(let n=0;n<3;n++){
+   const g=await srv({a:'syncget',t:gget('t')});
+   if(!g.ok)throw new Error(g.code||'err');
+   const remote=g.none||!g.data?null:await unseal(g.data);
+   const formOpen=!!S.f,first=gget('init')!=='1';
+   const hasL=TB.some(t=>D[t].length),hasR=!!remote&&TB.some(t=>(remote[t]||[]).length);
+   if(first&&!hasL&&hasR&&remote.cur)D.cur=remote.cur;
+   let m;
+   if(first&&hasL&&hasR){
+    const c=await choose('Records found on your other device','This device has records, and your other device has already synced records too. Merge keeps everything from both (you may see doubles if you typed the same records on both). Using the other device’s copy replaces what is on this device (a backup file is saved first).',[['Merge both','m'],['Use the other device’s copy','g'],['Cancel','x']]);
+    if(c==='x'){['on','init','k','t','code'].forEach(k=>gset(k,null));GKEY=null;gstat('off');go();return}
+    if(c==='g'){backup();m=mergeData(Object.assign(EMPTYD(),{lastBackup:D.lastBackup}),remote)}
+    else m=mergeData(D,remote);
+   }else m=remote?mergeData(D,remote):D;
+   const chL=canon(m)!==canon(D);
+   if(chL&&!formOpen){D=m;snap();persist()}
+   const mine=chL&&formOpen?m:D;
+   if(!remote||canon(m)!==canon(remote)){
+    const out=pack(mine);out.at=Date.now();
+    const p=await srv({a:'syncput',t:gget('t'),base:g.none?0:g.ver,data:await seal(out)},60000);
+    if(!p.ok){if(p.code==='conflict')continue;throw new Error(p.code||'err')}}
+   GREM=JSON.parse(JSON.stringify(pack(mine)));
+   gset('init','1');gset('last',Date.now());gstat('ok');
+   if(chL&&!S.f)go();
+   return}
+  throw new Error('err');
  }catch(e){
   const c=String(e&&e.message);
-  if(c==='auth'){
-   if(interactive&&gget('init')!=='1'){gset('on',null);gstat('off');go()}
-   else{gstat('auth')}
-  }else if(c==='net'||e instanceof TypeError)gstat('offline');
-  else gstat('err');
+  gstat(c==='net'?'offline':c==='badcode'?'code':c==='limit'?'limit':c==='big'?'big':/^(expired|blocked|unregistered)$/.test(c)?'acc':'err');
+  if(c==='browser'&&interactive)uiAlert('Please update your browser, then tap Sync now again.','Sync');
  }finally{GBUSY=false;if(GQ){GQ=false;syncSoon(1500)}}
 }
-function syncSoon(){}   // sync is manual only: nothing syncs by itself, only when the user taps Sync now
-function armTap(){if(GTAP)return;GTAP=true;const h=()=>{GTAP=false;document.removeEventListener('click',h,true);syncNow(true)};document.addEventListener('click',h,true)}
-function gOn(){if(!gReady())return;gset('on','1');GSTAT='idle';syncNow(true)}
-function gOff(){if(!confirm('Stop syncing with Google on this device? Your records stay on this device and the copy on Google is not deleted.'))return;
- try{if(GT&&window.google&&google.accounts)google.accounts.oauth2.revoke(GT,()=>{})}catch(e){}
- GT=null;['on','init','last','dis'].forEach(k=>gset(k,null));gstat('off');go()}
+function syncSoon(ms){if(!gReady()||gget('on')!=='1')return;clearTimeout(GTIMER);GTIMER=setTimeout(()=>syncNow(false),ms==null?3000:ms)}
+async function gOn(){
+ if(!gReady()){uiAlert('Sync needs a newer browser. Please update your browser and try again.','Sync');return}
+ if(!navigator.onLine){uiAlert('Connect to the internet first, then turn on sync.','Sync');return}
+ const c1=await uiPrompt('First phone or computer? Make up a sync code (at least 6 letters or numbers) and write it down. You will type the same code on your other devices.\n\nAlready set one on another device? Type that same code.','',{title:'Your sync code',ph:'e.g. wanjiku2026',ok:'Continue'});
+ if(c1==null)return;const code=syncNorm(c1);
+ if(code.length<6){await uiAlert('Use at least 6 letters or numbers.','Sync code');return gOn()}
+ const close=uiWait('Checking your sync code…');let d,g;
+ try{d=await syncDerive(code);g=await srv({a:'syncget',t:d.t})}finally{close()}
+ if(!g.ok){uiAlert({net:'No internet. Connect and try again.',badcode:'That is not the sync code used on your other device. Check it and try again.\n\nForgot it? On the other device open More → Sync → Show my sync code.',limit:'Too many wrong codes. Try again in an hour.',expired:'Your subscription has ended. Renew it first, then turn on sync.',blocked:'This number is blocked. Contact 0720 872 582.',unregistered:'This number is not registered.'}[g.code]||'Could not check the code. Please try again.','Sync');return}
+ if(g.none){const c2=await uiPrompt('Type the same code again to make sure it is right.','',{title:'Confirm your sync code',ok:'Turn on sync'});
+  if(c2==null)return;if(syncNorm(c2)!==code){uiAlert('The two codes did not match. Nothing was changed.','Sync code');return}}
+ gset('k',d.k);gset('t',d.t);gset('code',code);GKEY=null;gset('on','1');gset('init',null);gset('dis',null);GREM=null;gstat('idle');go();
+ await syncNow(true);
+ if(GSTAT==='ok')uiAlert(g.none?'Your sync code is: '+code+'\n\nWrite it down. On your other phone or computer, sign in with this same number, then turn on sync with this code.':'Your records from your other device are now here too. From now on, changes sync by themselves when you are online.','Sync is on')}
+function gShow(){uiAlert('Your sync code is: '+(gget('code')||'(not saved on this device)')+'\n\nUse it to turn on sync on your other phone or computer.','Sync code')}
+async function gOff(){if(!await uiConfirm('Turn off sync on this device? Your records stay on this device. Your other devices are not changed.',{ok:'Turn off',danger:true}))return;
+ ['on','init','last','dis','k','t','code'].forEach(k=>gset(k,null));GKEY=null;GREM=null;gstat('off');go()}
 function gDis(){gset('dis','1');go()}
 
 // ---- screens ----
 function syncBanner(){
  if(!gReady())return '';
- if(gget('on')==='1')return `<p class="mu" style="margin:4px 0">☁ <span class="gst">${esc(STXT[GSTAT]||'')}</span>${gget('email')?` · <span class="gem">${esc(gget('email'))}</span>`:''} <button class="s" style="padding:4px 10px;font-size:12px" onclick="syncNow(true)">Sync now</button></p>`;
+ const sb=GSTAT==='code'?'<button class="s" style="padding:4px 10px;font-size:12px" onclick="gOn()">Type sync code</button>':'<button class="s" style="padding:4px 10px;font-size:12px" onclick="syncNow(true)">Sync now</button>';
+ if(gget('on')==='1')return `<p class="mu" style="margin:4px 0">☁ <span class="gst">${esc(STXT[GSTAT]||'')}</span> ${sb}</p>`;
+ if(gget('dis')==='1')return '';
  const has=TB.some(t=>D[t].length);
- if(has&&gget('dis')==='1')return '';
- return `<div class="c" style="border-color:var(--gd)"><b>${has?'Use this on your phone and computer':'New phone or computer?'}</b><p class="mu">${has?'Save your records in your Google account, and bring them to another phone or computer whenever you tap Sync now.':'Connect the Google account you used before to bring your records here.'}</p><div class="act"><button class="b" onclick="gOn()">Connect Google</button>${has?'<button class="s" onclick="gDis()">Not now</button>':''}</div></div>`}
+ return `<div class="c" style="border-color:var(--gd)"><b>${has?'Use this on your phone and computer':'New phone or computer?'}</b><p class="mu">${has?'Turn on sync to keep the same records on your phone and computer. Your records are locked with a code only you know.':'Turn on sync and type the sync code from your other device to bring your records here.'}</p><div class="act"><button class="b" onclick="gOn()">Turn on sync</button><button class="s" onclick="gDis()">Not now</button></div></div>`}
 function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null)return '';if(window.FX&&!FX.fresh()&&!FX.tried())FX.get(()=>{if(FX.fresh()&&S.v==='more'&&!S.f)go()});
  const cls=d<=7?'x':d<=30?'w':'',dt=new Date(e).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
- return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · $12 per year${window.FX&&FX.amount(FX.cur())?` (about ${esc(FX.fmtA(FX.cur(),FX.amount(FX.cur())))} today)`:''}</p><div class="act"><button class="b" onclick="window.stkRenew&&stkRenew()">Renew with M-Pesa</button>${d<=30?`<a class="s" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${renewLink()}">Renew on WhatsApp</a>`:''}</div></div>`}
+ return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · $12 per year${window.FX&&FX.amount(FX.cur())?` (about ${esc(FX.fmtA(FX.cur(),FX.amount(FX.cur())))} today)`:''}</p><div class="act"><button class="b" onclick="window.stkRenew&&stkRenew()">Renew with M-Pesa</button></div></div>`}
 function syncCard(){
  const h='<h2>Sync between phone &amp; computer</h2>';
- if(!gReady())return h+'<div class="c"><p class="mu">Not switched on yet. The app owner needs to add the Google Client ID (see SYNC-SETUP.md).</p></div>';
- if(gget('on')!=='1')return h+'<div class="c"><p class="mu">Keep your records in your own Google account (a hidden app folder only this app can open). Open the app on another phone or computer with the same number, connect the same Google account, and your records appear. Nothing is sent to Google until you tap Sync now.</p><button class="b" onclick="gOn()">Connect Google account</button></div>';
- return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu">Google account: <b class="gem" style="color:var(--tx)">${esc(gget('email')||'remembered on this device')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Nothing syncs by itself. Tap Sync now when you want to save your latest records to Google or bring in changes from another device. On a new device: sign in with your number, then connect the same Google account.</p><div class="act"><button class="b" onclick="syncNow(true)">Sync now</button><button class="s" onclick="changeAcct()">Change account</button><button class="s dl" onclick="gOff()">Disconnect</button></div></div>`}
+ if(!gReady())return h+'<div class="c"><p class="mu">Sync needs a newer browser. Please update your browser.</p></div>';
+ if(gget('on')!=='1')return h+'<div class="c"><p class="mu">Keep the same records on your phone and computer. Sign in with the same number on each device and turn on sync with the same sync code. Your records are locked with that code before they leave this device, so nobody else can read them, not even PREPFIX.</p><button class="b" onclick="gOn()">Turn on sync</button></div>';
+ return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Changes sync by themselves when you are online. On another phone or computer: sign in with this number, then turn on sync with your sync code.</p><div class="act">${GSTAT==='code'?'<button class="b" onclick="gOn()">Type sync code</button>':'<button class="b" onclick="syncNow(true)">Sync now</button>'}<button class="s" onclick="gShow()">Show my sync code</button><button class="s dl" onclick="gOff()">Turn off on this device</button></div></div>`}
 
-// leaving the app (switching app, closing tab, locking phone): send unsaved changes to Google straight away
+// leaving the app (switching app, closing tab, locking phone): send unsaved changes straight away
 function flushNow(){
  if(!gReady()||gget('on')!=='1')return;
  clearTimeout(GTIMER);
  if(GBUSY){GQ=true;return}
- const dirty=!GREM||canon(D)!==canon(GREM);
- if(!dirty)return;
- if(GREM&&GT&&GFID&&Date.now()<GTX-5000&&navigator.onLine){
-  try{const snapD=JSON.parse(JSON.stringify(pack(D)));const out=Object.assign({},snapD,{at:Date.now()}),body=JSON.stringify(out);
-   fetch('https://www.googleapis.com/upload/drive/v3/files/'+GFID+'?uploadType=media',{method:'PATCH',keepalive:body.length<60000,headers:{Authorization:'Bearer '+GT,'Content-Type':'application/json'},body})
-    .then(r=>{if(r.ok){GREM=snapD;gset('last',Date.now())}else syncSoon(1500)}).catch(()=>syncSoon(1500))}catch(e){syncSoon(1500)}
-  return}
+ if(GREM&&canon(D)===canon(GREM))return;
  syncNow(false,true)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushNow();else if(Date.now()-(+gget('last')||0)>60000)syncSoon(500)});
+window.addEventListener('pagehide',flushNow);
+window.addEventListener('online',()=>syncSoon(500));
+setInterval(()=>{if(!document.hidden)syncSoon(0)},300000);   // every 5 minutes: bring in changes made on other devices
+syncSoon(1500);
 
 // ===== App lock: (1) fingerprint / face / device screen lock (WebAuthn) OR (2) a PIN or password made in the app =====
 const LK='pflock_'+PH,LP='pflockpin_'+PH;
@@ -1292,32 +1325,32 @@ async function hashPin(pin,salt){
 async function pinCheck(p){const s=pget();if(!s)return true;const i=s.indexOf('$');return(await hashPin(p,s.slice(0,i)))===s.slice(i+1)}
 async function pinOn(){
  const a=await askPin('Choose a PIN or password for this device (at least 4 characters).');if(a==null)return;
- if(a.length<4){alert('Too short. Use at least 4 characters.');return}
+ if(a.length<4){uiAlert('Too short. Use at least 4 characters.');return}
  const b=await askPin('Type it again to confirm.');if(b==null)return;
- if(a!==b){alert('The two did not match. Nothing was changed.');return}
+ if(a!==b){uiAlert('The two did not match. Nothing was changed.');return}
  const salt=b2s(crypto.getRandomValues(new Uint8Array(16)));
- try{localStorage.setItem(LP,salt+'$'+await hashPin(a,salt));localStorage.removeItem(LK)}catch(e){alert('Could not save the lock on this device.');return}
- alert('App lock is ON for this device. Next time, type your PIN or password to open the app.\n\nIf you forget it, tap “Can’t unlock?” and type your registered phone number.');go()}
+ try{localStorage.setItem(LP,salt+'$'+await hashPin(a,salt));localStorage.removeItem(LK)}catch(e){uiAlert('Could not save the lock on this device.');return}
+ uiAlert('App lock is ON for this device. Next time, type your PIN or password to open the app.\n\nIf you forget it, tap “Can’t unlock?” and type your registered phone number.');go()}
 async function verifyUser(){
  if(pget()){const v=await askPin('Type your PIN or password.');return v!=null&&await pinCheck(v)}
  const id=lget();if(!id)return true;
  try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:'public-key',id:s2b(id),transports:['internal']}],userVerification:'required',timeout:60000}});return true}
  catch(e){return false}}
 async function lockOn(){
- if(!await lockAvail()){if(confirm('This device has no fingerprint, face or screen lock that the app can use.\n\nUse a PIN or password made inside the app instead?'))pinOn();return}
+ if(!await lockAvail()){if(await uiConfirm('This device has no fingerprint, face or screen lock that the app can use.\n\nUse a PIN or password made inside the app instead?'))pinOn();return}
  try{
   const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PREPFIX My Money Toolkit',id:location.hostname},
    user:{id:new TextEncoder().encode('pf-'+PH),name:PH,displayName:'My Money Toolkit '+PH},
    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
    authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
-  try{localStorage.setItem(LK,b2s(c.rawId));localStorage.removeItem(LP)}catch(e){alert('Could not save the lock on this device.');return}
-  alert('App lock is ON for this device. Next time you open the app, use your fingerprint, face or screen lock.');go()
- }catch(e){if(confirm('The device lock did not work.\n\nUse a PIN or password made inside the app instead?'))pinOn()}
+  try{localStorage.setItem(LK,b2s(c.rawId));localStorage.removeItem(LP)}catch(e){uiAlert('Could not save the lock on this device.');return}
+  uiAlert('App lock is ON for this device. Next time you open the app, use your fingerprint, face or screen lock.');go()
+ }catch(e){if(await uiConfirm('The device lock did not work.\n\nUse a PIN or password made inside the app instead?'))pinOn()}
 }
 async function lockOff(){if(!await verifyUser())return;try{localStorage.removeItem(LK);localStorage.removeItem(LP)}catch(e){}go()}
-function lockReset(){
- const v=prompt('To remove the lock, type your registered phone number:');if(v==null)return;
- if(String(v).replace(/\D/g,'').slice(-9)===PH){try{localStorage.removeItem(LK);localStorage.removeItem(LP)}catch(e){}unlocked()}else alert('That is not the registered number.')}
+async function lockReset(){
+ const v=await uiPrompt('To remove the lock, type your registered phone number:');if(v==null)return;
+ if(String(v).replace(/\D/g,'').slice(-9)===PH){try{localStorage.removeItem(LK);localStorage.removeItem(LP)}catch(e){}unlocked()}else uiAlert('That is not the registered number.')}
 function unlocked(){LOCKED=false;const d=document.getElementById('lockscr');if(d)d.remove();render();syncSoon(300)}
 async function tryUnlock(){
  if(LBUSY)return;LBUSY=true;let ok=false;const pm=!!pget();
@@ -1347,7 +1380,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=33',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=37',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Easy-start help: first-time tour, ? button, and a get-started card =====
@@ -1361,7 +1394,7 @@ const TSLIDES=[
  ['🧾','Bills and Plan','<b>Bills</b> are monthly (rent, electricity, fees) and say which account pays. Unpaid bills move to next month as <b>arrears</b>. <b>Plan</b> is for things you will do at a set time; unfinished ones are carried forward.'],
  ['🤝','Debts','Open <b>Debts</b> to write down <b>who you owe</b> and <b>who owes you</b>. Add part payments as they come.'],
  ['➕','Quick record','Tap the round <b>+</b> button at any time to record money in or out in seconds: type the amount, tap what it was for, pick the account, Save.'],
- ['🔒','Keep it','<b>Home</b> shows your balance. In <b>Reports</b> you can save a backup, lock the app and connect Google so your records are safe. Tap <b>?</b> at the top any time to see this again.']];
+ ['🔒','Keep it','<b>Home</b> shows your balance. In <b>Reports</b> you can save a backup, lock the app and turn on sync so your records are safe. Tap <b>?</b> at the top any time to see this again.']];
 function showTour(i){
  i=i||0;let t=document.getElementById('tour');if(!t){t=document.createElement('div');t.id='tour';document.body.appendChild(t)}
  const sl=TSLIDES[i],last=i===TSLIDES.length-1;
@@ -1373,9 +1406,24 @@ function startCard(){
  return `<div class="c qs"><b>Get started in 3 steps</b><ol><li><div class="n">1</div><span><b>Add your accounts</b>M-Pesa, bank, SACCO, cash and what is in each.</span><button class="b" onclick="openF('acc')">Add</button></li><li><div class="n">2</div><span><b>Add your monthly bills</b>Rent, electricity, fees.</span><button class="b" onclick="openF('bill')">Add</button></li><li><div class="n">3</div><span><b>Record money in and out</b>Pick the account each time.</span><button class="b" onclick="openF('inc')">Add</button></li></ol></div>`}
 if(tget()!=='1')setTimeout(()=>showTour(0),400);
 
-// ===== Daily financial quote (changes every day, works offline) =====
-function quoteCard(){const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5),q=QUOTES[k%QUOTES.length];
- return `<div class="c qd"><div class="qh">Quote of the day</div><p class="qt">${esc(q[0])}</p>${q[1]?`<p class="qa">${esc(q[1])}</p>`:''}</div>`}
+// ===== Money principle of the day: all 90 shown once every 90 days, in a new mixed order each round, never the same topic two days running =====
+function pRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pCycle(c){const PCYC=window.PCYC||(window.PCYC={});if(PCYC[c])return PCYC[c];
+ const n=PCATS.length,S=(c+2)%n,E=c%n,r=pRng(c*7919+17);   // each round starts with topic S and ends with topic E, so rounds join without repeating a topic
+ for(let tries=0;tries<500;tries++){
+  const pool=PCATS.map(cat=>{const L=PRINCIPLES[cat].map((_,i)=>i);for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L});
+  const last=pool[E].pop(),seq=[[S,pool[S].pop()]];let ok=true;
+  const total=()=>pool.reduce((x,L)=>x+L.length,0);
+  while(total()){const prev=seq[seq.length-1][0],left=total();
+   let cand=pool.map((L,i)=>i).filter(i=>pool[i].length&&i!==prev&&!(left===1&&i===E));
+   if(!cand.length){ok=false;break}
+   const w=cand.map(i=>pool[i].length),sum=w.reduce((x,y)=>x+y,0);let pick=r()*sum,k=0;while(pick>w[k]){pick-=w[k];k++}
+   const ci=cand[Math.min(k,cand.length-1)];seq.push([ci,pool[ci].pop()])}
+  if(ok&&seq[seq.length-1][0]!==E){seq.push([E,last]);return PCYC[c]=seq}}
+ return PCYC[c]=PCATS.flatMap((cat,ci)=>PRINCIPLES[cat].map((_,i)=>[ci,i]))}
+function pDay(k){const c=Math.floor(k/90),p=pCycle(c)[k-c*90],cat=PCATS[p[0]];return[cat,PRINCIPLES[cat][p[1]]]}
+function quoteCard(){const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)+(window.QOFF||0),[c,q]=pDay(Math.max(0,k));
+ return `<div class="c qd"><div class="qh">Money principle of the day · ${esc(c)}</div><p class="qt">${esc(q[0])}</p><p class="qa"><b>Apply it:</b> ${esc(q[1])}</p><button class="qn" type="button" onclick="window.QOFF=(window.QOFF||0)+1;go()">Next principle ›</button></div>`}
 </script>
 <script>
 // ===== PREPFIX registration gate (Google Sheet via Apps Script) =====
@@ -1383,6 +1431,20 @@ const API='https://script.google.com/macros/s/AKfycbxHkfxElLBk59dyv0iP9oZkZQ0XaZ
 const GRACE_DAYS=7;                         // days the app may work offline before it must reconnect
 const CONTACT='0720 872 582';
 window.PRICE_USD=12;
+window.contactBox=function(){if(document.getElementById('ctbx'))return;
+ let ph='';try{ph=localStorage.getItem('pf_ph')||''}catch(e){}
+ const hi='Hello Cyrus, I am using Money Toolkit'+(ph?' (number 0'+ph+')':'')+'. ';
+ const d=document.createElement('div');d.id='ctbx';d.className='uibox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML='<div class="c uicard ctb"><b class="uit">Contact the developer</b><p class="uitx">Cyrus Ireri (PREPFIX) · questions, help, payments or ideas for the app.</p>'+
+  '<a href="https://wa.me/254720872582?text='+encodeURIComponent(hi)+'" target="_blank" rel="noopener"><i>💬</i><span>WhatsApp<small>0720 872 582</small></span></a>'+
+  '<a href="tel:+254720872582"><i>📞</i><span>Call<small>0720 872 582</small></span></a>'+
+  '<a href="sms:+254720872582"><i>✉️</i><span>Text (SMS)<small>0720 872 582</small></span></a>'+
+  '<a href="mailto:irericyrus004@gmail.com?subject='+encodeURIComponent('Money Toolkit')+'&body='+encodeURIComponent(hi)+'"><i>📧</i><span>Email<small>irericyrus004@gmail.com</small></span></a>'+
+  '<div class="uib"><button type="button" class="s" id="ctx">Close</button></div></div>';
+ const close=()=>{d.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape')close()};
+ d.addEventListener('click',e=>{if(e.target===d||e.target.id==='ctx')close()});document.addEventListener('keydown',kd,true);
+ document.body.appendChild(d);setTimeout(()=>{const b=document.getElementById('ctx');b&&b.focus()},30)};
+
 window.FX=(function(){
  const K='pf_fx',C='pf_paycur',L=k=>{try{return localStorage.getItem(k)}catch(e){return null}},W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  const CUR=[['KES','KSh','Kenyan Shilling'],['UGX','USh','Ugandan Shilling'],['TZS','TSh','Tanzanian Shilling'],['RWF','RF','Rwandan Franc'],['BIF','FBu','Burundian Franc'],['ETB','Br','Ethiopian Birr'],['SSP','SSP','South Sudanese Pound'],['SOS','SOS','Somali Shilling'],['CDF','FC','Congolese Franc'],['NGN','₦','Nigerian Naira'],['GHS','GH₵','Ghanaian Cedi'],['ZAR','R','South African Rand'],['ZMW','ZK','Zambian Kwacha'],['MWK','MK','Malawian Kwacha'],['BWP','P','Botswana Pula'],['MZN','MT','Mozambican Metical'],['EGP','E£','Egyptian Pound'],['MAD','MAD','Moroccan Dirham'],['XOF','CFA','West African CFA Franc'],['XAF','FCFA','Central African CFA Franc'],['USD','$','US Dollar'],['EUR','€','Euro'],['GBP','£','British Pound'],['CAD','CA$','Canadian Dollar'],['AUD','A$','Australian Dollar'],['AED','AED','UAE Dirham'],['SAR','SAR','Saudi Riyal'],['QAR','QAR','Qatari Riyal'],['INR','₹','Indian Rupee']];
@@ -1399,12 +1461,19 @@ window.FX=(function(){
  function amount(code){if(code==='USD')return window.PRICE_USD;const r=data&&data.rates&&data.rates[code];if(!r)return null;const a=window.PRICE_USD*r,s=step(a);return Math.ceil(a/s-1e-9)*s}
  function fmtA(code,a){const c=CUR.find(x=>x[0]===code)||[code,code];return c[1]+' '+Number(a).toLocaleString(undefined,{maximumFractionDigits:2})}
  return{CUR,get,amount,fmtA,today,tried:()=>tried,rate:c=>c==='USD'?1:(data&&data.rates&&data.rates[c])||null,date:()=>data&&data.date,fresh:()=>!!(data&&data.fetched===today()),has:()=>!!(data&&data.rates),cur:()=>L(C)||'KES',setCur:c=>W(C,c)}})();
+window.PAYKES=null;
+window.payKES=function(){return (window.PAYKES&&PAYKES.kes)||(window.FX&&FX.amount('KES'))||null};
+window.loadPayPrice=async function(){   // today's KSh price from the server = exactly what M-Pesa will charge
+ try{const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),15000);
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({a:'payprice'}),signal:c?c.signal:undefined});clearTimeout(t);const j=await r.json();
+  if(j&&j.ok&&j.kes>0){window.PAYKES=j;try{window.fxRender&&fxRender()}catch(e){}const rb=document.getElementById('rb');if(rb&&!rb.disabled)rb.textContent='Pay KSh '+j.kes.toLocaleString()+' with M-Pesa'}}catch(e){}};
 window.fxRender=function(){
- const box=document.getElementById('fx');if(!box)return;const code=FX.cur(),loc=FX.amount(code),kes=FX.amount('KES'),d=FX.date();
+ const box=document.getElementById('fx');if(!box)return;const code=FX.cur(),kes=payKES(),PK=window.PAYKES&&code==='KES'?PAYKES:null,loc=PK?PK.kes:FX.amount(code),d=PK&&PK.date?PK.date:FX.date();
  const dt=d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
- box.innerHTML=FX.has()&&loc?`<div class="fxr"><span>In your money</span><select id="fxc" aria-label="Currency" onchange="FX.setCur(this.value);fxRender()">${FX.CUR.filter(c=>FX.rate(c[0])).map(c=>`<option value="${c[0]}" ${c[0]===code?'selected':''}>${c[0]} — ${c[2]}</option>`).join('')}</select></div><b class="fxa">≈ ${FX.fmtA(code,loc)}</b><small>1 USD = ${FX.rate(code).toLocaleString(undefined,{maximumFractionDigits:4})} ${code} · rate of ${dt}${FX.fresh()?'':' (last known rate, connect to the internet to update)'}</small>`
+ box.innerHTML=(FX.has()||PK)&&loc?`<div class="fxr"><span>In your money</span><select id="fxc" aria-label="Currency" onchange="FX.setCur(this.value);fxRender()">${FX.CUR.filter(c=>FX.rate(c[0])||(PK&&c[0]==='KES')).map(c=>`<option value="${c[0]}" ${c[0]===code?'selected':''}>${c[0]} — ${c[2]}</option>`).join('')}</select></div><b class="fxa">≈ ${FX.fmtA(code,loc)}</b><small>1 USD = ${(PK?PK.rate:FX.rate(code)).toLocaleString(undefined,{maximumFractionDigits:4})} ${code} · rate of ${dt}${PK||FX.fresh()?'':' (last known rate, connect to the internet to update)'}</small>`
   :'<small>Getting today’s exchange rate… If it does not appear, connect to the internet.</small>';
  const sb=document.getElementById('sb');if(sb&&!sb.disabled)sb.textContent=kes?'Pay KSh '+kes.toLocaleString()+' with M-Pesa':'Pay with M-Pesa';
+ const kl=document.getElementById('kesl');if(kl)kl.textContent=window.PAYKES?'Today: $'+(PAYKES.usd||12)+' = KSh '+PAYKES.kes.toLocaleString()+' (1 USD = KSh '+Number(PAYKES.rate).toFixed(2)+'). The price follows the dollar rate each day.':'';
 };
 (function(){
 const $g=s=>document.querySelector(s);
@@ -1422,12 +1491,11 @@ function saveExp(r){let e=0;const d=r.days!=null?r.days:r.daysLeft!=null?r.daysL
   if(v!=null&&v!==''){if(typeof v==='number'||/^\d+$/.test(String(v))){v=+v;e=v>1e11?v:v>0&&v<100000?Date.now()+v*864e5:0}
    else{const t=/^\d{4}-\d{2}-\d{2}$/.test(String(v))?Date.parse(v+'T23:59:59'):Date.parse(v);e=isNaN(t)?0:t}}}
  if(e)W('pf_exp',String(e))}
-window.renewLink=function(){const ph=L('pf_ph')||'';return 'https://wa.me/254720872582?text='+encodeURIComponent('Hello Cyrus, I want to renew My Money Toolkit ($12 per year'+(window.FX&&FX.amount('KES')?', about KSh '+FX.amount('KES').toLocaleString()+' today':'')+').\n\nPhone number: '+ph+'\n\nPayment message (paste or forward below):\n')};
 window.updateDays=function(){const a=document.getElementById('dl');if(!a)return;const d=subDays();
  if(d==null){a.hidden=true;return}
  a.hidden=false;a.className='dl'+(d<=7?' x':d<=30?' w':'');
  a.textContent=d<=0?'Expires today':d===1?'1 day left':d+' days left';
- if(d<=30){a.href=renewLink();a.target='_blank';a.rel='noopener';a.textContent+=' · Renew'}else{a.removeAttribute('href');a.removeAttribute('target')}};
+ if(d<=30){a.href='#renew';a.removeAttribute('target');a.onclick=e=>{e.preventDefault();window.stkRenew&&stkRenew()};a.textContent+=' · Renew'}else{a.removeAttribute('href');a.onclick=null}};
 function devId(ph){return 'pf-'+ph}   // same code on every phone/PC for one number
 async function call(o,ms){
   if(API.indexOf('PASTE_')===0)return{ok:false,code:'setup',msg:'App not set up yet (server link missing).'};
@@ -1472,7 +1540,7 @@ async function stkDone(ph,c){
   if(l.ok)setTimeout(()=>start(ph),1200);
   else{E.ss.className='ss er';E.ss.textContent='Paid, but the app could not sign you in yet: '+msg(l.code,l.msg)+' Your payment is safe.'}}
 // renew inside the app (Reports > My subscription)
-window.stkRenew=function(){if(document.getElementById('rnw'))return;const ph=L('pf_ph')||'',k=window.FX&&FX.amount('KES');
+window.stkRenew=function(){if(document.getElementById('rnw'))return;const ph=L('pf_ph')||'',k=payKES();
   const d=document.createElement('div');d.id='rnw';d.className='lpk';
   d.innerHTML='<div class="lpc"><b>Renew for 1 year · $'+(window.PRICE_USD||12)+(k?' (KSh '+k.toLocaleString()+')':'')+'</b><p class="mu" style="margin:0">Tap Pay, then enter your M-Pesa PIN on your phone.</p><label for="rp">Your app phone number</label><input id="rp" type="tel" inputmode="numeric" value="0'+ph+'"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="rm">M-Pesa number that will pay</label><input id="rm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b" id="rb" type="button" onclick="stkPay()">Pay with M-Pesa</button><div id="rs" class="ss" role="status" aria-live="polite"></div><button class="s" type="button" onclick="STKcancel()">Close</button></div>';
   document.body.appendChild(d)};
@@ -1508,7 +1576,7 @@ async function auto(ph){
   ['pf_ph','pf_t','pf_exp'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   numberScreen(msg(r.code,r.msg));
 }
-fxRender();FX.get(fxRender);
+fxRender();FX.get(fxRender);loadPayPrice();
 const saved=L('pf_ph');
 saved&&/^\d{9}$/.test(saved)?auto(saved):numberScreen();
 })();
