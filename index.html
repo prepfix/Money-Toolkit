@@ -171,12 +171,8 @@ header .hq:active{transform:scale(.94)}
 #gate .pay .pt span{font:700 15px var(--fh);color:var(--am);letter-spacing:.4px}
 #gate .pay .pt b{font:700 24px var(--fh);color:var(--tx)}#gate .pay .pt small{font:600 12px var(--fb);color:var(--mu)}
 #gate .pay ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mu)}#gate .pay li{margin:8px 0;line-height:1.4}#gate .pay li b{color:var(--tx)}
-#gate .pay li.cp{list-style:none;margin-left:-20px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--sf)}
-#gate .pay li.cp b{flex:1;font:700 16px var(--fh);letter-spacing:.5px;overflow-wrap:anywhere}
-#gate .pay li.cp button{border:0;border-radius:8px;padding:6px 12px;background:var(--ac);color:#fff;font:700 12px var(--fb);cursor:pointer}
-#gate .pay .pi{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--ln);font-size:13px;color:var(--mu);text-align:left}#gate .pay .pi b{color:var(--tx)}
-#gate .pay a.pw{display:block;margin-top:12px;padding:13px;border-radius:12px;background:#25d366;color:#073d29;text-align:center;font-weight:700;text-decoration:none}
-#gate .pay label{margin-top:12px}
+#gate .pay li#gate .pay li#gate .pay li#gate .pay .pi{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--ln);font-size:13px;color:var(--mu);text-align:left}#gate .pay .pi b{color:var(--tx)}
+#gate .pay a#gate .pay label{margin-top:12px}
 #gate .pay textarea{width:100%;margin:4px 0 0;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg2);color:var(--tx);font:inherit;font-size:15px;resize:vertical;min-height:84px}
 #gate .pay textarea:focus{outline:0;border-color:var(--ac)}
 #gate .pay input{text-align:left;letter-spacing:0;font-size:16px;padding:12px 14px;margin:4px 0 0}
@@ -256,11 +252,11 @@ body.printing #printrep{display:block}
 details.sm{margin:6px 0 0;font-size:13px}details.sm summary{cursor:pointer;color:var(--ac);font-weight:600}
 .ss{margin-top:8px;font-size:14px;line-height:1.45;color:var(--tx)}.ss.er{color:var(--rd);font-weight:600}.ss.ok{color:var(--gn)}.ss .s{margin-top:6px}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--ln);border-top-color:var(--ac);border-radius:50%;animation:spn .8s linear infinite;vertical-align:-1px;margin-right:4px}@keyframes spn{to{transform:rotate(360deg)}}
-.or{text-align:center;margin:12px 0 2px;font-size:13px;color:var(--mu)}.or span{background:var(--card);padding:0 8px}
+
 .lpk{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:18px}
 .lpc{background:var(--card);color:var(--tx);border-radius:16px;padding:16px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px -10px rgba(0,0,0,.6)}.lpc input{margin:2px 0}.lpc button{width:100%;margin:0}
 </style></head><body>
-<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your phone number, tap Pay, then enter your M-Pesa PIN on your phone. The app opens by itself once paid.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="or"><span>or pay by Paybill</span></p><ol><li>Open <b>M-Pesa</b> &rarr; Lipa na M-Pesa &rarr; <b>Paybill</b></li><li class="cp">Business no.: <b>247247</b><button type="button" onclick="cpy('247247',this)">Copy</button></li><li class="cp">Account no.: <b>0090194948283</b><button type="button" onclick="cpy('0090194948283',this)">Copy</button></li><li>Amount: <b id="payKes">KSh equivalent of $12 at today’s rate</b>. Name shown: <b>Cyrus Ireri Njuguna</b></li><li>When the M-Pesa confirmation SMS arrives, <b>copy and paste it below</b>, add the phone number to register, then send on WhatsApp. You will be activated shortly.</li></ol><label for="pn">Paste the M-Pesa payment message (it shows the name of who paid)</label><textarea id="pn" rows="3" placeholder="e.g. UL12ABC345 Confirmed. Ksh600.00 paid to Equity Paybill..." oninput="payLink()"></textarea><label for="pp">Phone number to register</label><input id="pp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX" oninput="payLink()"><a class="pw" id="pw" href="https://wa.me/254720872582">Send payment message on WhatsApp</a><p class="pi"><b>Paying from abroad?</b> Wire to account <b>0090194948283</b> (Cyrus Ireri Njuguna, Equity Bank), sending the amount shown above in your currency (or $12), then send us the bank confirmation message and the phone number to register.</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
+<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your phone number, tap Pay, then enter your M-Pesa PIN on your phone. The app opens by itself once paid.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or paying from outside Kenya?</b> Call or WhatsApp us using the contacts below and we will help you pay.</p></div><div class="ct"><p>To install, contact <b>Cyrus Ireri</b><br>for more information:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20would%20like%20to%20install%20My%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
 <header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Track it. Plan it. Keep it.</small><a id="dl" class="dl" hidden></a></div><button class="hq" aria-label="How to use this app" onclick="window.showTour&&showTour()">?</button></header>
 <main id="v"></main>
@@ -1351,7 +1347,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=32',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=33',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Easy-start help: first-time tour, ? button, and a get-started card =====
@@ -1408,12 +1404,8 @@ window.fxRender=function(){
  const dt=d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
  box.innerHTML=FX.has()&&loc?`<div class="fxr"><span>In your money</span><select id="fxc" aria-label="Currency" onchange="FX.setCur(this.value);fxRender()">${FX.CUR.filter(c=>FX.rate(c[0])).map(c=>`<option value="${c[0]}" ${c[0]===code?'selected':''}>${c[0]} — ${c[2]}</option>`).join('')}</select></div><b class="fxa">≈ ${FX.fmtA(code,loc)}</b><small>1 USD = ${FX.rate(code).toLocaleString(undefined,{maximumFractionDigits:4})} ${code} · rate of ${dt}${FX.fresh()?'':' (last known rate, connect to the internet to update)'}</small>`
   :'<small>Getting today’s exchange rate… If it does not appear, connect to the internet.</small>';
- const pk=document.getElementById('payKes');if(pk)pk.textContent=kes?'KSh '+kes.toLocaleString():'KSh equivalent of $12 at today’s rate';
  const sb=document.getElementById('sb');if(sb&&!sb.disabled)sb.textContent=kes?'Pay KSh '+kes.toLocaleString()+' with M-Pesa':'Pay with M-Pesa';
- const pn=document.getElementById('pn');if(pn)pn.placeholder='e.g. UL12ABC345 Confirmed. Ksh'+(kes?kes.toLocaleString(undefined,{minimumFractionDigits:2}):'0.00')+' paid to Equity Paybill...';
- try{payLink()}catch(e){}};
-window.payLink=function(){const m=(document.getElementById('pn').value||'').trim(),p=(document.getElementById('pp').value||'').trim();const k=window.FX&&FX.amount('KES'),t='Hello Cyrus, I have paid '+(k?'KSh '+k.toLocaleString()+' ':'')+'($12) for My Money Toolkit.\n\nPhone number to register: '+p+'\n\nPayment message:\n'+m;document.getElementById('pw').href='https://wa.me/254720872582?text='+encodeURIComponent(t)};
-window.cpy=function(t,b){const ok=()=>{const o=b.textContent;b.textContent='Copied \u2713';setTimeout(()=>{b.textContent=o},1500)};try{navigator.clipboard.writeText(t).then(ok,ok)}catch(e){ok()}};
+};
 (function(){
 const $g=s=>document.querySelector(s);
 const box=()=>$g('#gc');
@@ -1459,7 +1451,7 @@ window.stkPay=async function(){
   if(m&&!okPhone(m)){E.ss.className='ss er';E.ss.textContent='Check the M-Pesa number that will pay.';return}
   const ph=nine(v);E.btn.disabled=true;E.ss.className='ss';E.ss.textContent='Sending the M-Pesa prompt to your phone…';
   const r=await call({a:'pay',p:ph,m:m?nine(m):''},30000);
-  if(!r.ok||!r.ref){E.btn.disabled=false;E.ss.className='ss er';E.ss.textContent=r.code==='net'?'No internet. Connect and try again, or pay by Paybill.':(r.msg||'Could not start the payment. Try again or pay by Paybill.');return}
+  if(!r.ok||!r.ref){E.btn.disabled=false;E.ss.className='ss er';E.ss.textContent=r.code==='net'?'No internet. Connect and try again.':(r.msg||'Could not start the payment. Try again, or call 0720 872 582 for help.');return}
   E.ss.className='ss';E.ss.innerHTML='📱 <b>Check your phone'+(m?' ('+m+')':'')+'.</b> Enter your M-Pesa PIN to pay <b>KSh '+Number(r.kes).toLocaleString()+'</b>.<br><span class="spin"></span> Waiting for M-Pesa to confirm…';
   STK={ref:r.ref,ph,t0:Date.now()};setTimeout(stkPoll,6000)};
 async function stkPoll(){
@@ -1467,7 +1459,7 @@ async function stkPoll(){
   const c=await call({a:'paycheck',ref:k.ref,p:k.ph},25000);
   if(STK!==k)return;
   if(c.ok&&c.paid){STK=null;stkDone(k.ph,c);return}
-  if(c.ok&&c.done){STK=null;E.btn.disabled=false;E.ss.className='ss er';E.ss.textContent=c.msg||'The payment did not go through. Try again or pay by Paybill.';return}
+  if(c.ok&&c.done){STK=null;E.btn.disabled=false;E.ss.className='ss er';E.ss.textContent=c.msg||'The payment did not go through. Try again, or call 0720 872 582 for help.';return}
   if(Date.now()-k.t0>210000){E.btn.disabled=false;E.ss.className='ss er';E.ss.innerHTML='No confirmation yet. If you entered your PIN and M-Pesa took the money, tap <b>Check again</b> in a minute. <button class="s" type="button" onclick="stkAgain()">Check again</button>';return}
   setTimeout(stkPoll,4000)}
 window.stkAgain=function(){if(STK){STK.t0=Date.now()-150000;const E=stkEls();E.ss.className='ss';E.ss.innerHTML='<span class="spin"></span> Checking the payment…';stkPoll()}};
@@ -1516,7 +1508,6 @@ async function auto(ph){
   ['pf_ph','pf_t','pf_exp'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   numberScreen(msg(r.code,r.msg));
 }
-try{payLink()}catch(e){}
 fxRender();FX.get(fxRender);
 const saved=L('pf_ph');
 saved&&/^\d{9}$/.test(saved)?auto(saved):numberScreen();

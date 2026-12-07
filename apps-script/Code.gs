@@ -75,7 +75,7 @@ var PAY_SHEET = 'Payments';            // created automatically: one row per pay
 function payCfg_() {
   var sp = PropertiesService.getScriptProperties();
   return {
-    secret: sp.getProperty('PAYSTACK_SECRET') || '',
+    secret: String(sp.getProperty('PAYSTACK_SECRET') || '').replace(/[\s"'`]/g, ''),
     usd: Number(sp.getProperty('PRICE_USD') || 12),
     days: Number(sp.getProperty('DAYS_PER_PAYMENT') || 365)
   };
@@ -90,7 +90,7 @@ function handlePayment_(o, e) {
     if (o.a === 'pay') return payJson_(payStart_(o));
     return payJson_(payCheck_(o));
   } catch (err) {
-    return payJson_({ ok: false, code: 'error', msg: 'Payment service error. Please try again or pay by Paybill.' });
+    return payJson_({ ok: false, code: 'error', msg: 'Payment service error. Please try again, or call 0720 872 582 for help.' });
   }
 }
 
@@ -108,7 +108,7 @@ function payPrice_() {
     if (rate) cache.put('kes_rate', String(rate), 6 * 3600);
   }
   if (!rate) rate = Number(PropertiesService.getScriptProperties().getProperty('LAST_KES_RATE') || 0), src = 'last';
-  if (!rate) return { ok: false, code: 'rate', msg: 'Could not get today’s exchange rate. Please pay by Paybill.' };
+  if (!rate) return { ok: false, code: 'rate', msg: 'Could not get today’s exchange rate. Please try again shortly, or call 0720 872 582.' };
   PropertiesService.getScriptProperties().setProperty('LAST_KES_RATE', String(rate));
   var kes = Math.ceil((c.usd * rate) / 10 - 1e-9) * 10;
   return { ok: true, usd: c.usd, rate: rate, kes: kes, days: c.days, src: src };
@@ -176,7 +176,7 @@ function payStart_(o) {
     metadata: { phone: p, payer: payer, product: 'my-money-toolkit-1-year', usd: pr.usd, rate: pr.rate }
   });
   var d = res.data || {};
-  if (!res.status || !d.reference) return { ok: false, code: 'start', msg: (res.message || 'Could not send the M-Pesa prompt.') + ' Please try again or pay by Paybill.' };
+  if (!res.status || !d.reference) return { ok: false, code: 'start', msg: (res.message || 'Could not send the M-Pesa prompt.') + ' Please try again, or call 0720 872 582 for help.' };
   paySheet_().appendRow([new Date(), "'" + p, d.reference, pr.kes, d.status || 'sent', '', '']);
   return { ok: true, ref: d.reference, kes: pr.kes, status: d.status, msg: d.display_text || 'Check your phone and enter your M-Pesa PIN.' };
 }
@@ -203,7 +203,7 @@ function payFailText_(g) {
   if (g.indexOf('insufficient') > -1) return 'Not enough money in M-Pesa. Top up and try again.';
   if (g.indexOf('cancel') > -1) return 'The payment was cancelled on the phone.';
   if (g.indexOf('timeout') > -1 || g.indexOf('expired') > -1) return 'The M-Pesa prompt timed out. Try again and enter your PIN within 3 minutes.';
-  return 'The payment did not go through. Try again or pay by Paybill.';
+  return 'The payment did not go through. Try again, or call 0720 872 582 for help.';
 }
 
 /* ---------- 3. Paystack webhook: activates even if the buyer closed the app ---------- */
@@ -275,6 +275,13 @@ function testPayments() {
   var p = payPrice_();
   Logger.log('Price today: ' + JSON.stringify(p));
   Logger.log('Paystack key set: ' + (payCfg_().secret ? 'yes' : 'NO - add PAYSTACK_SECRET in Project Settings > Script properties'));
+  var raw = String(PropertiesService.getScriptProperties().getProperty('PAYSTACK_SECRET') || ''), k = payCfg_().secret;
+  var kind = /^sk_test_/.test(k) ? 'secret TEST key' : /^sk_live_/.test(k) ? 'secret LIVE key' : /^pk_/.test(k) ? 'PUBLIC key (wrong one - use the Secret key)' : 'not a Paystack key';
+  Logger.log('Key type: ' + kind + ' | length ' + k.length + ' (should be 48) | had spaces or quotes: ' + (raw !== k ? 'yes' : 'no'));
+  try {
+    var r = UrlFetchApp.fetch('https://api.paystack.co/balance', { headers: { Authorization: 'Bearer ' + k }, muteHttpExceptions: true });
+    Logger.log('Paystack answer: ' + r.getResponseCode() + ' ' + (JSON.parse(r.getContentText()).message || ''));
+  } catch (err) { Logger.log('Paystack call error: ' + err); }
 }
 
 function testRates() {

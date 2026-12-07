@@ -2,7 +2,7 @@
 
 Buyers type their number, tap **Pay KSh … with M-Pesa**, enter their PIN, and the app opens by itself.
 Renewals: **Reports → My subscription → Renew with M-Pesa**. Money goes through Paystack into your Equity account.
-Paybill 247247 stays on the screen as a backup.
+M-Pesa is the only way to pay in the app. People without M-Pesa or outside Kenya are told to call or WhatsApp 0720 872 582.
 
 ## Already done (7 Dec 2026)
 - Apps Script project (bound to the sheet **PREPFIX Money Users**) updated and deployed on the **same web app link**.
