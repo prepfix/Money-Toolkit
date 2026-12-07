@@ -2,21 +2,22 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Money Toolkit · Track it. Plan it. Keep it.</title>
-<meta name="description" content="Stays on your phone. Track income, spending, budget and debts. Works offline. $12 per year.">
+<meta name="description" content="Track it. Plan it. Keep it. Assets • Income • Expenses • Bills • Plans • Reports">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PREPFIX">
-<meta property="og:title" content="My Money Toolkit">
-<meta property="og:description" content="Track. Plan. Keep. $12 per year">
+<meta property="og:title" content="Money Toolkit · Track it. Plan it. Keep it.">
+<meta property="og:description" content="Assets • Income • Expenses • Bills • Plans • Reports">
 <meta property="og:url" content="https://money.prepfix.co.ke/">
-<meta property="og:image" content="https://money.prepfix.co.ke/link-preview-4.png">
+<meta property="og:image" content="https://money.prepfix.co.ke/link-preview-mt.png">
+<meta property="og:image:secure_url" content="https://money.prepfix.co.ke/link-preview-mt.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PREPFIX My Money Toolkit app on a phone: Track it. Plan it. Keep it.">
+<meta property="og:image:alt" content="Money Toolkit app icon: Track it. Plan it. Keep it.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="My Money Toolkit">
-<meta name="twitter:description" content="Track. Plan. Keep. $12 per year">
-<meta name="twitter:image" content="https://money.prepfix.co.ke/link-preview-4.png">
+<meta name="twitter:title" content="Money Toolkit · Track it. Plan it. Keep it.">
+<meta name="twitter:description" content="Assets • Income • Expenses • Bills • Plans • Reports">
+<meta name="twitter:image" content="https://money.prepfix.co.ke/link-preview-mt.png">
 <link rel="icon" type="image/png" sizes="64x64" href="./mt-favicon-64.png">
 <link rel="apple-touch-icon" href="./mt-icon-180.png">
 <meta name="theme-color" content="#0b5d3f">
@@ -333,8 +334,18 @@ nav button:active{transform:scale(.96)}
 #gate.nv #gc{order:5;margin-top:18px;padding-top:14px;border-top:1px dashed var(--ln)}
 #gate.nv #gc .ap{margin-bottom:8px}
 #gate.nv .ct{order:6}
+.rvs{color:#f5b82e;letter-spacing:1px;white-space:nowrap}
+.rvbig{font:800 30px var(--fh)}
+.rvi{padding:10px 0;border-bottom:1px solid var(--ln)}.rvi p{margin:4px 0}
+.rvr{background:var(--sf);border-left:3px solid var(--gd);padding:6px 9px;border-radius:8px;margin-top:6px;font-size:13px}
+.rvpick{display:flex;gap:2px;justify-content:center;margin:6px 0 10px}.rvpick button{font-size:36px;line-height:1;background:none;border:0;color:#cfd8d3;cursor:pointer;padding:2px 4px}.rvpick button.on{color:#f5b82e}
+.rvl{display:block;margin-top:8px;font-weight:600;font-size:13.5px}.rvl input,.rvl textarea{width:100%;margin-top:4px;box-sizing:border-box;font:inherit;font-weight:400}
+.grv{order:4;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-top:14px}
+.grh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.gri{padding:8px 0;border-top:1px solid var(--ln)}.gri p{margin:3px 0 0;font-size:14px}
+.grv details summary{cursor:pointer;color:var(--ac);font-weight:700;padding-top:8px}
 </style></head><body>
-<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your phone number, tap Pay, then enter your M-Pesa PIN on your phone. The app opens by itself once paid.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or paying from outside Kenya?</b> Call or WhatsApp us using the contacts below and we will help you pay.</p></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
+<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your phone number, tap Pay, then enter your M-Pesa PIN on your phone. The app opens by itself once paid.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or paying from outside Kenya?</b> Call or WhatsApp us using the contacts below and we will help you pay.</p></div><div id="grv" class="grv" hidden></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
 <header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Track it. Plan it. Keep it.</small><a id="dl" class="dl" hidden></a></div><button class="hq" aria-label="Guide: how to use Money Toolkit" onclick="window.showGuide?showGuide():window.showTour&&showTour()">?</button></header>
 <main id="v"></main>
@@ -768,7 +779,7 @@ function pdfHTML(){
  <p class="ft">Worked out only from the records in this app. PREPFIX My Money Toolkit · Developed by Cyrus Ireri · 0720 872 582</p>`}
 function pdfReport(){let d=document.getElementById('printrep');if(!d){d=document.createElement('div');d.id='printrep';document.body.appendChild(d)}
  d.innerHTML='<div class="ptb"><button class="b" onclick="pdfPrint()">Print / Save as PDF</button><button class="s" onclick="pdfClose()">Close</button><span>On a phone: choose <b>Save as PDF</b> or your printer. If nothing opens, use your browser’s Share or Print option.</span></div>'+pdfHTML();
- document.body.classList.add('printing');window.__ot=window.__ot||document.title;document.title='My-Money-Report-'+(S.m||'all')+'-'+today();scrollTo(0,0);
+ document.body.classList.add('printing');window.__ot=window.__ot||document.title;document.title='Money Toolkit report '+fMon(S.m);scrollTo(0,0);
  const im=d.querySelector('img');if(im&&!im.complete){im.onload=im.onerror=()=>pdfPrint()}else setTimeout(pdfPrint,250)}
 function pdfPrint(){try{window.print()}catch(e){uiAlert('Printing is not available here. Use your browser’s Share or Print option.')}}
 function pdfClose(){document.body.classList.remove('printing');if(window.__ot){document.title=window.__ot;window.__ot=null}go()}
@@ -871,7 +882,7 @@ function dash(){
  Dt.forEach(d=>{const l=n(d.amt)-n(d.paid);if(l>0&&d.due)up.push({d:d.due,t:(d.kind==='owe'?'Pay ':'Collect from ')+d.person,a:l,i:d.kind==='owed',k:'debt',id:d.id})});
  up.sort((a,b)=>a.d.localeCompare(b.d));
  const rec=[...XI.filter(b=>b.rec==='y').map(b=>({b,x:1})),...B.filter(b=>b.rec==='y').map(b=>({b}))];
- const head=bar(1)+instCard()+startCard()+homeTop()+`
+ const head=bar(1)+instCard()+startCard()+homeTop()+revAsk()+`
  ${newCard()}`;
  const det=`${coach()}${gapBox()}`;
  const exp=` <div class="tot" onclick="dashGo('home')" style="cursor:pointer"><span>Expected balance<br><span class="mu">after bills, plan, credit and debts</span></span><b class="${proj<0?'amb':''}">${fmt(proj)}</b></div>`;
@@ -1055,6 +1066,9 @@ function remSend(){const f=S.f,p=$('#rm_p').value.trim(),m=$('#rm_t').value.trim
  const d=D.debt.find(x=>x.id===f.id);if(d&&d.phone!==p){d.phone=p;save()}
  closeF()}
 
+const MSH=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fMon=m=>m?MSH[+m.slice(5,7)-1]+' '+m.slice(0,4):'All months';                       // 'Dec 2026'
+const fDay=d=>(+d.slice(8,10))+' '+MSH[+d.slice(5,7)-1]+' '+d.slice(0,4);                 // '7 Dec 2026'
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=[['Type','Date','Name','Category/Kind','Total','Paid/Received','Balance','Due','Repeats monthly']];
  D.inc.forEach(r=>rows.push(['Income',r.date,r.src,accN(r.acc),r.amt,r.paid,n(r.amt)-n(r.paid),r.due,'']));
@@ -1067,7 +1081,7 @@ function csv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const 
  D.bill.forEach(b=>{const s=bState(b,curMo());rows.push(['Bill',b.start,b.item,accN(b.acc),b.amt,s.paid,Math.max(0,s.left),b.day?'Day '+b.day:'','Yes'])});
  D.goal.forEach(g=>rows.push(['Savings goal',g.date,g.item,accN(g.acc),g.amt,gSaved(g),gLeft(g),g.date,'']));
  D.tr.forEach(r=>rows.push(['Money moved',r.date,(r.from?accN(r.from):'Outside')+' to '+(r.to?accN(r.to):'Outside'),r.note,r.amt,'','','','']));
- dl('money-records.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
+ dl('Money Toolkit records '+fDay(today())+'.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
 /* ===== Reports: spreadsheet view + real Excel (.xlsx) export, works offline ===== */
 function xlSheets(){
  const m=S.m,cur=D.cur,bl=r=>n(r.amt)-n(r.paid),td=today();
@@ -1159,7 +1173,7 @@ function xlsx(){
   ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${names.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
   ['xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="8"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FFC00000"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FF0A6B3F"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFC00000"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF0A6B3F"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF217346"/><name val="Calibri"/></font></fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF217346"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7EEE9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDECEA"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F5EE"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="15"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="5" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="165" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="0" fontId="4" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="6" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="165" fontId="4" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf numFmtId="0" fontId="7" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
   ...out.map((o,i)=>[`xl/worksheets/sheet${i+1}.xml`,o[1]])];
- dl('money-report-'+(S.m||'all')+'.xlsx',XLZ.zip(files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+ dl('Money Toolkit report '+fMon(S.m)+'.xlsx',XLZ.zip(files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
 
 function itemCard(t,r,labelFn,amountFn){return `<div class="c"><div class="row"><span><b>${esc(labelFn(r))}</b><br><span class="mu">${esc(r.date||r.due||'Undated')}</span></span><b>${fmt(amountFn(r))}</b></div><div class="act"><button class="s" onclick="openF('${t}','${r.id}')">Edit</button><button class="s dl" onclick="del('${t}','${r.id}')">Delete</button></div></div>`}
 function groupBlock(title,t,rows,gkey,amountFn,labelFn,head,cls){
@@ -1176,7 +1190,7 @@ function more(){
  const owed=Q.filter(r=>r.kind==='owed'&&bal(r)>0),owe=Q.filter(r=>r.kind==='owe'&&bal(r)>0),due=r=>r.due?'Due '+r.due:'No due date';
  return bar(true)+'<div class="rwide">'+repBlock()+'</div>'+xlBlock()+``+helpFold()+`
  <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Shown on every amount in the app. Changing it does not convert your amounts, it only changes the sign.</p></div>
- ${subCard()}<h2>Help &amp; contact</h2><div class="c"><p class="mu" style="margin-top:0">Money Toolkit 1.0 · Questions, a problem, or an idea for the app? Cyrus is happy to help.</p><button class="s" style="margin:0 8px 8px 0" onclick="showGuide()">📘 Read the guide</button>${isApp()?'':'<button class="s" style="margin:0 8px 8px 0" onclick="installApp()">📲 Install app</button>'}<button class="b" onclick="contactBox()">Contact Cyrus · 0720 872 582</button></div>${remCard()}${lockCard()}${syncCard()}
+ ${subCard()}<h2>Help &amp; contact</h2><div class="c"><p class="mu" style="margin-top:0">Money Toolkit 1.0 · Questions, a problem, or an idea for the app? Cyrus is happy to help.</p><button class="s" style="margin:0 8px 8px 0" onclick="showGuide()">📘 Read the guide</button>${isApp()?'':'<button class="s" style="margin:0 8px 8px 0" onclick="installApp()">📲 Install app</button>'}<button class="b" onclick="contactBox()">Contact Cyrus · 0720 872 582</button></div>${revCard()}${remCard()}${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
  <button class="b" onclick="backup()">Save backup (keeps everything)</button>
  <button class="s" onclick="csv()">Send records to Excel</button>
@@ -1185,28 +1199,25 @@ function more(){
 }
 const ESS={acc:['name','kind','amt'],ast:['item','amt'],bill:['item','amt','acc'],tr:['from','to','amt','goal','date'],goal:['item','amt','acc','date'],inc:['src','amt','paid','acc'],exp:['item','cat','amt','paid','acc'],bud:['item','amt','date','acc'],xin:['item','amt','rec'],debt:['kind','person','phone','amt']};
 function wrapF(t,L,extra){const a=L.filter(x=>ESS[t].includes(x.k)).map(x=>x.h).join(''),b=L.filter(x=>!ESS[t].includes(x.k)).map(x=>x.h).join('');return a+`<details class="fold sub"${fk('more-'+t)}><summary>${({bud:'Note (optional)',xin:'Date (optional)',bill:'Due day, months, note (optional)',acc:'Date and note (optional)',ast:'Date and note (optional)',tr:'Note (optional)',goal:'Already saved, note (optional)',exp:'Date, bill or plan, balance, note (optional)'})[t]||'Date (optional), balance, note'}</summary><div style="padding:0 4px 8px">${b}${extra}</div></details>`}
-function backup(){D.lastBackup=Date.now();save();dl('PREPFIX-money-backup-'+today()+'.json',JSON.stringify(D,null,2),'application/json');go()}
+function backup(){D.lastBackup=Date.now();save();dl('Money Toolkit backup '+fDay(today())+'.json',JSON.stringify(D,null,2),'application/json');go()}
 function homeTop(){return syncBanner()+homeTop0()}
 function homeTop0(){const has=TB.some(t=>D[t].length),old=D.lastBackup?(Date.now()-D.lastBackup)/864e5:999;
  return curCard()+
  
  (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Your last backup is ${D.lastBackup?'more than 2 weeks old':'not done yet'}. Save one now so you never lose your records.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
 function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Accounts</b>: add each place you keep money (M-Pesa, bank, SACCO, cash) and what is in it today. Then every Money In and Money Out names its account, so you always see what is left in each. Use <b>Move money</b> when you shift money between accounts. Add your <b>assets</b> here too.</li><li><b>Bills</b>: what you pay every month and which account pays it. Unpaid amounts move to the next month as <b>arrears</b>.</li><li><b>+ button</b>: record money in or out in seconds. Tap one of your usual names instead of typing.</li><li><b>Money Assistant</b> and <b>Money health</b> on Home: what your own records show, and what to fix first.</li><li><b>Savings goals</b> (in Goals &amp; Plan): set a target, choose the account where the money is kept, and tap <b>+ Save money</b> each time you put money in.</li><li><b>Plan</b>: things you intend to do or buy at a certain time. Unfinished items are carried forward until done or dropped.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>Reminder</b>: on Debts, tap <b>WhatsApp reminder</b> under someone who owes you. Write your own message, then send.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
-function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!TB.some(k=>Array.isArray(d[k])))throw 0;if(await uiConfirm('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nSync is ON: this will also replace the records on your other devices.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh'},d);TB.forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();uiAlert('Backup imported successfully.')}}catch(e){uiAlert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
-// ===== Sync between devices through the PREPFIX server =====
-// Records are locked (AES-GCM) with a key made from the user's sync code BEFORE they leave the device.
-// The server keeps only the locked copy and a fingerprint of the code, so nobody else can read the records.
+function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!TB.some(k=>Array.isArray(d[k])))throw 0;if(await uiConfirm('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nEmail backup is ON: your email backup will also be updated.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh'},d);TB.forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();uiAlert('Backup imported successfully.')}}catch(e){uiAlert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
+// ===== Backup by email: the user's records are kept safe under their email, restored on any phone with a code sent to that email =====
 const PH=window.__PH||'';
 const KS='pfsync_'+PH+'_';
 const gget=k=>{try{return localStorage.getItem(KS+k)}catch(e){return null}};
 const gset=(k,v)=>{try{if(v==null)localStorage.removeItem(KS+k);else localStorage.setItem(KS+k,String(v))}catch(e){}};
-const gReady=()=>typeof API==='string'&&API.indexOf('PASTE_')!==0&&!!(window.crypto&&crypto.subtle);
-if(gget('on')==='1'&&!gget('t'))['on','init','email','last'].forEach(k=>gset(k,null));   // old Google Drive sync: switch off, ask for a sync code instead
-let GREM=null,GBUSY=false,GQ=false,GTIMER=null,GKEY=null,GSTAT=gget('on')==='1'?'idle':'off';
-const STXT={idle:'Sync is on',ok:'✓ Synced',busy:'Syncing…',offline:'No internet. It will sync when you are back online',code:'Sync code needed. Tap “Type sync code”',limit:'Too many wrong sync codes. Try again in an hour',big:'Too many records to sync. Contact 0720 872 582',acc:'Sync paused: your subscription is not active',err:'Could not sync. Tap Sync now to try again',off:''};
-const lastTxt=()=>{const l=+gget('last')||0;return l?'Last synced: '+new Date(l).toLocaleString():'Not synced yet'};
+const gReady=()=>typeof API==='string'&&API.indexOf('PASTE_')!==0;
+if(gget('on')==='1'&&!gget('em'))['on','init','email','last','k','t','code'].forEach(k=>gset(k,null));   // older sync (Google / sync code): switch off, ask for an email instead
+let GREM=null,GBUSY=false,GQ=false,GTIMER=null,GSTAT=gget('on')==='1'?'idle':'off';
+const STXT={idle:'Email backup is on',ok:'✓ Backed up',busy:'Backing up…',offline:'No internet. It will back up when you are back online',code:'Please confirm your email again. Tap “Confirm email”',limit:'Too many tries. Try again in an hour',big:'Too many records to back up. Contact 0720 872 582',acc:'Backup paused: your subscription is not active',err:'Could not back up. Tap “Back up now” to try again',off:''};
+const lastTxt=()=>{const l=+gget('last')||0;return l?'Last backup: '+new Date(l).toLocaleString():'Not backed up yet'};
 function gstat(s){GSTAT=s;document.querySelectorAll('.gst').forEach(e=>{e.textContent=STXT[s]||''});document.querySelectorAll('.gls').forEach(e=>{e.textContent=lastTxt()})}
-const syncNorm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
 
 // ---- merge logic (same result on every device, whatever order they sync in) ----
 const EMPTYD=()=>({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh',_cut:0,_t:{}});
@@ -1250,28 +1261,17 @@ function choose(title,text,opts){return new Promise(res=>{
  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();res(opts[+b.dataset.i][1])};
  document.body.appendChild(d)})}
 
-// ---- locking / unlocking the records with the sync code (Web Crypto) ----
+// ---- packing the records (gzip when the phone supports it) ----
 const TE=new TextEncoder(),TD=new TextDecoder();
 const b64=u=>{const a=u instanceof Uint8Array?u:new Uint8Array(u);let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
 const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const hex=u=>Array.from(new Uint8Array(u),b=>b.toString(16).padStart(2,'0')).join('');
-async function syncDerive(code){   // one code -> a locking key (stays on the device) + a pass (the server keeps only its fingerprint)
- const base=await crypto.subtle.importKey('raw',TE.encode(syncNorm(code)),'PBKDF2',false,['deriveBits']);
- const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:TE.encode('prepfix-money-sync:'+PH),iterations:150000},base,512));
- return{k:b64(b.slice(0,32)),t:hex(b.slice(32))}}
-async function aesKey(){if(!GKEY)GKEY=await crypto.subtle.importKey('raw',ub64(gget('k')),'AES-GCM',false,['encrypt','decrypt']);return GKEY}
 async function gzip(u8,on){if(!window.CompressionStream||!window.DecompressionStream)return null;
  const st=new Blob([u8]).stream().pipeThrough(on?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(st).arrayBuffer())}
-async function seal(obj){let body=TE.encode(JSON.stringify(obj)),z=0;try{const c=await gzip(body,1);if(c){body=c;z=1}}catch(e){}
- const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(),body);
- return JSON.stringify({v:1,z,iv:b64(iv),ct:b64(ct)})}
-async function unseal(s){const o=JSON.parse(s);let b;
- try{b=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},await aesKey(),ub64(o.ct)))}catch(e){throw new Error('badcode')}
- if(o.z){const u=await gzip(b,0);if(!u)throw new Error('browser');b=u}
- return JSON.parse(TD.decode(b))}
+async function seal(obj){let body=TE.encode(JSON.stringify(obj)),z=0;try{const c=await gzip(body,1);if(c){body=c;z=1}}catch(e){}return JSON.stringify({v:2,z,b:b64(body)})}
+async function unseal(s){const o=JSON.parse(s);if(o.v!==2)throw new Error('err');let b=ub64(o.b);if(o.z){const u=await gzip(b,0);if(!u)throw new Error('browser');b=u}return JSON.parse(TD.decode(b))}
 async function srv(o,ms){
  const c=window.AbortController?new AbortController():null,tm=setTimeout(()=>c&&c.abort(),ms||30000);
- try{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({p:PH},o)),signal:c?c.signal:undefined});clearTimeout(tm);return await r.json()}
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({p:PH,e:gget('em')||''},o)),signal:c?c.signal:undefined});clearTimeout(tm);return await r.json()}
  catch(e){clearTimeout(tm);return{ok:false,code:'net'}}}
 
 // ---- the sync itself: download, merge, upload ----
@@ -1291,8 +1291,8 @@ async function syncNow(interactive,ex){
    if(first&&!hasL&&hasR&&remote.cur)D.cur=remote.cur;
    let m;
    if(first&&hasL&&hasR){
-    const c=await choose('Records found on your other device','This device has records, and your other device has already synced records too. Merge keeps everything from both (you may see doubles if you typed the same records on both). Using the other device’s copy replaces what is on this device (a backup file is saved first).',[['Merge both','m'],['Use the other device’s copy','g'],['Cancel','x']]);
-    if(c==='x'){['on','init','k','t','code'].forEach(k=>gset(k,null));GKEY=null;gstat('off');go();return}
+    const c=await choose('Records found in your email backup','This phone has records, and your email backup has records too. Merge keeps everything from both (you may see doubles if you typed the same records on both). Using the backup replaces what is on this phone (a backup file is saved first).',[['Merge both','m'],['Use my email backup','g'],['Cancel','x']]);
+    if(c==='x'){['on','init','t','em'].forEach(k=>gset(k,null));gstat('off');go();return}
     if(c==='g'){backup();m=mergeData(Object.assign(EMPTYD(),{lastBackup:D.lastBackup}),remote)}
     else m=mergeData(D,remote);
    }else m=remote?mergeData(D,remote):D;
@@ -1301,7 +1301,7 @@ async function syncNow(interactive,ex){
    const mine=chL&&formOpen?m:D;
    if(!remote||canon(m)!==canon(remote)){
     const out=pack(mine);out.at=Date.now();
-    const p=await srv({a:'syncput',t:gget('t'),base:g.none?0:g.ver,data:await seal(out)},60000);
+    const p=await srv({a:'syncput',t:gget('t'),base:g.ver||0,data:await seal(out)},60000);
     if(!p.ok){if(p.code==='conflict')continue;throw new Error(p.code||'err')}}
    GREM=JSON.parse(JSON.stringify(pack(mine)));
    gset('init','1');gset('last',Date.now());gstat('ok');
@@ -1316,40 +1316,45 @@ async function syncNow(interactive,ex){
 }
 function syncSoon(ms){if(!gReady()||gget('on')!=='1')return;clearTimeout(GTIMER);GTIMER=setTimeout(()=>syncNow(false),ms==null?3000:ms)}
 async function gOn(){
- if(!gReady()){uiAlert('Sync needs a newer browser. Please update your browser and try again.','Sync');return}
- if(!navigator.onLine){uiAlert('Connect to the internet first, then turn on sync.','Sync');return}
- const c1=await uiPrompt('First phone? Make up a sync code (at least 6 letters or numbers) and write it down. You will type the same code on your other devices.\n\nAlready set one on another device? Type that same code.','',{title:'Your sync code',ph:'e.g. wanjiku2026',ok:'Continue'});
- if(c1==null)return;const code=syncNorm(c1);
- if(code.length<6){await uiAlert('Use at least 6 letters or numbers.','Sync code');return gOn()}
- const close=uiWait('Checking your sync code…');let d,g;
- try{d=await syncDerive(code);g=await srv({a:'syncget',t:d.t})}finally{close()}
- if(!g.ok){uiAlert({net:'No internet. Connect and try again.',badcode:'That is not the sync code used on your other device. Check it and try again.\n\nForgot it? On the other device open More → Sync → Show my sync code.',limit:'Too many wrong codes. Try again in an hour.',expired:'Your subscription has ended. Renew it first, then turn on sync.',blocked:'This number is blocked. Contact 0720 872 582.',unregistered:'This number is not registered.'}[g.code]||'Could not check the code. Please try again.','Sync');return}
- if(g.none){const c2=await uiPrompt('Type the same code again to make sure it is right.','',{title:'Confirm your sync code',ok:'Turn on sync'});
-  if(c2==null)return;if(syncNorm(c2)!==code){uiAlert('The two codes did not match. Nothing was changed.','Sync code');return}}
- gset('k',d.k);gset('t',d.t);gset('code',code);GKEY=null;gset('on','1');gset('init',null);gset('dis',null);GREM=null;gstat('idle');go();
- await syncNow(true);
- if(GSTAT==='ok')uiAlert(g.none?'Your sync code is: '+code+'\n\nWrite it down. On your other phone, sign in with this same number, then turn on sync with this code.':'Your records from your other device are now here too. From now on, changes sync by themselves when you are online.','Sync is on')}
-function gShow(){uiAlert('Your sync code is: '+(gget('code')||'(not saved on this device)')+'\n\nUse it to turn on sync on your other phone.','Sync code')}
-async function gOff(){if(!await uiConfirm('Turn off sync on this device? Your records stay on this device. Your other devices are not changed.',{ok:'Turn off',danger:true}))return;
- ['on','init','last','dis','k','t','code'].forEach(k=>gset(k,null));GKEY=null;GREM=null;gstat('off');go()}
+ if(!gReady())return;
+ if(!navigator.onLine){uiAlert('Connect to the internet first, then try again.','Email backup');return}
+ const e0=await uiPrompt('Type your email address. Your records will be backed up to it, and you can restore them on any phone with a code sent to this email.',gget('em')||'',{title:'Your email',ph:'name@gmail.com',mode:'email',ok:'Send code'});
+ if(e0==null)return;const em=String(e0).trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){await uiAlert('Please type a correct email address, for example name@gmail.com.','Email');return gOn()}
+ let close=uiWait('Sending a code to '+em+'…');let r=await srv({a:'bkcode',e:em});close();
+ if(!r.ok&&r.code!=='wait'){uiAlert({net:'No internet. Connect and try again.',limit:'Too many codes asked for. Try again in an hour.',expired:'Your subscription has ended. Renew it first.',blocked:'This number is blocked. Contact 0720 872 582.',unregistered:'This number is not registered.'}[r.code]||r.msg||'Could not send the code. Please try again.','Email backup');return}
+ for(let k=0;k<3;k++){
+  const c=await uiPrompt('We sent a 6-digit code to '+em+'. Type it here.\n\nNot there? Check the Spam or Promotions folder. It works for 10 minutes.','',{title:'Check your email',ph:'123456',mode:'numeric',ok:'Confirm'});
+  if(c==null)return;
+  close=uiWait('Checking…');const v=await srv({a:'bkverify',e:em,c:String(c).replace(/\D/g,'')});close();
+  if(v.ok){
+   gset('em',em);gset('t',v.t);gset('on','1');gset('init',null);gset('dis',null);GREM=null;gstat('idle');go();
+   await syncNow(true);
+   if(GSTAT==='ok')uiAlert(v.has?'Your records from your email backup are here. From now on, your records back up to '+em+' by themselves whenever you are online.':'Email backup is on. Your records back up to '+em+' by themselves whenever you are online.\n\nOn a new phone: sign in with your number, tap “Restore from email” and type this email.','Done');
+   return}
+  if(v.code!=='badcode'){uiAlert(v.msg||'Please ask for a new code.','Email backup');return}
+  await uiAlert('That code is not right. Check the email and try again.','Code')}
+}
+async function gOff(){if(!await uiConfirm('Turn off email backup on this phone? Your records stay on this phone, and your last backup stays safe under your email.',{ok:'Turn off',danger:true}))return;
+ ['on','init','last','dis','k','t','code','em'].forEach(k=>gset(k,null));GREM=null;gstat('off');go()}
 function gDis(){gset('dis','1');go()}
 
 // ---- screens ----
 function syncBanner(){
  if(!gReady())return '';
- const sb=GSTAT==='code'?'<button class="s" style="padding:4px 10px;font-size:12px" onclick="gOn()">Type sync code</button>':'<button class="s" style="padding:4px 10px;font-size:12px" onclick="syncNow(true)">Sync now</button>';
+ const sb=GSTAT==='code'?'<button class="s" style="padding:4px 10px;font-size:12px" onclick="gOn()">Confirm email</button>':'<button class="s" style="padding:4px 10px;font-size:12px" onclick="syncNow(true)">Back up now</button>';
  if(gget('on')==='1')return `<p class="mu" style="margin:4px 0">☁ <span class="gst">${esc(STXT[GSTAT]||'')}</span> ${sb}</p>`;
  if(gget('dis')==='1')return '';
  const has=TB.some(t=>D[t].length);
- return `<div class="c" style="border-color:var(--gd)"><b>${has?'Keep your records safe on another phone':'New phone?'}</b><p class="mu">${has?'Turn on sync to keep a copy of your records and use them on another phone, for example when you change phones. Your records are locked with a code only you know.':'Turn on sync and type the sync code from your other device to bring your records here.'}</p><div class="act"><button class="b" onclick="gOn()">Turn on sync</button><button class="s" onclick="gDis()">Not now</button></div></div>`}
+ return `<div class="c" style="border-color:var(--gd)"><b>${has?'Keep your records safe':'New phone?'}</b><p class="mu">${has?'Back up your records to your email. If you lose or change your phone, you get them back with a code sent to your email.':'Restore your records from your email backup: type the email you used, then the code we send you.'}</p><div class="act"><button class="b" onclick="gOn()">${has?'Back up to my email':'Restore from email'}</button><button class="s" onclick="gDis()">Not now</button></div></div>`}
 function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null)return '';if(window.FX&&!FX.fresh()&&!FX.tried())FX.get(()=>{if(FX.fresh()&&S.v==='more'&&!S.f)go()});
  const cls=d<=7?'x':d<=30?'w':'',dt=new Date(e).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
  return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · $12 per year${window.FX&&FX.amount(FX.cur())?` (about ${esc(FX.fmtA(FX.cur(),FX.amount(FX.cur())))} today)`:''}</p><div class="act"><button class="b" onclick="window.stkRenew&&stkRenew()">Renew with M-Pesa</button></div></div>`}
 function syncCard(){
- const h='<h2>Sync between phones</h2>';
- if(!gReady())return h+'<div class="c"><p class="mu">Sync needs a newer browser. Please update your browser.</p></div>';
- if(gget('on')!=='1')return h+'<div class="c"><p class="mu">Keep a safe copy of your records and use them on another phone, for example a new phone. Sign in with the same number on each phone and turn on sync with the same sync code. Your records are locked with that code before they leave this device, so nobody else can read them, not even PREPFIX.</p><button class="b" onclick="gOn()">Turn on sync</button></div>';
- return h+`<div class="c"><p><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Changes sync by themselves when you are online. On another phone: sign in with this number, then turn on sync with your sync code.</p><div class="act">${GSTAT==='code'?'<button class="b" onclick="gOn()">Type sync code</button>':'<button class="b" onclick="syncNow(true)">Sync now</button>'}<button class="s" onclick="gShow()">Show my sync code</button><button class="s dl" onclick="gOff()">Turn off on this device</button></div></div>`}
+ const h='<h2>Backup to email</h2>';
+ if(!gReady())return '';
+ if(gget('on')!=='1')return h+'<div class="c"><p class="mu" style="margin-top:0">Keep your records safe under your email. They back up by themselves whenever you are online. On a new phone, sign in with your number and restore them with a code sent to your email.</p><div class="act"><button class="b" onclick="gOn()">Back up to my email</button><button class="s" onclick="gOn()">Restore from email</button></div></div>';
+ return h+`<div class="c"><p style="margin-top:0"><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu" style="margin:4px 0">Email: <b>${esc(gget('em')||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Your records back up by themselves when you are online. On a new phone: sign in with this number, tap “Restore from email” and type this email.</p><div class="act">${GSTAT==='code'?'<button class="b" onclick="gOn()">Confirm email</button>':'<button class="b" onclick="syncNow(true)">Back up now</button>'}<button class="s" onclick="gOn()">Change email</button><button class="s dl" onclick="gOff()">Turn off on this phone</button></div></div>`}
 
 // leaving the app (switching app, closing tab, locking phone): send unsaved changes straight away
 function flushNow(){
@@ -1363,6 +1368,41 @@ window.addEventListener('pagehide',flushNow);
 window.addEventListener('online',()=>syncSoon(500));
 setInterval(()=>{if(!document.hidden)syncSoon(0)},300000);   // every 5 minutes: bring in changes made on other devices
 syncSoon(1500);
+
+// ===== Reviews: stars and comments from paid users, seen by everyone =====
+let RV=null,RVT=0,RVL=false;
+try{RV=JSON.parse(localStorage.getItem('pf_rv')||'null')}catch(e){}
+async function rvLoad(force){if(RVL)return RV;if(!force&&RVT&&Date.now()-RVT<300000)return RV;RVL=true;
+ RVT=Date.now();   // one try at a time; a failed try waits 5 minutes before the next
+ try{const r=await srv({a:'revlist'},20000);if(r&&r.ok){RV=r;try{localStorage.setItem('pf_rv',JSON.stringify(r))}catch(e){}if(r.mine)gset('revdone','1')}else return null}finally{RVL=false}return RV}
+const rvStars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+function rvItem(x){return `<div class="rvi"><div class="row"><b>${esc(x.n)}</b><span class="rvs" aria-label="${x.r} out of 5 stars">${rvStars(x.r)}</span></div><p>${esc(x.t)}</p>${x.d?`<small class="mu">${dShow(ymd(new Date(x.d)))}</small>`:''}${x.re?`<div class="rvr"><b>Reply from PREPFIX:</b> ${esc(x.re)}</div>`:''}</div>`}
+function revCard(){
+ if(!RVT&&!RVL)rvLoad().then(r=>{if(r&&S.v==='more'&&!S.f)go()});
+ const R=RV,mine=R&&R.mine;
+ const head=R&&R.count?`<div class="row" style="align-items:center"><span><span class="rvbig">${R.avg.toFixed(1)}</span> <span class="rvs" style="font-size:20px">${rvStars(Math.round(R.avg))}</span></span><span class="mu">${R.count} review${R.count===1?'':'s'}</span></div>`:`<p class="mu" style="margin-top:0">${R?'No reviews yet. Be the first to tell others what you think.':'Loading reviews…'}</p>`;
+ const list=R&&R.list&&R.list.length?R.list.slice(0,3).map(rvItem).join('')+(R.list.length>3?`<details class="fold sub"${fk('rv')}><summary>See all ${R.list.length} reviews</summary>${R.list.slice(3).map(rvItem).join('')}</details>`:''):'';
+ return `<h2 id="rvcard">Reviews</h2><div class="c">${head}${list}${mine&&mine.hidden?'<p class="mu" style="font-size:12.5px">Your review is not shown to others at the moment.</p>':''}<div class="act"><button class="b" onclick="revWrite()">${mine?'Edit my review':'⭐ Write a review'}</button></div></div>`}
+function revWrite(){
+ const m=(RV&&RV.mine)||{};let st=m.r||0;
+ const d=document.createElement('div');d.className='uibox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<div class="c uicard"><b class="uit">${m.r?'Edit your review':'Write a review'}</b><p class="uitx">How do you find Money Toolkit? Tap the stars.</p><div class="rvpick">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-label="${i} star${i>1?'s':''}">★</button>`).join('')}</div><label class="rvl">Your name (shown with the review)<input class="rvn" maxlength="40" placeholder="e.g. Wanjiku, Nyeri"></label><label class="rvl">Your review<textarea class="rvt" maxlength="500" rows="4" placeholder="What do you like? What can be better?"></textarea></label><small class="mu">Everyone using the app can see your review. Your phone number is not shown.</small><div class="uib"><button type="button" class="s" data-a="x">Cancel</button><button type="button" class="b" data-a="ok">Post review</button></div></div>`;
+ const paint=()=>d.querySelectorAll('.rvpick button').forEach(b=>b.classList.toggle('on',+b.dataset.s<=st));
+ d.querySelector('.rvn').value=m.n||'';d.querySelector('.rvt').value=m.t||'';paint();
+ d.addEventListener('click',async e=>{const sb=e.target.closest('[data-s]');if(sb){st=+sb.dataset.s;paint();return}
+  const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='x'){d.remove();return}
+  const n0=d.querySelector('.rvn').value.trim(),t=d.querySelector('.rvt').value.trim();
+  if(!st){uiAlert('Please tap 1 to 5 stars.','Review');return}
+  if(t.length<3){uiAlert('Please write a few words about the app.','Review');return}
+  if(!navigator.onLine){uiAlert('Connect to the internet to post your review.','Review');return}
+  const close=uiWait('Posting your review…');const r=await srv({a:'revadd',n:n0,r:st,t});close();
+  if(!r||!r.ok){uiAlert((r&&r.msg)||'Could not post your review. Please try again.','Review');return}
+  d.remove();gset('revdone','1');RVT=0;await rvLoad(true);go();uiAlert('Thank you! Your review is now visible to everyone using Money Toolkit.','Review posted')});
+ document.body.appendChild(d);setTimeout(()=>{const b=d.querySelector('.rvpick button');b&&b.focus()},30)}
+function revAsk(){   // a gentle invitation on Home after a week of use
+ const k='pf_first_'+PH;let f=0;try{f=+localStorage.getItem(k)||0;if(!f){f=Date.now();localStorage.setItem(k,String(f))}}catch(e){}
+ if(gget('revdone')==='1'||gget('revdis')==='1'||Date.now()-f<7*864e5||!TB.some(t=>D[t].length))return '';
+ return `<div class="c" style="border-color:var(--gd)"><b>⭐ Enjoying Money Toolkit?</b><p class="mu" style="margin:4px 0 0">Tell others what you think. Your review helps other people decide.</p><div class="act"><button class="b" onclick="revWrite()">Write a review</button><button class="s" onclick="gset('revdis','1');go()">Not now</button></div></div>`}
 
 // ===== Install the app (only reachable after payment: the app code runs only for a paid, signed-in user) =====
 const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
@@ -1441,7 +1481,7 @@ function remICS(L){const days=REMD(),stamp=new Date().toISOString().replace(/[-:
   out.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.t+' is due today'),'TRIGGER:PT8H','END:VALARM','END:VEVENT')});   // 8:00 am on the day
  out.push('END:VCALENDAR');return out.map(icsFold).join('\r\n')+'\r\n'}
 function remCalAll(){const L=remCalItems();if(!L.length){uiAlert('There are no bills or due dates to add yet. Add bills (with a due day), plan items with a date, or debts with a due date.','Calendar');return}
- const b=new Blob([remICS(L)],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Money-Toolkit-reminders.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+ const b=new Blob([remICS(L)],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Money Toolkit reminders '+fMon(today().slice(0,7))+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
  uiAlert('A calendar file with '+L.length+(L.length===1?' reminder':' reminders')+' was saved. Open it and choose Add / Import, and your calendar will alert you at 8:00 am'+(REMD()?' '+REMD()+(REMD()===1?' day':' days')+' before, and':'')+' on the due day.\n\nAdd it again after you add new bills or due dates.','Add to calendar')}
 function gcalLink(x){const d=x.d.replace(/-/g,''),e=ymd(new Date(new Date(x.d+'T12:00:00').getTime()+864e5)).replace(/-/g,'');
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t+' ('+fmt(x.a)+')')+'&dates='+d+'/'+e+'&details='+encodeURIComponent('From Money Toolkit. Open the app to record it when done.')+(x.rr?'&recur='+encodeURIComponent('RRULE:'+x.rr):'')}
@@ -1531,7 +1571,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.4',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.9',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
@@ -1539,7 +1579,7 @@ const GUIDE=[
 ['Welcome to Money Toolkit',`
 <p>Money Toolkit helps you see <b>what you have, what you earn, how you spend, what you plan, your bills and what is left</b>. It follows three simple steps:</p>
 <ol><li><b>Track it</b>: record money that comes in and goes out, and from which account.</li><li><b>Plan it</b>: list your monthly bills, the things you plan to do, and your savings goals.</li><li><b>Keep it</b>: see reports, get reminders, back up your records and sync them to your other devices.</li></ol>
-<h4>1.1 Your records are private</h4><p>Your records are kept on your own phone. They work without internet. If you turn on sync, they are locked with your own sync code before they leave your device, so nobody else can read them.</p>
+<h4>1.1 Your records are private</h4><p>Your records are kept on your own phone. They work without internet. If you turn on <b>email backup</b>, a copy is kept safely under your email so you can get it back on any phone.</p>
 <h4>1.2 How to use this guide</h4><p>Tap a numbered heading to open it, tap it again to close it. Use <b>↑ Contents</b> to go back to the list at any time.</p>`],
 ['Getting started (your first day)',`
 <h4>2.1 Sign in</h4><p>Open the app and type your registered phone number. The first time, you need internet so the app can check your number. After that it works offline. Connect to the internet at least once every 7 days so the app can confirm your subscription.</p>
@@ -1596,11 +1636,11 @@ const GUIDE=[
 <h4>11.2 Choose when</h4><p>In <b>Reports → Reminders</b>, choose: on the due day, 1, 3 or 7 days before. You can also tap <b>Show what is due now</b>.</p>
 <h4>11.3 Add to my calendar (best)</h4><p><b>Add to my calendar</b> saves all your due dates into your phone’s calendar, with alerts at 8:00 am. Monthly bills repeat by themselves. Your calendar reminds you even when the app is closed. Do it again after adding new bills or due dates. On Android you can also add items one by one to Google Calendar.</p>
 <h4>11.4 Phone notifications</h4><p>Tap <b>Turn on phone notifications</b> and allow them. On Android with the app installed, the phone can remind you even when the app is closed, but the phone decides how often. Use the calendar as well for important dates.</p>`],
-['Sync between phones',`
-<h4>12.1 Turn on sync</h4><p>In <b>Reports</b> (or on Home), tap <b>Turn on sync</b>. On your first device, make up a <b>sync code</b> of at least 6 letters or numbers, type it twice, and write it down.</p>
-<h4>12.2 Add another device</h4><p>On your other phone, sign in with the same number, tap <b>Turn on sync</b> and type the same code. Your records appear. After that, changes sync by themselves when you are online.</p>
-<h4>12.3 Forgot your code?</h4><p>On a device where sync is on, open <b>Reports → Show my sync code</b>. If it is lost everywhere, contact us to reset it.</p>
-<h4>12.4 Private</h4><p>Your records are locked with your code before they leave your device. Nobody can read them without it, not even PREPFIX.</p>`],
+['Backup to email',`
+<h4>12.1 Turn on email backup</h4><p>In <b>Reports → Backup to email</b> (or on Home), tap <b>Back up to my email</b>. Type your email address. We send a <b>6-digit code</b> to that email: type it in the app. From then on your records back up by themselves whenever you are online.</p>
+<h4>12.2 New or lost phone</h4><p>On the new phone, sign in with your number, tap <b>Restore from email</b> and type the same email. Type the code we send you, and your records come back.</p>
+<h4>12.3 Can't find the code?</h4><p>Check the <b>Spam</b> or <b>Promotions</b> folder. The code works for 10 minutes; you can ask for a new one after a minute. If you can no longer open that email, contact us.</p>
+<h4>12.4 Change or turn off</h4><p>Use <b>Change email</b> to back up to another email, or <b>Turn off on this phone</b>. Your records stay on the phone either way.</p>`],
 ['Backup, app lock and currency',`
 <h4>13.1 Backup</h4><p><b>Save backup</b> keeps a file with all your records. Do it every week or two, and keep the file safe (for example send it to your email). <b>Restore</b> brings records back from a backup file.</p>
 <h4>13.2 App lock</h4><p>Lock the app with your fingerprint, face or screen lock, or with a PIN or password you choose. It locks again after you leave the app for a minute. If you cannot unlock, tap <b>Can’t unlock?</b> and type your registered phone number.</p>
@@ -1612,18 +1652,18 @@ const GUIDE=[
 <h4>14.4 No M-Pesa or outside Kenya</h4><p>Contact us and we will help you pay.</p>`],
 ['Using money wisely',`
 <p>The app works best with a few habits:</p>
-<ol><li><b>Record the same day.</b> Two minutes each evening keeps everything correct.</li><li><b>Pay yourself first.</b> Move your saving to a goal on the day money comes in.</li><li><b>Plan before the month starts.</b> Bills and Plan show what your money must cover.</li><li><b>Clear arrears and costly debts first.</b></li><li><b>Check Reports every week.</b> Pick one category to reduce.</li><li><b>Back up</b> and keep your sync code safe.</li></ol>
+<ol><li><b>Record the same day.</b> Two minutes each evening keeps everything correct.</li><li><b>Pay yourself first.</b> Move your saving to a goal on the day money comes in.</li><li><b>Plan before the month starts.</b> Bills and Plan show what your money must cover.</li><li><b>Clear arrears and costly debts first.</b></li><li><b>Check Reports every week.</b> Pick one category to reduce.</li><li><b>Turn on email backup</b>, and use an email you can always open.</li></ol>
 <p>Read the <b>Money principle of the day</b> on Home: each one has a step you can do in the app.</p>`],
 ['Problems and answers',`
 <h4>16.1 An account balance is wrong</h4><p>Check that every money in and out picked the right account, then use <b>Correct balance</b>.</p>
 <h4>16.2 I deleted something by mistake</h4><p>Restore your last backup, or add the record again.</p>
-<h4>16.3 New phone</h4><p>Sign in with your number on the new phone, then turn on sync with your sync code. Or restore a backup file.</p>
+<h4>16.3 New phone</h4><p>Sign in with your number on the new phone, tap <b>Restore from email</b> and type your email and the code we send. Or restore a saved backup file.</p>
 <h4>16.4 “Please connect to the internet”</h4><p>The app needs internet at least once every 7 days to confirm your subscription. Connect, then open it again.</p>
 <h4>16.5 The M-Pesa prompt did not come</h4><p>Check the number, make sure the phone is on and has network, then tap Pay again. If money left your M-Pesa but the app did not open, contact us with the M-Pesa message.</p>
-<h4>16.6 Sync says the code is needed</h4><p>Tap <b>Type sync code</b> and type the code you set on your first device.</p>`],
+<h4>16.6 Backup says “confirm your email”</h4><p>Tap <b>Confirm email</b>, type your email and the new code we send you.</p>`],
 ['Contact and help',`
 <p>Questions, a problem, or an idea for the app? Tap <b>CONTACT</b> at the bottom of the screen, or <b>Reports → Help &amp; contact</b>. You can WhatsApp, call, text or email.</p>
-<p><b>Cyrus Ireri (PREPFIX)</b> · 0720 872 582 · irericyrus004@gmail.com</p>`]
+<h4>17.1 Reviews</h4><p>In <b>Reports → Reviews</b> you can read what other users say and <b>write your own review</b> (1 to 5 stars and a few words). Everyone using the app can see it; your phone number is not shown. You can edit your review at any time.</p><p><b>Cyrus Ireri (PREPFIX)</b> · 0720 872 582 · irericyrus004@gmail.com</p>`]
 ];
 function showGuide(open){
  let g=document.getElementById('guide');if(g){g.remove()}
@@ -1661,7 +1701,7 @@ const TSLIDES=[
  ['🧾','Bills and Plan','<b>Bills</b> are monthly (rent, electricity, fees) and say which account pays. Unpaid bills move to next month as <b>arrears</b>. <b>Plan</b> is for things you will do at a set time; unfinished ones are carried forward.'],
  ['🤝','Debts','Open <b>Debts</b> to write down <b>who you owe</b> and <b>who owes you</b>. Add part payments as they come.'],
  ['➕','Quick record','Tap the round <b>+</b> button at any time to record money in or out in seconds: type the amount, tap what it was for, pick the account, Save.'],
- ['🔒','Keep it','<b>Home</b> shows your balance. In <b>Reports</b> you can save a backup, lock the app and turn on sync so your records are safe. Tap <b>?</b> at the top any time for the <b>full guide</b>.']];
+ ['🔒','Keep it','<b>Home</b> shows your balance. In <b>Reports</b> you can save a backup, lock the app and turn on email backup so your records are safe. Tap <b>?</b> at the top any time for the <b>full guide</b>.']];
 function showTour(i){
  i=i||0;let t=document.getElementById('tour');if(!t){t=document.createElement('div');t.id='tour';document.body.appendChild(t)}
  const sl=TSLIDES[i],last=i===TSLIDES.length-1;
@@ -1760,6 +1800,14 @@ window.loadPayPrice=async function(){   // today's KSh price from the server = e
  try{const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),15000);
   const r=await fetch(API,{method:'POST',body:JSON.stringify({a:'payprice'}),signal:c?c.signal:undefined});clearTimeout(t);const j=await r.json();
   if(j&&j.ok&&j.kes>0){window.PAYKES=j;try{window.fxRender&&fxRender()}catch(e){}const rb=document.getElementById('rb');if(rb&&!rb.disabled)rb.textContent='Pay KSh '+j.kes.toLocaleString()+' with M-Pesa'}}catch(e){}};
+window.loadGateReviews=async function(){   // real reviews from paying users, shown before paying
+ try{const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),15000);
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({a:'revlist'}),signal:c?c.signal:undefined});clearTimeout(t);const j=await r.json();
+  const box=document.getElementById('grv');if(!box||!j||!j.ok||!j.count)return;
+  const e=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),st=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+  const it=x=>'<div class="gri"><div><b>'+e(x.n)+'</b> <span class="rvs">'+st(x.r)+'</span></div><p>'+e(x.t)+'</p>'+(x.re?'<div class="rvr"><b>Reply from PREPFIX:</b> '+e(x.re)+'</div>':'')+'</div>';
+  box.innerHTML='<div class="grh"><b>What users say</b><span><b>'+j.avg.toFixed(1)+'</b> <span class="rvs">'+st(Math.round(j.avg))+'</span> · '+j.count+' review'+(j.count===1?'':'s')+'</span></div>'+j.list.slice(0,3).map(it).join('')+(j.list.length>3?'<details><summary>See more reviews</summary>'+j.list.slice(3,15).map(it).join('')+'</details>':'');
+  box.hidden=false}catch(x){}};
 window.fxRender=function(){
  const box=document.getElementById('fx');if(!box)return;const code=FX.cur(),kes=payKES(),PK=window.PAYKES&&code==='KES'?PAYKES:null,loc=PK?PK.kes:FX.amount(code),d=PK&&PK.date?PK.date:FX.date();
  const dt=d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
@@ -1873,7 +1921,7 @@ async function auto(ph){
   ['pf_ph','pf_t','pf_exp'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   numberScreen(msg(r.code,r.msg));
 }
-fxRender();FX.get(fxRender);loadPayPrice();
+fxRender();FX.get(fxRender);loadPayPrice();loadGateReviews();
 const saved=L('pf_ph');
 saved&&/^\d{9}$/.test(saved)?auto(saved):numberScreen();
 })();
