@@ -359,6 +359,22 @@ details.fold.hf>summary>b.sst{font-size:13px;color:#ffd96b}
 .brow{border-left:5px solid var(--gd)}.bno{font:700 15px var(--fh)}
 /* report: day by day */
 .dday>summary{font-size:14px}.drow{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--ln);cursor:pointer}.drow:last-child{border-bottom:0}.dsum{display:flex;gap:10px;margin-left:auto;font:700 13px var(--fh);white-space:nowrap}
+
+/* principle of the day: styled card */
+.c.qd{border:0;padding:0;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--qc) 30%,transparent),transparent 60%),linear-gradient(150deg,#0b1f4d,#13306e 55%,#0b5d3f);box-shadow:0 10px 26px rgba(11,31,77,.28);border-radius:20px}
+.c.qd:before{content:"\201D";position:absolute;right:12px;top:auto;bottom:-58px;font:700 150px/1 Georgia,serif;color:color-mix(in srgb,var(--qc) 22%,transparent);pointer-events:none}
+.c.qd:after{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--qc),#ffd96b,var(--qc))}
+.qd .qtop{display:flex;align-items:center;gap:12px;padding:18px 18px 0}
+.qd .qic{flex:0 0 44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:color-mix(in srgb,var(--qc) 22%,rgba(255,255,255,.06));border:1.5px solid color-mix(in srgb,var(--qc) 60%,transparent)}
+.qd .qh{font:700 10.5px var(--fh);letter-spacing:1.8px;text-transform:uppercase;color:#ffd96b}
+.qd .qcat{font:700 19px var(--fh);color:var(--qc);line-height:1.2}
+.qd .qdate{margin-left:auto;text-align:center;min-width:46px;padding:5px 6px;border-radius:12px;background:rgba(255,255,255,.1);font:600 10.5px var(--fh);text-transform:uppercase;letter-spacing:.8px;color:#dfe8ff;line-height:1.1}
+.qd .qdate b{display:block;font-size:20px;color:#fff;letter-spacing:0}
+.qd .qt{position:relative;margin:14px 18px 0;padding-left:14px;border-left:3px solid var(--qc);font:600 17.5px/1.5 Georgia,'Times New Roman',serif;font-style:italic;color:#fff}
+.qd .qa{display:flex;gap:10px;align-items:flex-start;margin:14px 14px 0;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.45;color:#dfe8ff}
+.qd .qa b{display:block;color:#ffd96b;font:700 11px var(--fh);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.qd .qai{font-size:18px;line-height:1.2}
+.qd .qft{margin:12px 18px 16px;font-size:11.5px;color:#9fb2e0;letter-spacing:.3px}
 </style></head><body>
 <div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Assets • Income • Expenses • Bills • Plans • Reports</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your number, tap Pay, then enter your M-Pesa PIN.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or outside Kenya?</b> Call or WhatsApp us below.</p></div><div id="grv" class="grv" hidden></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
@@ -1617,7 +1633,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.12',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.13',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
@@ -1775,8 +1791,8 @@ function pCycle(c){const PCYC=window.PCYC||(window.PCYC={});if(PCYC[c])return PC
   if(ok&&seq[seq.length-1][0]!==E){seq.push([E,last]);return PCYC[c]=seq}}
  return PCYC[c]=PCATS.flatMap((cat,ci)=>PRINCIPLES[cat].map((_,i)=>[ci,i]))}
 function pDay(k){const c=Math.floor(k/90),p=pCycle(c)[k-c*90],cat=PCATS[p[0]];return[cat,PRINCIPLES[cat][p[1]]]}
-function quoteCard(){const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)+0,[c,q]=pDay(Math.max(0,k));
- return `<div class="c qd"><div class="qh">Money principle of the day · ${esc(c)}</div><p class="qt">${esc(q[0])}</p><p class="qa"><b>Apply it:</b> ${esc(q[1])}</p></div>`}
+function quoteCard(){const PSTYLE={Saving:['💰','#2fd08a'],Investing:['📈','#ffcb45'],Income:['💼','#3fd3e0'],Expenses:['🧾','#ff8a6b'],Debts:['🤝','#c59bff'],Assets:['🏠','#6fb2ff']};const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)+0,[c,q]=pDay(Math.max(0,k)),[ic,col]=PSTYLE[c]||['✨','#ffd96b'];
+ return `<div class="c qd" style="--qc:${col}"><div class="qtop"><span class="qic">${ic}</span><div><div class="qh">Principle of the day</div><div class="qcat">${esc(c)}</div></div><div class="qdate"><b>${d.getDate()}</b>${d.toLocaleDateString(undefined,{month:'short'})}</div></div><p class="qt">${esc(q[0])}</p><div class="qa"><span class="qai">💡</span><div><b>Apply it today</b>${esc(q[1])}</div></div><div class="qft">Day ${Math.max(0,k)%90+1} of 90 · a new one tomorrow</div></div>`}
 </script>
 <script>
 // ===== Phones only: on a computer or tablet, show a "use your phone" page and do not start the app =====
