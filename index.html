@@ -371,7 +371,7 @@ details.fold.hf>summary>b.sst{font-size:13px;color:#ffd96b}
 .qd .qdate{margin-left:auto;text-align:center;min-width:46px;padding:5px 6px;border-radius:12px;background:rgba(255,255,255,.1);font:600 10.5px var(--fh);text-transform:uppercase;letter-spacing:.8px;color:#dfe8ff;line-height:1.1}
 .qd .qdate b{display:block;font-size:20px;color:#fff;letter-spacing:0}
 .qd .qt{position:relative;margin:14px 18px 0;padding-left:14px;border-left:3px solid var(--qc);font:600 17.5px/1.5 Georgia,'Times New Roman',serif;font-style:italic;color:#fff}
-.qd .qa{display:flex;gap:10px;align-items:flex-start;margin:14px 14px 0;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.45;color:#dfe8ff}
+.qd .qa{display:flex;gap:10px;align-items:flex-start;margin:14px 14px 16px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.45;color:#dfe8ff}
 .qd .qa b{display:block;color:#ffd96b;font:700 11px var(--fh);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
 .qd .qai{font-size:18px;line-height:1.2}
 .qd .qft{margin:12px 18px 16px;font-size:11.5px;color:#9fb2e0;letter-spacing:.3px}
@@ -1633,7 +1633,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.13',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.14',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
@@ -1792,7 +1792,7 @@ function pCycle(c){const PCYC=window.PCYC||(window.PCYC={});if(PCYC[c])return PC
  return PCYC[c]=PCATS.flatMap((cat,ci)=>PRINCIPLES[cat].map((_,i)=>[ci,i]))}
 function pDay(k){const c=Math.floor(k/90),p=pCycle(c)[k-c*90],cat=PCATS[p[0]];return[cat,PRINCIPLES[cat][p[1]]]}
 function quoteCard(){const PSTYLE={Saving:['💰','#2fd08a'],Investing:['📈','#ffcb45'],Income:['💼','#3fd3e0'],Expenses:['🧾','#ff8a6b'],Debts:['🤝','#c59bff'],Assets:['🏠','#6fb2ff']};const d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)+0,[c,q]=pDay(Math.max(0,k)),[ic,col]=PSTYLE[c]||['✨','#ffd96b'];
- return `<div class="c qd" style="--qc:${col}"><div class="qtop"><span class="qic">${ic}</span><div><div class="qh">Principle of the day</div><div class="qcat">${esc(c)}</div></div><div class="qdate"><b>${d.getDate()}</b>${d.toLocaleDateString(undefined,{month:'short'})}</div></div><p class="qt">${esc(q[0])}</p><div class="qa"><span class="qai">💡</span><div><b>Apply it today</b>${esc(q[1])}</div></div><div class="qft">Day ${Math.max(0,k)%90+1} of 90 · a new one tomorrow</div></div>`}
+ return `<div class="c qd" style="--qc:${col}"><div class="qtop"><span class="qic">${ic}</span><div><div class="qh">Principle of the day</div><div class="qcat">${esc(c)}</div></div><div class="qdate"><b>${d.getDate()}</b>${d.toLocaleDateString(undefined,{month:'short'})}</div></div><p class="qt">${esc(q[0])}</p><div class="qa"><span class="qai">💡</span><div><b>Apply it today</b>${esc(q[1])}</div></div></div>`}
 </script>
 <script>
 // ===== Phones only: on a computer or tablet, show a "use your phone" page and do not start the app =====
