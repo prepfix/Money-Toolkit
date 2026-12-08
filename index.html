@@ -1251,7 +1251,7 @@ function more(){
  const owed=Q.filter(r=>r.kind==='owed'&&bal(r)>0),owe=Q.filter(r=>r.kind==='owe'&&bal(r)>0),due=r=>r.due?'Due '+r.due:'No due date';
  return bar(true)+'<div class="rwide">'+repBlock()+'</div>'+xlBlock()+`
  <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Changes only the sign shown on amounts.</p></div>
- ${subCard()}<h2>Help &amp; contact</h2><div class="c"><p class="mu" style="margin-top:0">Money Toolkit 1.0 · Questions or ideas? Cyrus is happy to help.</p><button class="s" style="margin:0 8px 8px 0" onclick="showGuide()">📘 Read the guide</button>${isApp()?'':'<button class="s" style="margin:0 8px 8px 0" onclick="installApp()">📲 Install app</button>'}<button class="b" onclick="contactBox()">Contact Cyrus · 0720 872 582</button></div>${revCard()}${remCard()}${lockCard()}${syncCard()}
+ ${subCard()}<h2>My PIN</h2><div class="c"><p class="mu" style="margin-top:0">Change your PIN, or set a new one if you forgot it.</p><button class="s" onclick="window.pinBox&&pinBox()">Change my PIN</button></div><h2>Help &amp; contact</h2><div class="c"><p class="mu" style="margin-top:0">Money Toolkit 1.0 · Questions or ideas? Cyrus is happy to help.</p><button class="s" style="margin:0 8px 8px 0" onclick="showGuide()">📘 Read the guide</button>${isApp()?'':'<button class="s" style="margin:0 8px 8px 0" onclick="installApp()">📲 Install app</button>'}<button class="b" onclick="contactBox()">Contact Cyrus · 0720 872 582</button></div>${revCard()}${remCard()}${lockCard()}${syncCard()}
  <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup file weekly and keep it safe.</p>
  <button class="b" onclick="backup()">Save backup (keeps everything)</button>
  <button class="s" onclick="csv()">Send records to Excel</button>
@@ -1984,6 +1984,16 @@ window.stkRenew=function(){if(document.getElementById('rnw'))return;const ph=L('
   const d=document.createElement('div');d.id='rnw';d.className='lpk';
   d.innerHTML='<div class="lpc"><b>Renew for 1 year · $'+(window.PRICE_USD||12)+(k?' (KSh '+k.toLocaleString()+')':'')+'</b><p class="mu" style="margin:0">Tap Pay, then enter your M-Pesa PIN on your phone.</p><label for="rp">Your app phone number</label><input id="rp" type="tel" inputmode="numeric" value="0'+ph+'"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="rm">M-Pesa number that will pay</label><input id="rm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b" id="rb" type="button" onclick="stkPay()">Pay with M-Pesa</button><div id="rs" class="ss" role="status" aria-live="polite"></div><button class="s" type="button" onclick="STKcancel()">Close</button></div>';
   document.body.appendChild(d)};
+window.pinBox=function(){if(document.getElementById('pbx'))return;
+  const d=document.createElement('div');d.id='pbx';d.className='lpk';
+  const f=(i,t)=>'<label for="'+i+'">'+t+'</label><input id="'+i+'" type="password" inputmode="numeric" maxlength="4">';
+  d.innerHTML='<div class="lpc"><b>New PIN</b>'+f('p1','New 4-digit PIN')+f('p2','Type it again')+'<p class="mu" id="pm"></p><button class="b" id="ps">Save PIN</button> <button class="s" id="pc">Close</button></div>';
+  document.body.appendChild(d);
+  $g('#pc').onclick=()=>d.remove();
+  $g('#ps').onclick=async()=>{const a=$g('#p1').value,m=$g('#pm');
+    if(!/^\d{4}$/.test(a)||a!==$g('#p2').value){m.textContent='Type the same 4 digits in both boxes.';return}
+    m.textContent='Saving…';const r=await call({a:'setpin',p:L('pf_ph'),pin:a});
+    m.textContent=r.ok?'PIN changed. Use it next time you sign in.':r.code==='net'?'No internet. Connect and try again.':(r.msg||'Could not change the PIN.')}};
 window.STKcancel=function(){STK=null;const o=document.getElementById('rnw');if(o)o.remove()};
 function msg(code,m){
   const map={newpin:'Create your 4-digit PIN: type it twice, then tap Open.',pin:'Enter your 4-digit PIN, then tap Open.',badpin:'Wrong PIN. Try again.',locked:'Too many wrong tries. Wait 1 hour.',unregistered:'This number is not registered yet. Pay below with M-Pesa to activate it at once, or contact '+CONTACT+'.',
