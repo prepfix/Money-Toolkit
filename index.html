@@ -323,6 +323,7 @@ nav button:active{transform:scale(.96)}
 @media(max-width:340px){nav{gap:2px!important;padding-left:3px!important;padding-right:3px!important}nav button{font-size:8px!important;letter-spacing:-.4px!important}nav button svg{width:18px!important;height:18px!important}}
 .c.inst{border-color:var(--gd)}
 #gate .gsteps{display:none}
+#gate.ret .gb>*:not(img):not(h2):not(#gc){display:none!important}
 #gate.nv .gb{display:flex;flex-direction:column}
 #gate.nv .gsteps{order:2;display:flex;gap:6px;list-style:none;padding:0;margin:14px 0 6px}
 #gate.nv .gsteps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;line-height:1.2;color:var(--mu);background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:9px 4px;position:relative}
@@ -346,6 +347,18 @@ nav button:active{transform:scale(.96)}
 .grv details summary{cursor:pointer;color:var(--ac);font-weight:700;padding-top:8px}
 details.fold.hf>summary>b.sst{font-size:13px;color:#ffd96b}
 @media(max-width:420px){details.fold.hf>summary:has(b.sst){flex-wrap:nowrap}details.fold.hf>summary>b.sst{flex-basis:auto!important;padding-left:0!important;text-align:right!important;font-size:12.5px!important;max-width:45%}}
+
+/* clear borders so each item stands apart */
+.c{border:1.5px solid #b9cdc2;border:1.5px solid color-mix(in srgb,var(--tx) 22%,var(--card))}
+.c .c,.days>.c,.fold .c{border-color:#b9cdc2;border-color:color-mix(in srgb,var(--tx) 26%,var(--card))}
+.act{border-top:1px solid var(--ln);padding-top:10px}
+.rvi{border:1.5px solid color-mix(in srgb,var(--tx) 18%,var(--card));border-radius:12px;padding:10px 12px;margin:8px 0}
+/* optional fields: always open */
+.opt{margin-top:14px;padding-top:6px;border-top:1.5px dashed color-mix(in srgb,var(--tx) 22%,var(--card))}.opth{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--mu)}
+/* Add several: one box per item */
+.brow{border-left:5px solid var(--gd)}.bno{font:700 15px var(--fh)}
+/* report: day by day */
+.dday>summary{font-size:14px}.drow{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--ln);cursor:pointer}.drow:last-child{border-bottom:0}.dsum{display:flex;gap:10px;margin-left:auto;font:700 13px var(--fh);white-space:nowrap}
 </style></head><body>
 <div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Assets • Income • Expenses • Bills • Plans • Reports</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your number, tap Pay, then enter your M-Pesa PIN.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or outside Kenya?</b> Call or WhatsApp us below.</p></div><div id="grv" class="grv" hidden></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
@@ -515,6 +528,16 @@ function billHome(){if(!D.bill.length&&!D.bud.length)return '';const M=curM(),B=
 function newCard(){return ''}
 
 /* ---------- Report on screen ---------- */
+// records of each day (money in and money out) for the report
+function dayMap(I,E){const m={};const add=(r,k)=>{const d=r.date||'Undated';(m[d]=m[d]||{d,I:[],E:[]})[k].push(r)};I.forEach(r=>add(r,'I'));E.forEach(r=>add(r,'E'));return Object.values(m).sort((a,b)=>b.d.localeCompare(a.d))}
+const dLong=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+function dayBlock(I,E){const L=dayMap(I,E);if(!L.length)return '<p class="mu">Nothing recorded for this period.</p>';
+ const tin=x=>sum(x.I,r=>n(r.amt)),tout=x=>sum(x.E,r=>n(r.amt));
+ const tots=(a,b)=>`<span class="dsum">${a?`<span class="grn">+${fmt(a)}</span>`:''}${b?`<span class="red">−${fmt(b)}</span>`:''}</span>`;
+ const one=x=>`<details class="fold sub dday"${fk('rday',x.d)}><summary><span>${esc(x.d==='Undated'?'Undated':dLong(x.d))}</span>${tots(tin(x),tout(x))}</summary><div class="c" style="margin:6px 0">${x.I.map(r=>`<div class="drow" onclick="openF('inc','${r.id}')"><span><b class="grn">+</b> ${esc(r.src||'Income')}${r.acc?` <small class="mu">into ${esc(accN(r.acc))}</small>`:''}</span><b class="grn">${fmt(r.amt)}</b></div>`).join('')}${x.E.map(r=>`<div class="drow" onclick="openF('exp','${r.id}')"><span><b class="red">−</b> ${esc(r.item||'Spending')} <small class="mu">${esc(catOf(r))}${r.acc?' · from '+esc(accN(r.acc)):''}</small></span><b class="red">${fmt(r.amt)}</b></div>`).join('')}</div></details>`;
+ if(S.m)return L.map(one).join('');
+ const M={};L.forEach(x=>{const k=x.d==='Undated'?'Undated':x.d.slice(0,7);(M[k]=M[k]||[]).push(x)});
+ return Object.entries(M).map(([k,D2])=>`<details class="fold sub"${fk('rdm',k)}><summary><span>${esc(k==='Undated'?k:ml(k))} · ${D2.length} day${D2.length===1?'':'s'}</span>${tots(sum(D2,tin),sum(D2,tout))}</summary>${D2.map(one).join('')}</details>`).join('')}
 function repBlock0(){
  const I=D.inc.filter(inM),E=D.exp.filter(inM),H=haveNow(),at=sum(D.ast,r=>n(r.amt)),lf=d=>Math.max(0,n(d.amt)-n(d.paid));
  const owed=sum(D.debt.filter(d=>d.kind==='owed'),lf),owe=sum(D.debt.filter(d=>d.kind==='owe'),lf);
@@ -530,9 +553,10 @@ function repBlock0(){
  sec('health','My money health',healthBlock(),1)+sec('ins','Money Assistant: what your records show',(insights().map(insRow).join('')||'<p class="mu">Nothing to point out yet. Keep recording.</p>')+'<p class="mu" style="margin:8px 0 0"></p>',1)+sec('have','1. What I have',H.L.map(x=>row(esc(x.a.name)+' <span class="mu">('+esc(akN(x.a.kind))+')</span>',x.b,x.b<0?'red':'')).join('')+(D.acc.length&&!(H.ui.length+H.ue.length)?'':row('Not linked to an account',H.un))+row('Money I have now',H.tot,'',1)+row('Assets (value)',at)+row('Money owed to me',owed,'grn')+row('Money I owe',owe,'red')+row('What I am worth',H.tot+at+owed-owe,H.tot+at+owed-owe<0?'red':'grn',1),1)+
  sec('in','2. Money in: where it came from',row('Total income',sum(I,r=>n(r.amt)),'',1)+row('Received',got,'grn')+row('Still to receive',pend)+'<p class="mu" style="margin:10px 0 0"><b>By source</b></p>'+bars(src,'grn')+(D.acc.length?'<p class="mu" style="margin:10px 0 0"><b>Received into</b></p>'+bars(inAcc,'grn'):''))+
  sec('out','3. Money out: how I spent it',row('Total spent',spent,'',1)+row('Paid',paidOut)+row('On credit (not yet paid)',spent-paidOut,'red')+'<p class="mu" style="margin:10px 0 0"><b>By kind of spending</b></p>'+bars(cat,'red')+(D.acc.length?'<p class="mu" style="margin:10px 0 0"><b>Paid from which account</b></p>'+bars(byAcc,'red'):''))+
- sec('bill','4. Bills · '+esc(ml(BM)),B.L.length?`<div style="overflow-x:auto"><table class="rt"><thead><tr><th>Bill</th><th>This month</th><th>Arrears</th><th>Paid</th><th>To pay</th></tr></thead><tbody>${B.L.map(({b,s})=>`<tr onclick="openF('bill','${b.id}')"><td>${esc(b.item)}<br><small class="mu">${esc(accN(b.acc))}</small></td><td>${fmt(s.due)}</td><td class="${s.carried>0?'red':''}">${fmt(Math.max(0,s.carried))}</td><td>${fmt(s.paid)}</td><td class="${s.left>0?'red':'grn'}">${s.left>0?fmt(s.left):'✓'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${fmt(B.due)}</td><td>${fmt(B.ar)}</td><td>${fmt(B.paid)}</td><td>${fmt(B.left)}</td></tr></tfoot></table></div>`:'<p class="mu">No bills recorded.</p>')+
- sec('plan','5. Plan · '+esc(ml(BM)),P.P.length?P.P.map(b=>row(esc(b.item)+(pCarried(b)?' <small class="red">carried from '+esc(ml(mOf(b)||'Undated'))+'</small>':'')+' <small class="mu">(planned '+fmt(b.amt)+', spent '+fmt(pSpent(b))+')</small>',pLeft(b),pLeft(b)>0?'':'grn')).join('')+row('Plan still needs',P.need,'',1):'<p class="mu">Nothing planned for this month.</p>')+
- sec('left','6. What I am left with',row('Received'+(S.m?' this month':''),got,'grn')+row('Paid out'+(S.m?' this month':''),paidOut,'red')+row('Kept (received − paid out)',got-paidOut,got-paidOut<0?'red':'grn',1)+'<p class="mu" style="margin:12px 0 4px">After bills and plan</p>'+row('Money I have now',H.tot)+row('− Bills still to pay (arrears included)',B.left,'red')+row('− Plan still needs',P.need,'red')+row('Left after bills and plan',leftAfter,leftAfter<0?'red':'grn',1)+(leftAfter<0?`<p class="red" style="margin:8px 0 0">You are short by ${fmt(-leftAfter)}. Pay bills and arrears first, then drop or move some plan items.</p>`:''),1)}
+ sec('days','4. Day by day',dayBlock(I,E))+
+ sec('bill','5. Bills · '+esc(ml(BM)),B.L.length?`<div style="overflow-x:auto"><table class="rt"><thead><tr><th>Bill</th><th>This month</th><th>Arrears</th><th>Paid</th><th>To pay</th></tr></thead><tbody>${B.L.map(({b,s})=>`<tr onclick="openF('bill','${b.id}')"><td>${esc(b.item)}<br><small class="mu">${esc(accN(b.acc))}</small></td><td>${fmt(s.due)}</td><td class="${s.carried>0?'red':''}">${fmt(Math.max(0,s.carried))}</td><td>${fmt(s.paid)}</td><td class="${s.left>0?'red':'grn'}">${s.left>0?fmt(s.left):'✓'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${fmt(B.due)}</td><td>${fmt(B.ar)}</td><td>${fmt(B.paid)}</td><td>${fmt(B.left)}</td></tr></tfoot></table></div>`:'<p class="mu">No bills recorded.</p>')+
+ sec('plan','6. Plan · '+esc(ml(BM)),P.P.length?P.P.map(b=>row(esc(b.item)+(pCarried(b)?' <small class="red">carried from '+esc(ml(mOf(b)||'Undated'))+'</small>':'')+' <small class="mu">(planned '+fmt(b.amt)+', spent '+fmt(pSpent(b))+')</small>',pLeft(b),pLeft(b)>0?'':'grn')).join('')+row('Plan still needs',P.need,'',1):'<p class="mu">Nothing planned for this month.</p>')+
+ sec('left','7. What I am left with',row('Received'+(S.m?' this month':''),got,'grn')+row('Paid out'+(S.m?' this month':''),paidOut,'red')+row('Kept (received − paid out)',got-paidOut,got-paidOut<0?'red':'grn',1)+'<p class="mu" style="margin:12px 0 4px">After bills and plan</p>'+row('Money I have now',H.tot)+row('− Bills still to pay (arrears included)',B.left,'red')+row('− Plan still needs',P.need,'red')+row('Left after bills and plan',leftAfter,leftAfter<0?'red':'grn',1)+(leftAfter<0?`<p class="red" style="margin:8px 0 0">You are short by ${fmt(-leftAfter)}. Pay bills and arrears first, then drop or move some plan items.</p>`:''),1)}
 /* summary rows for the Excel Summary sheet */
 function XR(){const H=haveNow(),at=sum(D.ast,r=>n(r.amt)),lf=d=>Math.max(0,n(d.amt)-n(d.paid)),B=billsM(curM()),P=planM(),I=D.inc.filter(inM),E=D.exp.filter(inM);
  const owed=sum(D.debt.filter(d=>d.kind==='owed'),lf),owe=sum(D.debt.filter(d=>d.kind==='owe'),lf);
@@ -635,9 +659,9 @@ function hFold(key,k,t,tot,cls,body,go,lbl){return `<details class="fold hf"${fk
 function repBlock(){const U=upc(30),G=D.goal;
  const sec=(k,t,body)=>`<details class="fold"${fk('rep',k)}><summary><span>${t}</span></summary><div class="c">${body}</div></details>`;
  return repBlock0()+
- sec('upc','7. Coming up in the next 30 days',U.length?U.map(upcRow).join('')+`<div class="row" style="padding-top:8px"><b>To pay</b><b class="red">${fmt(sum(U.filter(x=>x.k==='pay'),x=>x.a))}</b></div><div class="row"><b>To come in</b><b class="grn">${fmt(sum(U.filter(x=>x.k==='in'),x=>x.a))}</b></div>`:'<p class="mu">Nothing due in the next 30 days.</p>')+
- sec('goal','8. Savings goals',G.length?G.map(g=>goalCard(g,1)).join('')+`<div class="row" style="padding-top:8px;border-top:1px solid var(--ln)"><b>Saved for goals</b><b>${fmt(sum(G,gSaved))} of ${fmt(sum(G,g=>n(g.amt)))}</b></div>`:'<p class="mu">No savings goals yet. Add them in Plan.</p>')+
- sec('cmp','9. This month compared with last month',(()=>{const M=curM(),PM=addM(M,-1),A=mStats(M),B=mStats(PM);return `<div style="overflow-x:auto"><table class="rt"><thead><tr><th></th><th>${esc(ml(PM))}</th><th>${esc(ml(M))}</th></tr></thead><tbody><tr><td>Received</td><td>${fmt(B.got)}</td><td>${fmt(A.got)}</td></tr><tr><td>Spent</td><td>${fmt(B.spent)}</td><td>${fmt(A.spent)}</td></tr><tr><td>Kept</td><td>${fmt(B.kept)}</td><td>${fmt(A.kept)}</td></tr><tr><td>Saved</td><td>${fmt(B.saved)}</td><td>${fmt(A.saved)}</td></tr></tbody></table></div>${M===curMo()?'<p class="mu">This month is not finished yet.</p>':''}`})())}
+ sec('upc','8. Coming up in the next 30 days',U.length?U.map(upcRow).join('')+`<div class="row" style="padding-top:8px"><b>To pay</b><b class="red">${fmt(sum(U.filter(x=>x.k==='pay'),x=>x.a))}</b></div><div class="row"><b>To come in</b><b class="grn">${fmt(sum(U.filter(x=>x.k==='in'),x=>x.a))}</b></div>`:'<p class="mu">Nothing due in the next 30 days.</p>')+
+ sec('goal','9. Savings goals',G.length?G.map(g=>goalCard(g,1)).join('')+`<div class="row" style="padding-top:8px;border-top:1px solid var(--ln)"><b>Saved for goals</b><b>${fmt(sum(G,gSaved))} of ${fmt(sum(G,g=>n(g.amt)))}</b></div>`:'<p class="mu">No savings goals yet. Add them in Plan.</p>')+
+ sec('cmp','10. This month compared with last month',(()=>{const M=curM(),PM=addM(M,-1),A=mStats(M),B=mStats(PM);return `<div style="overflow-x:auto"><table class="rt"><thead><tr><th></th><th>${esc(ml(PM))}</th><th>${esc(ml(M))}</th></tr></thead><tbody><tr><td>Received</td><td>${fmt(B.got)}</td><td>${fmt(A.got)}</td></tr><tr><td>Spent</td><td>${fmt(B.spent)}</td><td>${fmt(A.spent)}</td></tr><tr><td>Kept</td><td>${fmt(B.kept)}</td><td>${fmt(A.kept)}</td></tr><tr><td>Saved</td><td>${fmt(B.saved)}</td><td>${fmt(A.saved)}</td></tr></tbody></table></div>${M===curMo()?'<p class="mu">This month is not finished yet.</p>':''}`})())}
 
 // ===== Money health check, Money Assistant, Quick record =====
 const HL={2:['Good','grn'],1:['Fair','amb'],0:['Needs attention','red'],'-1':['Not enough records','mu']};
@@ -766,18 +790,20 @@ function pdfHTML(){
  <h2>3. Money out (${esc(per)})</h2>
  <p>Total spent ${fmt(spent)} · Paid ${fmt(paidOut)} · On credit ${fmt(spent-paidOut)}</p>
  <div class="two"><div>${T(['Kind of spending','Amount','Share'],share(grp(E,catOf,r=>n(r.amt))))}</div>${D.acc.length?`<div>${T(['Paid from','Amount','Share'],share(grp(E,r=>accN(r.acc),r=>n(r.paid))))}</div>`:''}</div>
- <h2>4. Bills · ${esc(ml(BM))}</h2>
+ <h2>4. Day by day (${esc(per)})</h2>
+ ${T(['Date','Money in','Money out','What'],dayMap(I,E).map(x=>[esc(x.d==='Undated'?'Undated':dLong(x.d)),sum(x.I,r=>n(r.amt))?fmt(sum(x.I,r=>n(r.amt))):'',sum(x.E,r=>n(r.amt))?fmt(sum(x.E,r=>n(r.amt))):'',[...x.I.map(r=>'+ '+esc(r.src||'')),...x.E.map(r=>'− '+esc(r.item||''))].join(', ')]))}
+ <h2>5. Bills · ${esc(ml(BM))}</h2>
  ${T(['Bill (paid from)','This month','Arrears','Paid','To pay'],B.L.map(({b,s})=>[esc(b.item)+' <span class="mu">('+esc(accN(b.acc))+')</span>',fmt(s.due),fmt(Math.max(0,s.carried)),fmt(s.paid),s.left>0?'<b class="r">'+fmt(s.left)+'</b>':'Paid ✓']),['Total',fmt(B.due),fmt(B.ar),fmt(B.paid),fmt(B.left)])}
- <h2>5. Plan · ${esc(ml(BM))}</h2>
+ <h2>6. Plan · ${esc(ml(BM))}</h2>
  ${T(['Item','Planned','Spent','Still needed'],P.P.map(b=>[esc(b.item)+(pCarried(b)?' <span class="r">(carried from '+esc(ml(mOf(b)||'Undated'))+')</span>':''),fmt(b.amt),fmt(pSpent(b)),fmt(pLeft(b))]),['Total','','',fmt(P.need)])}
- ${D.goal.length?`<h2>6. Savings goals</h2>${T(['Goal (kept in)','Target','Saved','Still to save','Each month'],D.goal.map(g=>[esc(g.item)+' <span class="mu">('+esc(accN(g.acc))+(g.date?', by '+esc(dShow(g.date)):'')+')</span>',fmt(g.amt),fmt(gSaved(g)),fmt(gLeft(g)),gMonthly(g)?fmt(Math.ceil(gMonthly(g))):'–']),['Total',fmt(sum(D.goal,g=>n(g.amt))),fmt(sum(D.goal,gSaved)),fmt(sum(D.goal,gLeft)),''])}`:''}
- <h2>7. Coming up in the next 30 days</h2>
+ ${D.goal.length?`<h2>7. Savings goals</h2>${T(['Goal (kept in)','Target','Saved','Still to save','Each month'],D.goal.map(g=>[esc(g.item)+' <span class="mu">('+esc(accN(g.acc))+(g.date?', by '+esc(dShow(g.date)):'')+')</span>',fmt(g.amt),fmt(gSaved(g)),fmt(gLeft(g)),gMonthly(g)?fmt(Math.ceil(gMonthly(g))):'–']),['Total',fmt(sum(D.goal,g=>n(g.amt))),fmt(sum(D.goal,gSaved)),fmt(sum(D.goal,gLeft)),''])}`:''}
+ <h2>8. Coming up in the next 30 days</h2>
  ${T(['Date','What','Amount'],U.map(x=>[esc(dShow(x.d))+(x.d<today()?' <b class="r">overdue</b>':''),esc(x.tg+': '+x.t)+(x.k==='in'?' <span class="g">(to receive)</span>':''),fmt(x.a)]))}
- <h2>8. This month compared with last month</h2>
+ <h2>9. This month compared with last month</h2>
  ${T(['',esc(ml(PM)),esc(ml(M))+(M===curMo()?' (so far)':'')],[['Received',fmt(Bm.got),fmt(A.got)],['Spent',fmt(Bm.spent),fmt(A.spent)],['Kept',fmt(Bm.kept),fmt(A.kept)],['Saved',fmt(Bm.saved),fmt(A.saved)]])}
- <h2>9. What I am left with</h2>
+ <h2>10. What I am left with</h2>
  ${T(['','Amount'],[['Money I have now',fmt(H.tot)],['− Bills still to pay (arrears included)',fmt(B.left)],['− Plan still needs',fmt(P.need)]],['Left after bills and plan',fmt(H.tot-B.left-P.need)])}
- <h2>10. Money Assistant notes</h2><ul>${insights().map(x=>`<li>${x.t}</li>`).join('')||'<li>Nothing to point out.</li>'}</ul>
+ <h2>11. Money Assistant notes</h2><ul>${insights().map(x=>`<li>${x.t}</li>`).join('')||'<li>Nothing to point out.</li>'}</ul>
  <p class="ft">Worked out only from the records in this app. PREPFIX My Money Toolkit · Developed by Cyrus Ireri · 0720 872 582</p>`}
 function pdfReport(){let d=document.getElementById('printrep');if(!d){d=document.createElement('div');d.id='printrep';document.body.appendChild(d)}
  d.innerHTML='<div class="ptb"><button class="b" onclick="pdfPrint()">Print / Save as PDF</button><button class="s" onclick="pdfClose()">Close</button><span>On a phone: choose <b>Save as PDF</b> or your printer. If nothing opens, use your browser’s Share or Print option.</span></div>'+pdfHTML();
@@ -836,7 +862,7 @@ function dashGo(v,cat=''){S.v=v;S.f=null;S.cat=cat;S.src='';go();scrollTo(0,0)}
 function sourceGo(v){S.src=decodeURIComponent(v);S.v='inc';S.f=null;go()}
 function categoryGo(v){dashGo('exp',decodeURIComponent(v))}
 // ===== Reports: settings cards fold into one line each (title + status), like Home =====
-const SFOLD={'Download my report':()=>'PDF · Excel','Reports (Excel style)':()=>'','Currency':()=>D.cur||'KSh','My subscription':()=>{const d=window.subDays&&subDays();return d==null?'':d+' days left'},'Help & contact':()=>'Guide · Contact','Reviews':()=>RV&&RV.count?RV.avg.toFixed(1)+' ★ ('+RV.count+')':'','Reminders':()=>remOn()?'On':'Off','App lock':()=>{try{return lon()?'On':'Off'}catch(e){return ''}},'Backup to email':()=>gget('on')==='1'?(GSTAT==='ok'?'✓ Backed up':'On'):'Off','Backup & restore':()=>D.lastBackup?'Last: '+dShow(ymd(new Date(D.lastBackup))):'Not yet'};
+const SFOLD={'Download my report':()=>'PDF · Excel','Reports (Excel style)':()=>'','Currency':()=>D.cur||'KSh','My subscription':()=>{const d=window.subDays&&subDays();return d==null?'':d+' days left'},'Help & contact':()=>'Guide · Contact','Reviews':()=>RV&&RV.count?RV.avg.toFixed(1)+' ★ ('+RV.count+')':'','Reminders':()=>remOn()?'On':'Off','App lock':()=>{try{return lon()?'On':hasOwn()?'For deleting':'Off'}catch(e){return ''}},'Backup to email':()=>gget('on')==='1'?(GSTAT==='ok'?'✓ Backed up':'On'):'Off','Backup & restore':()=>D.lastBackup?'Last: '+dShow(ymd(new Date(D.lastBackup))):'Not yet'};
 function foldSettings(){
  const v=$('#v');[...v.children].filter(e=>e.tagName==='H2'&&SFOLD[e.textContent.trim()]).forEach(h=>{
   const t=h.textContent.trim(),d=document.createElement('details');d.className='fold hf';d.dataset.k='s|'+t;if(h.id)d.id=h.id;
@@ -962,16 +988,20 @@ function debt(){
 function recFromPlan(k,id){const b=D[k].find(x=>x.id===id);if(!b)return;const left=n(b.amt)-doneOn(k,b),X=k==='xin';openF(X?'inc':'exp',null,{[X?'src':'item']:b.item,who:b.who,amt:left>0?left:n(b.amt)})}
 function receiveExpected(id){const b=D.xin.find(x=>x.id===id);if(!b)return;const left=Math.max(0,n(b.amt)-doneOn('xin',b));if(!left)return;D.inc.push({id:uid(),date:today(),who:b.who,src:b.item,amt:left,paid:left,due:'',note:'Received from expected income'});if(b.rec!=='y')D.xin=D.xin.filter(x=>x.id!==id);save();go()}
 function openF(t,id,pre){const r=id?D[t].find(x=>x.id===id):null;S.y=scrollY;S.f={t,id,pre:pre||{}};go();scrollTo(0,0)}
+function srcDL(t){return (t==='exp'?catDL():'')+(t==='inc'?`<datalist id="incomeSources">${[...new Set(D.inc.map(x=>x.src).concat(D.xin.map(x=>x.item)).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:'')}
+function fieldsH(t,val,pre){return wrapF(t,FD[t].map(([k,l,ty])=>fieldH(t,k,l,ty,val(k),pre+k)),'')}
 function formView(){
  if(S.f.rem)return remView();
  if(S.f.quick)return quickView();
  if(S.f.bulk)return bulkView();
  const {t,id,pre}=S.f,r=id?D[t].find(x=>x.id===id):null;
- const def={date:today(),rec:'y',kind:t==='acc'?'mpesa':'owe',start:curMo(),acc:lastAcc(t)};
+ const def=fDef(t);
  const val=k=>S.f.vals&&S.f.vals[k]!==undefined?S.f.vals[k]:(r?r[k]:(pre[k]!==undefined?pre[k]:def[k]));
- const sourceOptions=(t==='exp'?catDL():'')+(t==='inc'?`<datalist id="incomeSources">${[...new Set(D.inc.map(x=>x.src).concat(D.xin.map(x=>x.item)).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:'');
- return `<h2>${id?'Edit':'Add'} ${TITLE[t]}</h2><div class="c">`+sourceOptions+wrapF(t,FD[t].map(([k,l,ty])=>{
-  const v=val(k),f='f_'+k;let h;
+ return `<h2>${id?'Edit':'Add'} ${TITLE[t]}</h2><div class="c">`+srcDL(t)+fieldsH(t,val,'f_')+
+ `<div class="r" style="margin-top:12px"><button class="b" onclick="saveF()">Save</button><button class="s" onclick="closeF()">Cancel</button></div></div>`;
+}
+const fDef=t=>({date:today(),rec:'y',kind:t==='acc'?'mpesa':'owe',start:curMo(),acc:lastAcc(t)});
+function fieldH(t,k,l,ty,v,f){let h;
   if(ty==='scope')h=`<select id="${f}">${`<option value="Personal" ${v!=='Business'?'selected':''}>Personal</option><option value="Business" ${v==='Business'?'selected':''}>Business</option>`}</select>`;
   else if(ty==='yn')h=`<select id="${f}"><option value="y" ${v==='y'?'selected':''}>Yes, every month</option><option value="n" ${v==='n'?'selected':''}>No, one time</option></select>`;
   else if(ty==='kind')h=`<select id="${f}"><option value="owed" ${v==='owed'?'selected':''}>Someone owes me (Who owes me)</option><option value="owe" ${v==='owe'?'selected':''}>I owe someone (Who I owe)</option></select>`;
@@ -983,60 +1013,52 @@ function formView(){
   else if(ty==='billsel'){if(!D.bill.length)return{k,h:''};h=`<select id="${f}"><option value="">No</option>${D.bill.map(b=>`<option value="${b.id}" ${v===b.id?'selected':''}>Yes: ${esc(b.item)}</option>`).join('')}</select>`}
   else if(ty==='plansel'){const L=D.bud.filter(b=>b.id===v||(!b.drop&&pLeft(b)>0));if(!L.length)return{k,h:''};h=`<select id="${f}"><option value="">No</option>${L.map(b=>`<option value="${b.id}" ${v===b.id?'selected':''}>Yes: ${esc(b.item)} (${fmt(pLeft(b))} left)</option>`).join('')}</select>`}
   else h=`<input id="${f}" ${t==='inc'&&k==='src'?'list="incomeSources"':''}${t==='exp'&&k==='cat'?'list="catList"':''} type="${ty}" ${ty==='number'?'inputmode="decimal" step="any"':''} value="${esc(v==null?'':v)}">`;
-  return {k,h:`<label for="${f}">${l}</label>${h}`}}),'')+
- `<div class="r" style="margin-top:12px"><button class="b" onclick="saveF()">Save</button><button class="s" onclick="closeF()">Cancel</button></div></div>`;
-}
+  return {k,h:`<label for="${f}">${l}</label>${h}`}}
 
-const SHF={inc:['date','acc'],exp:['date','acc'],bud:['date','acc'],xin:['date'],debt:['kind'],bill:['start','acc'],ast:['date'],acc:['date']};
-const BF={acc:[['name','Account name','text'],['amt','Money in it today','number']],ast:[['item','What is it?','text'],['amt','Value','number']],bill:[['item','Bill','text'],['amt','Amount every month','number'],['day','Due day','number']],
-inc:[['src','Who paid you / source','text'],['amt','Total','number'],['paid','Received (blank = all)','number']],
-exp:[['item','Item','text'],['cat','Category','text'],['amt','Amount spent','number'],['paid','Paid (blank = all)','number']],
-bud:[['item','What for?','text'],['amt','Money needed','number']],
-xin:[['item','Source (who/what will pay)','text'],['amt','Expected amount','number'],['rec','Repeats every month?','yn']],
-debt:[['person','Person','text'],['amt','Amount','number'],['paid','Paid so far','number'],['due','Due date','date']]};
-function openB(t){S.y=scrollY;S.f={t,bulk:1,sh:{date:today(),rec:'y',kind:'owe',start:curMo(),acc:lastAcc(t)},rows:[{},{},{},{},{}]};go();scrollTo(0,0)}
-function syncB(){const f=S.f;f.rows=f.rows.map((_,i)=>{const o={};BF[f.t].forEach(([k])=>o[k]=$('#b'+i+k).value.trim());return o});
- ['date','who','rec','kind','acc','start'].forEach(k=>{const e=$('#s_'+k);if(e)f.sh[k]=e.value})}
-function addRow(){syncB();S.f.rows.push({});go();scrollTo(0,document.body.scrollHeight)}
-function bulkView(){
- const f=S.f,t=f.t,sh=f.sh,sel=(v,a)=>v===a?'selected':'';
- const who='';
- const top=SHF[t].map(k=>k==='kind'?`<label>Type (all rows)</label><select id="s_kind"><option value="owed" ${sel(sh.kind,'owed')}>Who owes me</option><option value="owe" ${sel(sh.kind,'owe')}>Who I owe</option></select>`:k==='acc'?`<label>${t==='inc'?'Received into':'Paid from'} (all rows)</label>`+accSel('s_acc',sh.acc):k==='start'?`<label>First month (all rows)</label><select id="s_start">${moOpts(sh.start||curMo(),addM(curMo(),-36),addM(curMo(),36))}</select>`:`<label>${t==='bud'?'When needed':t==='ast'?'Date valued':t==='acc'?'Date of these amounts':'Date'} (all rows)</label><input id="s_date" type="date" value="${esc(sh.date)}">`).join('')+who+
-  '';
- return `<h2>Add several: ${TITLE[t]}</h2><div class="c">${top}</div>`+f.rows.map((r,i)=>{const F=BF[t],a=F[0];
-  return `<div class="c"><b>#${i+1}</b><label>${a[1]}</label><input id="b${i}${a[0]}" value="${esc(r[a[0]]||'')}"><div class="r">`+F.slice(1).map(([k,l,ty])=>`<div><label>${l}</label>${ty==='yn'?`<select id="b${i}${k}"><option value="y" ${(r[k]||'y')==='y'?'selected':''}>Yes</option><option value="n" ${r[k]==='n'?'selected':''}>No</option></select>`:`<input id="b${i}${k}" type="${ty}" ${ty==='number'?'inputmode="decimal" step="any"':''} value="${esc(r[k]||'')}">`}</div>`).join('')+`</div></div>`}).join('')+
-  `<button class="s" onclick="addRow()">+ Row</button><div class="r" style="margin-top:10px"><button class="b" onclick="saveB()">Save all</button><button class="s" onclick="closeF()">Cancel</button></div><p class="mu">Empty rows are skipped.</p>`;
+function openB(t){S.y=scrollY;S.f={t,bulk:1,rows:[fDef(t),fDef(t),fDef(t)]};go();scrollTo(0,0)}
+function syncB(){const f=S.f;f.rows=f.rows.map((r,i)=>Object.assign({},r,readVals(f.t,'b'+i+'_')))}
+function addRow(){syncB();const R=S.f.rows,l=R[R.length-1]||{},d=fDef(S.f.t);if(l.date)d.date=l.date;if(l.acc!=null)d.acc=l.acc;R.push(d);go();setTimeout(()=>{const c=document.querySelectorAll('.brow');c.length&&c[c.length-1].scrollIntoView({block:'start'})},30)}
+function rmRow(i){syncB();S.f.rows.splice(i,1);if(!S.f.rows.length)S.f.rows.push(fDef(S.f.t));go()}
+const bEmpty=(t,r)=>!String(r[REQ[t]]||'').trim()&&!String(r.amt||'').trim();
+function bulkView(){const f=S.f,t=f.t;
+ return `<h2>Add several: ${TITLE[t]}</h2>`+srcDL(t)+f.rows.map((r,i)=>`<div class="c brow"><div class="row" style="align-items:center"><b class="bno">${TITLE[t][0].toUpperCase()+TITLE[t].slice(1)} ${i+1}</b>${f.rows.length>1?`<button class="s dl" style="margin:0" onclick="rmRow(${i})">Remove</button>`:''}</div>`+fieldsH(t,k=>r[k],'b'+i+'_')+`</div>`).join('')+
+  `<button class="s" onclick="addRow()">+ Add another</button><div class="r" style="margin-top:10px"><button class="b" onclick="saveB()">Save all</button><button class="s" onclick="closeF()">Cancel</button></div><p class="mu">Empty ones are skipped.</p>`;
 }
-function saveB(){
- syncB();const f=S.f,t=f.t,out=[],SH=SHF[t];
- for(let i=0;i<f.rows.length;i++){const r=f.rows[i];if(!BF[t].some(([k,,ty])=>ty!=='yn'&&r[k]!==''))continue;
-  if(!r[BF[t][0][0]]||(t!=='acc'&&!(n(r.amt)>0))){uiAlert('Row '+(i+1)+': please fill the name and the amount.');return}
-  const o={};SH.forEach(k=>o[k]=f.sh[k]);BF[t].forEach(([k,,ty])=>o[k]=ty==='number'?(r[k]===''?'':n(r[k])):r[k]);
-  if('paid' in o){if(o.paid==='')o.paid=(t==='debt')?0:o.amt;if(o.paid>o.amt)o.paid=o.amt}
-  if(t==='acc'){o.kind=guessKind(o.name);if(o.amt==='')o.amt=0}if(t==='bud')o.v2=1;if(t==='bill'){o.end='';o.note=''}
-  out.push({id:uid(),...o})}
+async function saveB(){
+ syncB();const f=S.f,t=f.t,out=[],need={};
+ for(let i=0;i<f.rows.length;i++){const r=f.rows[i];if(bEmpty(t,r))continue;
+  const o=recFrom(t,r),er=prepRec(t,o,null,{});if(er){uiAlert(TITLE[t][0].toUpperCase()+TITLE[t].slice(1)+' '+(i+1)+': '+er);return}
+  const x=recOut(t,o);if(x.src&&x.out>0)need[x.src]=(need[x.src]||0)+x.out;
+  out.push(t==='bud'?{id:uid(),v2:1,...o}:{id:uid(),...o})}
  if(!out.length){uiAlert('Nothing to save yet.');return}
- D[t].push(...out);if(f.sh.acc)gset('la_'+t,f.sh.acc);save();out.forEach(o=>reveal(t,o.date));closeF();
+ const low=Object.keys(need).filter(a=>need[a]>accBal(a));
+ if(low.length&&!await uiConfirm(low.map(a=>accN(a)+' has only '+fmt(accBal(a))+'. After these it will be '+fmt(accBal(a)-need[a])+' (below zero).').join('\n')+'\n\nSave anyway?'))return;
+ D[t].push(...out);const la=out.filter(o=>o.acc).pop();if(la)gset('la_'+t,la.acc);save();out.forEach(o=>reveal(t,o.date));closeF();
 }
-async function saveF(){
- const {t,id}=S.f,o={};
- FD[t].forEach(([k,,ty])=>{const e=$('#f_'+k);if(!e)return;let v=e.value.trim();if(v==='__new')v='';o[k]=ty==='number'?(v===''?'':n(v)):v});
- const old=id?D[t].find(x=>x.id===id):null,pre=S.f.pre||{};
+function readVals(t,pre){const o={};FD[t].forEach(([k])=>{const e=document.getElementById(pre+k);if(e)o[k]=e.value});return o}
+function recFrom(t,raw){const o={};FD[t].forEach(([k,,ty])=>{if(!(k in raw))return;let v=String(raw[k]==null?'':raw[k]).trim();if(v==='__new')v='';o[k]=ty==='number'?(v===''?'':n(v)):v});return o}
+// the same checks for one record and for Add several; returns a message when something is missing
+function prepRec(t,o,old,pre){pre=pre||{};
  if('date' in o&&!o.date&&t!=='bud')o.date=today();
  if(t==='tr'&&o.goal){const g=D.goal.find(x=>x.id===o.goal);if(g&&g.acc&&o.from!==g.acc&&o.to!==g.acc)o.to=g.acc}
- if(t==='goal'&&!o.acc){uiAlert('Choose the account where this money is kept (for example your SACCO or savings account). Tap “+ Add a new account…” if it is not there.');return}
- if(t==='tr'){if(!(o.amt>0)){uiAlert('Please enter the amount.');return}if(o.from===o.to){uiAlert('Choose two different accounts (from and to).');return}}
- if(!o[REQ[t]]){uiAlert('Please fill in the name/description.');return}
+ if(t==='goal'&&!o.acc)return 'Choose the account where this money is kept (for example your SACCO or savings account). Tap “+ Add a new account…” if it is not there.';
+ if(t==='tr'){if(!(o.amt>0))return 'Please enter the amount.';if(o.from===o.to)return 'Choose two different accounts (from and to).'}
+ if(!o[REQ[t]])return 'Please fill in the name/description.';
  if(t==='goal'&&o.have==='')o.have=0;
- if(t==='acc'){if(o.amt==='')o.amt=0}else if(!(o.amt>0)){uiAlert('Please enter the amount.');return}
- if(t==='bill'){if(!o.start)o.start=curMo();if(o.end&&o.end<o.start){uiAlert('The last month cannot be before the first month.');return}}
+ if(t==='acc'){if(o.amt==='')o.amt=0}else if(!(o.amt>0))return 'Please enter the amount.';
+ if(t==='bill'){if(!o.start)o.start=curMo();if(o.end&&o.end<o.start)return 'The last month cannot be before the first month.'}
  if(t==='exp'){if(o.bill){const b=D.bill.find(x=>x.id===o.bill);if(b&&!o.acc)o.acc=b.acc||'';if(!o.cat)o.cat='Bills';o.bm=pre.bill===o.bill&&pre.bm?pre.bm:(old&&old.bill===o.bill&&old.bm?old.bm:(o.date||today()).slice(0,7))}else o.bm='';if(!o.plan)o.plan=''}
- const out=t==='exp'?(o.paid===''?o.amt:Math.min(n(o.paid),n(o.amt))):t==='tr'?n(o.amt):0,src=t==='exp'?o.acc:t==='tr'?o.from:'';
+ if('paid' in o){if(o.paid===''||o.paid===undefined)o.paid=(t==='debt')?0:o.amt;if(o.paid>o.amt)o.paid=o.amt}
+ return ''}
+const recOut=(t,o)=>({src:t==='exp'?o.acc:t==='tr'?o.from:'',out:t==='exp'?n(o.paid):t==='tr'?n(o.amt):0});
+async function saveF(){
+ const {t,id}=S.f,old=id?D[t].find(x=>x.id===id):null,o=recFrom(t,readVals(t,'f_'));
+ const er=prepRec(t,o,old,S.f.pre);if(er){uiAlert(er);return}
+ const {src,out}=recOut(t,o);
  if(src&&out>0){const bl=accBal(src)+(old&&(t==='exp'?old.acc:old.from)===src?(t==='exp'?n(old.paid):n(old.amt)):0);
   if(out>bl&&!await uiConfirm(accN(src)+' has only '+fmt(bl)+'. After this it will be '+fmt(bl-out)+' (below zero).\n\nSave anyway?'))return}
  if(o.acc)gset('la_'+t,o.acc);
-  if('paid' in o){if(o.paid===''||o.paid===undefined)o.paid=(t==='debt')?0:o.amt;if(o.paid>o.amt)o.paid=o.amt}
- if(id)Object.assign(D[t].find(x=>x.id===id),o);else D[t].push(t==='bud'?{id:uid(),v2:1,...o}:{id:uid(),...o});
+ if(id)Object.assign(old,o);else D[t].push(t==='bud'?{id:uid(),v2:1,...o}:{id:uid(),...o});
  save();reveal(t,o.date);closeF();
 }
 async function addPay(t,id){const r=D[t].find(x=>x.id===id),left=n(r.amt)-n(r.paid);
@@ -1046,17 +1068,17 @@ async function addPay(t,id){const r=D[t].find(x=>x.id===id),left=n(r.amt)-n(r.pa
  r.paid=Math.min(n(r.amt),n(r.paid)+a);save();go()}
 async function del(t,id){const r=D[t].find(x=>x.id===id);if(!r)return;
  if(t==='acc'){const c=[...D.inc,...D.exp,...D.debt,...D.bud,...D.bill,...D.goal].filter(x=>x.acc===id).length+D.tr.filter(x=>x.from===id||x.to===id).length;
-  if(!await uiConfirm('Delete the account "'+r.name+'"?'+(c?'\n\n'+c+' record(s) use this account. They will stay, but show as "Not linked".':'')))return;
+  if(!await delOK('Delete the account "'+r.name+'"?'+(c?'\n\n'+c+' record(s) use this account. They will stay, but show as "Not linked".':'')))return;
   [D.inc,D.exp,D.debt,D.bud,D.bill,D.goal].forEach(A=>A.forEach(x=>{if(x.acc===id)x.acc=''}));D.tr.forEach(x=>{if(x.from===id)x.from='';if(x.to===id)x.to=''});D.tr=D.tr.filter(x=>x.from||x.to);D.acc=D.acc.filter(x=>x.id!==id);save();go();return}
- if(t==='bill'){if(!await uiConfirm('Delete the bill "'+r.item+'"? It will stop for all months. Payments already recorded stay in Money Out.'))return;D.bill=D.bill.filter(x=>x.id!==id);save();go();return}
- if(t==='debt'&&D.tr.some(x=>x.link==='debt:'+id)){if(!await uiConfirm('Delete this debt? Its payments recorded in your accounts are removed too.'))return;D.tr=D.tr.filter(x=>x.link!=='debt:'+id);D.debt=D.debt.filter(x=>x.id!==id);save();go();return}
- if(t==='goal'){if(!await uiConfirm('Delete the goal "'+r.item+'"? The money stays in '+accN(r.acc)+'.'))return;D.tr.forEach(x=>{if(x.goal===id)delete x.goal});D.goal=D.goal.filter(x=>x.id!==id);save();go();return}
- if(t==='ast'||t==='tr'||t==='bud'){if(!await uiConfirm('Delete this record?'))return;D[t]=D[t].filter(x=>x.id!==id);save();go();return}
+ if(t==='bill'){if(!await delOK('Delete the bill "'+r.item+'"? It will stop for all months. Payments already recorded stay in Money Out.'))return;D.bill=D.bill.filter(x=>x.id!==id);save();go();return}
+ if(t==='debt'&&D.tr.some(x=>x.link==='debt:'+id)){if(!await delOK('Delete this debt? Its payments recorded in your accounts are removed too.'))return;D.tr=D.tr.filter(x=>x.link!=='debt:'+id);D.debt=D.debt.filter(x=>x.id!==id);save();go();return}
+ if(t==='goal'){if(!await delOK('Delete the goal "'+r.item+'"? The money stays in '+accN(r.acc)+'.'))return;D.tr.forEach(x=>{if(x.goal===id)delete x.goal});D.goal=D.goal.filter(x=>x.id!==id);save();go();return}
+ if(t==='ast'||t==='tr'||t==='bud'){if(!await delOK('Delete this record?'))return;D[t]=D[t].filter(x=>x.id!==id);save();go();return}
  const X=t==='xin',T=X?'inc':'exp',F=X?'src':'item',nm=(r.item||'').trim().toLowerCase(),m0=(r.date||'').slice(0,7);
  const L=X?D[T].filter(e=>(e[F]||'').trim().toLowerCase()===nm&&(r.rec==='y'?(e.date||'').slice(0,7)>=m0:(e.date||'').slice(0,7)===m0)):[];
  let msg=r.rec==='y'?'This item repeats every month. Deleting it removes it from ALL months. Delete?':'Delete this record?';
  if(L.length)msg+='\n\nAlso removing '+L.length+' '+(X?'income':'spending')+' record(s) named "'+r.item+'" ('+fmt(sum(L,e=>n(e.amt)))+'), so nothing old is added back if you create it again.';
- if(await uiConfirm(msg)){const g=new Set(L.map(e=>e.id));D[t]=D[t].filter(x=>x.id!==id);if(g.size)D[T]=D[T].filter(e=>!g.has(e.id));save();go()}}
+ if(await delOK(msg)){const g=new Set(L.map(e=>e.id));D[t]=D[t].filter(x=>x.id!==id);if(g.size)D[T]=D[T].filter(e=>!g.has(e.id));save();go()}}
 function waPhone(p){let x=String(p||'').replace(/[^\d+]/g,'');if(x[0]==='+')x=x.slice(1);else if(x.slice(0,2)==='00')x=x.slice(2);else if(x[0]==='0')x='254'+x.slice(1);else if(/^[17]\d{8}$/.test(x))x='254'+x;return /^\d{9,15}$/.test(x)?x:''}
 const dShow=iso=>{const d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
 function remind(id,all){
@@ -1210,14 +1232,14 @@ function more(){
  <p class="mu">Restoring replaces the records on this phone.</p></div>`;
 }
 const ESS={acc:['name','kind','amt'],ast:['item','amt'],bill:['item','amt','acc'],tr:['from','to','amt','goal','date'],goal:['item','amt','acc','date'],inc:['src','amt','paid','acc'],exp:['item','cat','amt','paid','acc'],bud:['item','amt','date','acc'],xin:['item','amt','rec'],debt:['kind','person','phone','amt']};
-function wrapF(t,L,extra){const a=L.filter(x=>ESS[t].includes(x.k)).map(x=>x.h).join(''),b=L.filter(x=>!ESS[t].includes(x.k)).map(x=>x.h).join('');return a+`<details class="fold sub"${fk('more-'+t)}><summary>${({bud:'Note (optional)',xin:'Date (optional)',bill:'Due day, months, note (optional)',acc:'Date and note (optional)',ast:'Date and note (optional)',tr:'Note (optional)',goal:'Already saved, note (optional)',exp:'Date, bill or plan, balance, note (optional)'})[t]||'Date (optional), balance, note'}</summary><div style="padding:0 4px 8px">${b}${extra}</div></details>`}
+function wrapF(t,L,extra){const a=L.filter(x=>ESS[t].includes(x.k)).map(x=>x.h).join(''),b=L.filter(x=>!ESS[t].includes(x.k)).map(x=>x.h).join('');return a+`<div class="opt"><p class="opth">${({bud:'Note (optional)',xin:'Date (optional)',bill:'Due day, months, note (optional)',acc:'Date and note (optional)',ast:'Date and note (optional)',tr:'Note (optional)',goal:'Already saved, note (optional)',exp:'Date, bill or plan, balance, note (optional)'})[t]||'Date (optional), balance, note'}</p>${b}${extra}</div>`}
 function backup(){D.lastBackup=Date.now();save();dl('Money Toolkit backup '+fDay(today())+'.json',JSON.stringify(D,null,2),'application/json');go()}
 function homeTop(){return syncBanner()+homeTop0()}
 function homeTop0(){const has=TB.some(t=>D[t].length),old=D.lastBackup?(Date.now()-D.lastBackup)/864e5:999;
  return curCard()+
  
  (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Last backup: ${D.lastBackup?'over 2 weeks ago':'none yet'}.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
-function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!TB.some(k=>Array.isArray(d[k])))throw 0;if(await uiConfirm('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nEmail backup is ON: your email backup will also be updated.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh'},d);TB.forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();uiAlert('Backup imported successfully.')}}catch(e){uiAlert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
+function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!TB.some(k=>Array.isArray(d[k])))throw 0;if(await delOK('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nEmail backup is ON: your email backup will also be updated.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh'},d);TB.forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();uiAlert('Backup imported successfully.')}}catch(e){uiAlert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
 // ===== Backup by email: the user's records are kept safe under their email, restored on any phone with a code sent to that email =====
 const PH=window.__PH||'';
 const KS='pfsync_'+PH+'_';
@@ -1358,7 +1380,7 @@ function syncBanner(){
  if(gget('dis')==='1')return '';
  const has=TB.some(t=>D[t].length);
  return `<div class="c" style="border-color:var(--gd)"><b>${has?'Keep your records safe':'New phone?'}</b><p class="mu">${has?'Back up to your email. Get your records back on any phone.':'Restore your records with your email.'}</p><div class="act"><button class="b" onclick="gOn()">${has?'Back up to my email':'Restore from email'}</button><button class="s" onclick="gDis()">Not now</button></div></div>`}
-function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null)return '';if(window.FX&&!FX.fresh()&&!FX.tried())FX.get(()=>{if(FX.fresh()&&S.v==='more'&&!S.f)go()});
+function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null||d>30)return '';if(window.FX&&!FX.fresh()&&!FX.tried())FX.get(()=>{if(FX.fresh()&&S.v==='more'&&!S.f)go()});
  const cls=d<=7?'x':d<=30?'w':'',dt=new Date(e).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
  return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · $12 per year${window.FX&&FX.amount(FX.cur())?` (about ${esc(FX.fmtA(FX.cur(),FX.amount(FX.cur())))} today)`:''}</p><div class="act"><button class="b" onclick="window.stkRenew&&stkRenew()">Renew with M-Pesa</button></div></div>`}
 function syncCard(){
@@ -1387,13 +1409,16 @@ async function rvLoad(force){if(RVL)return RV;if(!force&&RVT&&Date.now()-RVT<300
  RVT=Date.now();   // one try at a time; a failed try waits 5 minutes before the next
  try{const r=await srv({a:'revlist'},20000);if(r&&r.ok){RV=r;try{localStorage.setItem('pf_rv',JSON.stringify(r))}catch(e){}if(r.mine)gset('revdone','1')}else return null}finally{RVL=false}return RV}
 const rvStars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
-function rvItem(x){return `<div class="rvi"><div class="row"><b>${esc(x.n)}</b><span class="rvs" aria-label="${x.r} out of 5 stars">${rvStars(x.r)}</span></div><p>${esc(x.t)}</p>${x.d?`<small class="mu">${dShow(ymd(new Date(x.d)))}</small>`:''}${x.re?`<div class="rvr"><b>Reply from PREPFIX:</b> ${esc(x.re)}</div>`:''}</div>`}
+function rvItem(x){return `<div class="rvi"${x.h?' style="opacity:.65"':''}><div class="row"><b>${esc(x.n)}${x.h?' <small class="red">(hidden from others)</small>':''}</b><span class="rvs" aria-label="${x.r} out of 5 stars">${rvStars(x.r)}</span></div><p>${esc(x.t)}</p>${x.d?`<small class="mu">${dShow(ymd(new Date(x.d)))}</small>`:''}${x.re?`<div class="rvr"><b>Reply from PREPFIX:</b> ${esc(x.re)}</div>`:''}</div>`}
 function revCard(){
  if(!RVT&&!RVL)rvLoad().then(r=>{if(r&&S.v==='more'&&!S.f)go()});
  const R=RV,mine=R&&R.mine;
  const head=R&&R.count?`<div class="row" style="align-items:center"><span><span class="rvbig">${R.avg.toFixed(1)}</span> <span class="rvs" style="font-size:20px">${rvStars(Math.round(R.avg))}</span></span><span class="mu">${R.count} review${R.count===1?'':'s'}</span></div>`:`<p class="mu" style="margin-top:0">${R?'No reviews yet. Be the first to tell others what you think.':'Loading reviews…'}</p>`;
  const list=R&&R.list&&R.list.length?R.list.slice(0,3).map(rvItem).join('')+(R.list.length>3?`<details class="fold sub"${fk('rv')}><summary>See all ${R.list.length} reviews</summary>${R.list.slice(3).map(rvItem).join('')}</details>`:''):'';
- return `<h2 id="rvcard">Reviews</h2><div class="c">${head}${list}${mine&&mine.hidden?'<p class="mu" style="font-size:12.5px">Your review is not shown to others at the moment.</p>':''}<div class="act"><button class="b" onclick="revWrite()">${mine?'Edit my review':'⭐ Write a review'}</button></div></div>`}
+ return `<h2 id="rvcard">Reviews</h2><div class="c">${head}${list}${mine&&mine.hidden?'<p class="mu" style="font-size:12.5px">Your review is not shown to others at the moment.</p>':''}${R&&R.admin?'<p class="mu">Owner view: you see every review, hidden ones too.</p>':''}<div class="act"><button class="b" onclick="revWrite()">${mine?'Edit my review':'⭐ Write a review'}</button>${mine?'<button class="s dl" onclick="revDel()">Delete my review</button>':''}</div></div>`}
+async function revDel(){if(!await delOK('Delete your review? Others will no longer see it.'))return;
+ const r=await srv({a:'revdel'},20000);if(!r||!r.ok){uiAlert((r&&r.msg)||'Could not delete. Check your internet and try again.','Review');return}
+ gset('revdone','');RVT=0;if(RV)RV.mine=null;await rvLoad(true);go();toast('Review deleted')}
 function revWrite(){
  const m=(RV&&RV.mine)||{};let st=m.r||0;
  const d=document.createElement('div');d.className='uibox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
@@ -1510,7 +1535,9 @@ setTimeout(()=>remCheck(),1500);
 // ===== App lock: (1) fingerprint / face / device screen lock (WebAuthn) OR (2) a PIN or password made in the app =====
 const LK='pflock_'+PH,LP='pflockpin_'+PH;
 const lsr=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const lget=()=>lsr(LK),pget=()=>lsr(LP),lon=()=>!!(lget()||pget());
+const LO='pflockopen_'+PH;
+const lget=()=>lsr(LK),pget=()=>lsr(LP),hasOwn=()=>!!(lget()||pget()),lon=()=>hasOwn()&&lsr(LO)!=='0';
+const lOpen=on=>{try{on?localStorage.removeItem(LO):localStorage.setItem(LO,'0')}catch(e){}};
 let LOCKED=lon(),HID=0,LBUSY=false;
 const b2s=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b)));
 const s2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -1525,34 +1552,42 @@ async function hashPin(pin,salt){
   const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:s2b(salt),iterations:100000,hash:'SHA-256'},k,256);return 'p:'+b2s(b)}}catch(e){}
  let h=5381;const t=salt+'|'+pin;for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i)+r)|0;return 'j:'+h}
 async function pinCheck(p){const s=pget();if(!s)return true;const i=s.indexOf('$');return(await hashPin(p,s.slice(0,i)))===s.slice(i+1)}
-async function pinOn(){
- const a=await askPin('Choose a PIN or password for this device (at least 4 characters).');if(a==null)return;
- if(a.length<4){uiAlert('Too short. Use at least 4 characters.');return}
- const b=await askPin('Type it again to confirm.');if(b==null)return;
- if(a!==b){uiAlert('The two did not match. Nothing was changed.');return}
+async function pinOn(d){
+ const a=await askPin('Choose a PIN or password for this device (at least 4 characters).');if(a==null)return false;
+ if(a.length<4){await uiAlert('Too short. Use at least 4 characters.');return false}
+ const b=await askPin('Type it again to confirm.');if(b==null)return false;
+ if(a!==b){await uiAlert('The two did not match. Nothing was changed.');return false}
  const salt=b2s(crypto.getRandomValues(new Uint8Array(16)));
- try{localStorage.setItem(LP,salt+'$'+await hashPin(a,salt));localStorage.removeItem(LK)}catch(e){uiAlert('Could not save the lock on this device.');return}
- uiAlert('App lock is ON for this device. Next time, type your PIN or password to open the app.\n\nIf you forget it, tap “Can’t unlock?” and type your registered phone number.');go()}
+ try{localStorage.setItem(LP,salt+'$'+await hashPin(a,salt));localStorage.removeItem(LK)}catch(e){uiAlert('Could not save the lock on this device.');return false}
+ lOpen(!d);if(!d)uiAlert('App lock is ON. Type your PIN or password to open the app and to delete.\n\nForgot it? Tap “Can’t unlock?” and type your registered phone number.');go();return true}
 async function verifyUser(){
  if(pget()){const v=await askPin('Type your PIN or password.');return v!=null&&await pinCheck(v)}
  const id=lget();if(!id)return true;
  try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:'public-key',id:s2b(id),transports:['internal']}],userVerification:'required',timeout:60000}});return true}
  catch(e){return false}}
-async function lockOn(){
- if(!await lockAvail()){if(await uiConfirm('This device has no fingerprint, face or screen lock that the app can use.\n\nUse a PIN or password made inside the app instead?'))pinOn();return}
+async function lockOn(d){
+ if(!await lockAvail()){if(await uiConfirm('This phone has no fingerprint, face or screen lock the app can use.\n\nMake a PIN or password instead?'))return pinOn(d);return false}
  try{
   const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PREPFIX My Money Toolkit',id:location.hostname},
    user:{id:new TextEncoder().encode('pf-'+PH),name:PH,displayName:'My Money Toolkit '+PH},
    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
    authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
-  try{localStorage.setItem(LK,b2s(c.rawId));localStorage.removeItem(LP)}catch(e){uiAlert('Could not save the lock on this device.');return}
-  uiAlert('App lock is ON for this device. Next time you open the app, use your fingerprint, face or screen lock.');go()
- }catch(e){if(await uiConfirm('The device lock did not work.\n\nUse a PIN or password made inside the app instead?'))pinOn()}
+  try{localStorage.setItem(LK,b2s(c.rawId));localStorage.removeItem(LP)}catch(e){uiAlert('Could not save the lock on this device.');return false}
+  lOpen(!d);if(!d)uiAlert('App lock is ON. Use your fingerprint, face or screen lock to open the app and to delete.');go();return true
+ }catch(e){if(await uiConfirm('The fingerprint / face lock did not work.\n\nMake a PIN or password instead?'))return pinOn(d);return false}
 }
-async function lockOff(){if(!await verifyUser())return;try{localStorage.removeItem(LK);localStorage.removeItem(LP)}catch(e){}go()}
+async function lockOff(){if(!await verifyUser()){uiAlert('Not confirmed.');return}lOpen(false);go()}
+async function lockOpenOn(){if(!await verifyUser()){uiAlert('Not confirmed.');return}lOpen(true);go()}
+// only the owner may delete: fingerprint / face / PIN. Set up once if missing.
+async function ownerOK(){
+ if(hasOwn()){const ok=await verifyUser();if(!ok)await uiAlert('Not confirmed. Nothing was deleted.','Owner check');return ok}
+ const c=await choose('Confirm it is you','Only the owner can delete. Set up your fingerprint, face or a PIN once. You will use it each time you delete.',[['Use fingerprint / face','fp'],['Make a PIN or password','pin'],['Cancel','']]);
+ if(!c)return false;
+ return !!(c==='fp'?await lockOn(1):await pinOn(1))}
+async function delOK(m){return await uiConfirm(m)&&await ownerOK()}
 async function lockReset(){
  const v=await uiPrompt('To remove the lock, type your registered phone number:');if(v==null)return;
- if(String(v).replace(/\D/g,'').slice(-9)===PH){try{localStorage.removeItem(LK);localStorage.removeItem(LP)}catch(e){}unlocked()}else uiAlert('That is not the registered number.')}
+ if(String(v).replace(/\D/g,'').slice(-9)===PH){try{localStorage.removeItem(LK);localStorage.removeItem(LP);localStorage.removeItem(LO)}catch(e){}unlocked()}else uiAlert('That is not the registered number.')}
 function unlocked(){LOCKED=false;const d=document.getElementById('lockscr');if(d)d.remove();render();syncSoon(300);setTimeout(()=>remCheck(),700)}
 async function tryUnlock(){
  if(LBUSY)return;LBUSY=true;let ok=false;const pm=!!pget();
@@ -1571,10 +1606,10 @@ function showLock(auto){
   document.body.appendChild(d);document.getElementById('lkb').onclick=tryUnlock;document.getElementById('lkr').onclick=lockReset;
   const i=document.getElementById('lkp');if(i)i.onkeydown=e=>{if(e.key==='Enter')tryUnlock()}}
  if(pm){const i=document.getElementById('lkp');if(i)i.focus()}else if(auto)tryUnlock()}
-function lockCard(){const on=lon(),pm=!!pget();
- return '<h2>App lock</h2><div class="c"><p class="mu">Open the app only with your fingerprint, face or a PIN.</p>'+
- (on?'<p><b class="grn">✓ Lock is ON for this device'+(pm?' (PIN / password)':' (fingerprint / face / screen lock)')+'</b></p><div class="r"><button class="s" onclick="pinOn()">'+(pm?'Change PIN / password':'Use a PIN / password instead')+'</button><button class="s dl" onclick="lockOff()">Turn off lock</button></div>'
-  :'<div class="r"><button class="b" onclick="lockOn()">Use fingerprint / face / screen lock</button><button class="b" onclick="pinOn()">Use a PIN or password</button></div>')+'</div>'}
+function lockCard(){const on=lon(),has=hasOwn(),pm=!!pget();
+ return '<h2>App lock</h2><div class="c"><p class="mu" style="margin-top:0">Your fingerprint, face or PIN is needed to delete anything. You can also ask for it when the app opens.</p>'+
+ (has?'<p><b class="grn">✓ Set up'+(pm?' (PIN / password)':' (fingerprint / face)')+'</b></p><p class="mu">Ask when the app opens: <b>'+(on?'On':'Off')+'</b></p><div class="act"><button class="s" onclick="'+(on?'lockOff()':'lockOpenOn()')+'">'+(on?'Don’t ask when opening':'Ask when opening')+'</button><button class="s" onclick="pinOn('+(on?0:1)+')">'+(pm?'Change PIN / password':'Use a PIN instead')+'</button></div>'
+  :'<div class="act"><button class="b" onclick="lockOn()">Use fingerprint / face</button><button class="s" onclick="pinOn()">Use a PIN or password</button></div>')+'</div>'}
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){HID=Date.now()}
  else if(lon()&&HID&&Date.now()-HID>60000&&!LOCKED){LOCKED=true;showLock(true)}});
@@ -1582,7 +1617,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.11',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.12',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
@@ -1615,7 +1650,7 @@ const GUIDE=[
 <h4>5.1 Record money received</h4><p>Tap <b>Add one</b>. Type who paid you or the source, the amount, and the account it came into. Use the same source name each time (for example always <i>Salary</i>) so totals per source stay correct.</p>
 <h4>5.2 Part received</h4><p>If you were paid only part, type the full amount and the <b>amount received</b>. The rest shows as money still to come in, with the date you expect it.</p>
 <h4>5.3 Expected income</h4><p>Add income you expect, such as a monthly salary or rent from a tenant, and whether it repeats every month. The app shows it as expected until you record it as received.</p>
-<h4>5.4 Add several</h4><p>Use <b>+ Add several</b> to type many records at once, like a small table. Good for catching up.</p>`],
+<h4>5.4 Add several</h4><p>Use <b>+ Add several</b> to type many records at once. Each one has the same boxes as a single record (date, account, note…). Tap <b>+ Add another</b> for more. Good for catching up.</p>`],
 ['Money Out (Spent)',`
 <h4>6.1 Record spending</h4><p>Tap <b>Add one</b>. Type the item, the category (what kind of spending), the amount and the account that paid. Categories make your reports useful, so keep them simple and the same each time: <i>Food</i>, <i>Transport</i>, <i>Airtime</i>, <i>Rent</i>, <i>School</i>.</p>
 <h4>6.2 Paying a bill or a plan item</h4><p>If the spending pays a bill or something in your Plan, choose it. The bill or plan item is then marked as paid by that amount.</p>
@@ -1654,7 +1689,7 @@ const GUIDE=[
 <h4>12.4 Change or turn off</h4><p>Use <b>Change email</b> to back up to another email, or <b>Turn off on this phone</b>. Your records stay on the phone either way.</p>`],
 ['Backup, app lock and currency',`
 <h4>13.1 Backup</h4><p><b>Save backup</b> keeps a file with all your records. Do it every week or two, and keep the file safe (for example send it to your email). <b>Restore</b> brings records back from a backup file.</p>
-<h4>13.2 App lock</h4><p>Lock the app with your fingerprint, face or screen lock, or with a PIN or password you choose. It locks again after you leave the app for a minute. If you cannot unlock, tap <b>Can’t unlock?</b> and type your registered phone number.</p>
+<h4>13.2 App lock</h4><p>Deleting anything needs your fingerprint, face or a PIN, so only the owner can delete. You set it up the first time you delete. You can also ask for it when the app opens (<b>Ask when opening</b>); then it locks again after you leave the app for a minute. If you cannot unlock, tap <b>Can’t unlock?</b> and type your registered phone number.</p>
 <h4>13.3 Currency</h4><p>Choose the money sign the app shows, for example KSh, USh, TSh, $ or your own.</p>`],
 ['Subscription and payment',`
 <h4>14.1 Price</h4><p>Money Toolkit costs <b>$12 per year</b>. In Kenya you pay in shillings at <b>today’s dollar rate</b>, so the shilling amount can change a little from day to day. The pay button always shows the exact amount.</p>
@@ -1667,7 +1702,7 @@ const GUIDE=[
 <p>Read the <b>Money principle of the day</b> on Home: each one has a step you can do in the app.</p>`],
 ['Problems and answers',`
 <h4>16.1 An account balance is wrong</h4><p>Check that every money in and out picked the right account, then use <b>Correct balance</b>.</p>
-<h4>16.2 I deleted something by mistake</h4><p>Restore your last backup, or add the record again.</p>
+<h4>16.2 I deleted something by mistake</h4><p>Restore your last backup, or add the record again. Any record can be changed: tap <b>Edit</b>.</p>
 <h4>16.3 New phone</h4><p>Sign in with your number on the new phone, tap <b>Restore from email</b> and type your email and the code we send. Or restore a saved backup file.</p>
 <h4>16.4 “Please connect to the internet”</h4><p>The app needs internet at least once every 7 days to confirm your subscription. Connect, then open it again.</p>
 <h4>16.5 The M-Pesa prompt did not come</h4><p>Check the number, make sure the phone is on and has network, then tap Pay again. If money left your M-Pesa but the app did not open, contact us with the M-Pesa message.</p>
@@ -1831,7 +1866,7 @@ window.fxRender=function(){
 const $g=s=>document.querySelector(s);
 const box=()=>$g('#gc');
 const NEWV=(()=>{try{return !localStorage.getItem('pf_ph')||/[?&#]pay\b/.test(location.search+location.hash)}catch(e){return true}})();
-if(NEWV){const g=$g('#gate');if(g)g.classList.add('nv')}
+if(NEWV){const g=$g('#gate');if(g)g.classList.add('nv')}else{const g=$g('#gate');if(g)g.classList.add('ret')}
 const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const W=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const digits=s=>String(s||'').replace(/\D/g,'');
@@ -1846,7 +1881,7 @@ function saveExp(r){let e=0;const d=r.days!=null?r.days:r.daysLeft!=null?r.daysL
    else{const t=/^\d{4}-\d{2}-\d{2}$/.test(String(v))?Date.parse(v+'T23:59:59'):Date.parse(v);e=isNaN(t)?0:t}}}
  if(e)W('pf_exp',String(e))}
 window.updateDays=function(){const a=document.getElementById('dl');if(!a)return;const d=subDays();
- if(d==null){a.hidden=true;return}
+ if(d==null||d>30){a.hidden=true;return}
  a.hidden=false;a.className='dl'+(d<=7?' x':d<=30?' w':'');
  a.textContent=d<=0?'Expires today':d===1?'1 day left':d+' days left';
  if(d<=30){a.href='#renew';a.removeAttribute('target');a.onclick=e=>{e.preventDefault();window.stkRenew&&stkRenew()};a.textContent+=' · Renew'}else{a.removeAttribute('href');a.onclick=null}};
@@ -1909,6 +1944,7 @@ function msg(code,m){
   return map[code]||m||'Something went wrong. Try again.';
 }
 function numberScreen(err){
+  {const g=$g('#gate');if(g)g.classList.remove('ret');try{err=err||sessionStorage.getItem('pf_msg')||'';sessionStorage.removeItem('pf_msg')}catch(e){}}
   box().innerHTML=(NEWV?'<p class="ap"><b>Already paid?</b> Enter your number to open the app</p>':'<p>Enter your phone number to open the app</p>')+'<input id="gp" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel"><button class="b" id="gn">Open</button><div class="er" id="ge">'+(err||'')+'</div>';
   const go=async()=>{
     const v=$g('#gp').value;if(!okPhone(v)){$g('#ge').textContent='Enter a valid phone number, e.g. 0712345678.';return}
@@ -1922,6 +1958,16 @@ function numberScreen(err){
   $g('#gn').onclick=go;$g('#gp').onkeydown=e=>{if(e.key==='Enter')go()};
 }
 async function auto(ph){
+  const ex=+L('pf_exp')||0,t0=+L('pf_t')||0;
+  if(t0&&Date.now()-t0<GRACE_DAYS*864e5&&(!ex||ex>Date.now())){   // paid and checked recently: open at once
+    start(ph);
+    call({a:'login',p:ph,d:devId(ph)}).then(r=>{
+      if(r.ok){W('pf_t',String(Date.now()));saveExp(r);try{updateDays()}catch(e){}return}
+      if(r.code==='net')return;
+      ['pf_ph','pf_t','pf_exp'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+      try{sessionStorage.setItem('pf_msg',msg(r.code,r.msg))}catch(e){}
+      location.reload()});
+    return}
   box().innerHTML='<p>Opening…</p>';
   const r=await call({a:'login',p:ph,d:devId(ph)});
   if(r.ok){W('pf_t',String(Date.now()));saveExp(r);start(ph);return}
