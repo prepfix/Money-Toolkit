@@ -38,5 +38,9 @@
   "categories": [
     "finance",
     "productivity"
-  ]
+  ],
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "portrait"
 }
