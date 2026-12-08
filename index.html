@@ -1659,9 +1659,26 @@ document.addEventListener('visibilitychange',()=>{
  else if(lon()&&HID&&Date.now()-HID>60000&&!LOCKED){LOCKED=true;showLock(true)}});
 if(LOCKED)showLock(true);
 
+// ===== Phone Back button =====
+// Back closes a message, the guide, the PDF view or a form; otherwise it returns to Home. On Home, Back closes the app.
+(function(){
+ const trap=()=>{try{history.pushState({pfb:1},'')}catch(e){}};
+ if(!(history.state&&history.state.pfb)){try{history.replaceState({pfb0:1},'')}catch(e){}trap()}
+ addEventListener('popstate',()=>{
+  const box=document.querySelector('.uibox');
+  if(box){const c=[...box.querySelectorAll('button')].find(b=>/^(Cancel|Later|Not now|Close|OK)$/.test(b.textContent.trim()));if(c)c.click();else box.remove();trap();return}
+  const gd=document.getElementById('guide');if(gd){const x=gd.querySelector('.gx');x?x.click():gd.remove();trap();return}
+  if(document.body.classList.contains('printing')){pdfClose();trap();return}
+  const tr=document.getElementById('tour');if(tr){try{endTour()}catch(e){tr.remove()}trap();return}
+  if(LOCKED){history.back();return}
+  if(S.f){closeF();trap();return}
+  if(S.v!=='home'){S.v='home';S.f=null;go();scrollTo(0,0);trap();return}
+  history.back()});
+})();
+
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.17',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.18',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
@@ -1766,7 +1783,7 @@ function showGuide(open){
   <p class="mu" style="text-align:center;margin:18px 0 40px">Money Toolkit 1.0 by PREPFIX · Developed by Cyrus Ireri</p>
  </div></div><button type="button" class="gup" hidden>↑ Contents</button>`;
  document.body.appendChild(g);
- const body=g.querySelector('.gb'),up=g.querySelector('.gup'),toc=()=>body.scrollTo({top:0,behavior:'smooth'});
+ const body=g.querySelector('.gb'),up=g.querySelector('.gup'),toc=()=>{g.querySelectorAll('.gsec[open]').forEach(d=>d.open=false);body.scrollTo({top:0,behavior:'smooth'})};
  const close=()=>{g.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'&&!document.querySelector('.uibox'))close()};
  const openSec=i=>{const d=g.querySelector('#g'+i);if(!d)return;d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)};
  g.addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(a){e.preventDefault();openSec(+a.dataset.g);return}
