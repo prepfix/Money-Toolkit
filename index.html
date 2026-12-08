@@ -376,7 +376,6 @@ details.fold.hf>summary>b.sst{font-size:13px;color:#ffd96b}
 .qd .qai{font-size:18px;line-height:1.2}
 .qd .qft{margin:12px 18px 16px;font-size:11.5px;color:#9fb2e0;letter-spacing:.3px}
 .dwk>summary{font-size:14.5px;font-weight:700}.dwk .dday,.dwk .wcat{margin-left:12px}.wcat{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;padding:6px 4px 8px;color:var(--mu)}.wcat span{white-space:nowrap}
-.cmpsel{display:flex;gap:8px;align-items:center;margin:0 0 10px}.cmpsel select{flex:1;min-width:0}.cmpsel span{font-size:13px;color:var(--mu)}.cmph{margin:16px 0 6px;font:700 15px var(--fh)}
 </style></head><body>
 <div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Assets • Income • Expenses • Bills • Plans • Reports</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your number, tap Pay, then enter your M-Pesa PIN.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or outside Kenya?</b> Call or WhatsApp us below.</p></div><div id="grv" class="grv" hidden></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
@@ -687,21 +686,7 @@ function repBlock(){const U=upc(30),G=D.goal;
  return repBlock0()+
  sec('upc','8. Coming up in the next 30 days',U.length?U.map(upcRow).join('')+`<div class="row" style="padding-top:8px"><b>To pay</b><b class="red">${fmt(sum(U.filter(x=>x.k==='pay'),x=>x.a))}</b></div><div class="row"><b>To come in</b><b class="grn">${fmt(sum(U.filter(x=>x.k==='in'),x=>x.a))}</b></div>`:'<p class="mu">Nothing due in the next 30 days.</p>')+
  sec('goal','9. Savings goals',G.length?G.map(g=>goalCard(g,1)).join('')+`<div class="row" style="padding-top:8px;border-top:1px solid var(--ln)"><b>Saved for goals</b><b>${fmt(sum(G,gSaved))} of ${fmt(sum(G,g=>n(g.amt)))}</b></div>`:'<p class="mu">No savings goals yet. Add them in Plan.</p>')+
- sec('cmp','10. Compare months and years',cmpBlock())}
-function cmpBlock(){const now=curMo(),fm=firstMo(),A=S.ca||addM(curM(),-1),B=S.cb||curM();
- const df=(a,b,good)=>{const d=b-a;if(!d)return '<td class="mu">same</td>';const up=d>0;return `<td class="${(up===good)?'grn':'red'}">${up?'▲':'▼'} ${fmt(Math.abs(d))}</td>`};
- const sel=(id,v)=>`<select id="${id}" onchange="S.${id}=this.value;go()">${moOpts(v,fm<addM(now,-24)?fm:addM(now,-24),now)}</select>`;
- const a=mStats(A),b=mStats(B);
- const yrs=[];for(let y=+fm.slice(0,4);y<=+now.slice(0,4);y++)yrs.push(y);
- const yS=y=>{const o={got:0,spent:0,kept:0,saved:0};for(let k=1;k<=12;k++){const m=y+'-'+String(k).padStart(2,'0');if(m>now)break;const t=mStats(m);for(const x in o)o[x]+=t[x]}return o};
- const YS=yrs.map(y=>[y,yS(y)]).reverse();
- const L12=[];for(let k=11;k>=0;k--)L12.push(addM(now,-k));
- return `<p class="mu" style="margin-top:0">Pick any two months.</p><div class="cmpsel">${sel('ca',A)}<span>with</span>${sel('cb',B)}</div>
- <div style="overflow-x:auto"><table class="rt"><thead><tr><th></th><th>${esc(ml(A))}</th><th>${esc(ml(B))}</th><th>Change</th></tr></thead><tbody>
- <tr><td>Received</td><td>${fmt(a.got)}</td><td>${fmt(b.got)}</td>${df(a.got,b.got,true)}</tr><tr><td>Spent</td><td>${fmt(a.spent)}</td><td>${fmt(b.spent)}</td>${df(a.spent,b.spent,false)}</tr>
- <tr><td>Kept</td><td>${fmt(a.kept)}</td><td>${fmt(b.kept)}</td>${df(a.kept,b.kept,true)}</tr><tr><td>Saved</td><td>${fmt(a.saved)}</td><td>${fmt(b.saved)}</td>${df(a.saved,b.saved,true)}</tr></tbody></table></div>
- <h3 class="cmph">Year by year</h3><div style="overflow-x:auto"><table class="rt"><thead><tr><th>Year</th><th>Received</th><th>Spent</th><th>Kept</th><th>Saved</th></tr></thead><tbody>${YS.map(([y,o])=>`<tr><td><b>${y}</b>${y===+now.slice(0,4)?' <small class="mu">so far</small>':''}</td><td>${fmt(o.got)}</td><td>${fmt(o.spent)}</td><td class="${o.kept<0?'red':'grn'}">${fmt(o.kept)}</td><td>${fmt(o.saved)}</td></tr>`).join('')}</tbody></table></div>
- <h3 class="cmph">Last 12 months</h3><div style="overflow-x:auto"><table class="rt"><thead><tr><th>Month</th><th>Received</th><th>Spent</th><th>Kept</th></tr></thead><tbody>${L12.reverse().map(m=>{const t=mStats(m);return `<tr><td>${esc(ml(m))}</td><td>${fmt(t.got)}</td><td>${fmt(t.spent)}</td><td class="${t.kept<0?'red':'grn'}">${fmt(t.kept)}</td></tr>`}).join('')}</tbody></table></div>`}
+ sec('cmp','10. This month compared with last month',(()=>{const M=curM(),PM=addM(M,-1),A=mStats(M),B=mStats(PM);return `<div style="overflow-x:auto"><table class="rt"><thead><tr><th></th><th>${esc(ml(PM))}</th><th>${esc(ml(M))}</th></tr></thead><tbody><tr><td>Received</td><td>${fmt(B.got)}</td><td>${fmt(A.got)}</td></tr><tr><td>Spent</td><td>${fmt(B.spent)}</td><td>${fmt(A.spent)}</td></tr><tr><td>Kept</td><td>${fmt(B.kept)}</td><td>${fmt(A.kept)}</td></tr><tr><td>Saved</td><td>${fmt(B.saved)}</td><td>${fmt(A.saved)}</td></tr></tbody></table></div>${M===curMo()?'<p class="mu">This month is not finished yet.</p>':''}`})())}
 
 // ===== Money health check, Money Assistant, Quick record =====
 const HL={2:['Good','grn'],1:['Fair','amb'],0:['Needs attention','red'],'-1':['Not enough records','mu']};
@@ -843,8 +828,6 @@ function pdfHTML(){
  ${T(['Date','What','Amount'],U.map(x=>[esc(dShow(x.d))+(x.d<today()?' <b class="r">overdue</b>':''),esc(x.tg+': '+x.t)+(x.k==='in'?' <span class="g">(to receive)</span>':''),fmt(x.a)]))}
  <h2>9. This month compared with last month</h2>
  ${T(['',esc(ml(PM)),esc(ml(M))+(M===curMo()?' (so far)':'')],[['Received',fmt(Bm.got),fmt(A.got)],['Spent',fmt(Bm.spent),fmt(A.spent)],['Kept',fmt(Bm.kept),fmt(A.kept)],['Saved',fmt(Bm.saved),fmt(A.saved)]])}
- <h3>Year by year</h3>
- ${T(['Year','Received','Spent','Kept','Saved'],(()=>{const now=curMo(),f=firstMo(),R=[];for(let y=+now.slice(0,4);y>=+f.slice(0,4);y--){const o={got:0,spent:0,kept:0,saved:0};for(let k=1;k<=12;k++){const m=y+'-'+String(k).padStart(2,'0');if(m>now)break;const t=mStats(m);for(const x in o)o[x]+=t[x]}R.push([y+(y===+now.slice(0,4)?' (so far)':''),fmt(o.got),fmt(o.spent),fmt(o.kept),fmt(o.saved)])}return R})())}
  <h2>10. What I am left with</h2>
  ${T(['','Amount'],[['Money I have now',fmt(H.tot)],['− Bills still to pay (arrears included)',fmt(B.left)],['− Plan still needs',fmt(P.need)]],['Left after bills and plan',fmt(H.tot-B.left-P.need)])}
  <h2>11. Money Assistant notes</h2><ul>${insights().map(x=>`<li>${x.t}</li>`).join('')||'<li>Nothing to point out.</li>'}</ul>
@@ -1348,7 +1331,7 @@ async function seal(obj){let body=TE.encode(JSON.stringify(obj)),z=0;try{const c
 async function unseal(s){const o=JSON.parse(s);if(o.v!==2)throw new Error('err');let b=ub64(o.b);if(o.z){const u=await gzip(b,0);if(!u)throw new Error('browser');b=u}return JSON.parse(TD.decode(b))}
 async function srv(o,ms){
  const c=window.AbortController?new AbortController():null,tm=setTimeout(()=>c&&c.abort(),ms||30000);
- try{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({p:PH,e:gget('em')||''},o)),signal:c?c.signal:undefined});clearTimeout(tm);return await r.json()}
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({p:PH,e:gget('em')||'',k:localStorage.getItem('pf_k_'+String(PH).slice(-9))||''},o)),signal:c?c.signal:undefined});clearTimeout(tm);return await r.json()}
  catch(e){clearTimeout(tm);return{ok:false,code:'net'}}}
 
 // ---- the sync itself: download, merge, upload ----
@@ -1424,9 +1407,9 @@ function syncBanner(){
  if(gget('dis')==='1')return '';
  const has=TB.some(t=>D[t].length);
  return `<div class="c" style="border-color:var(--gd)"><b>${has?'Keep your records safe':'New phone?'}</b><p class="mu">${has?'Back up to your email. Get your records back on any phone.':'Restore your records with your email.'}</p><div class="act"><button class="b" onclick="gOn()">${has?'Back up to my email':'Restore from email'}</button><button class="s" onclick="gDis()">Not now</button></div></div>`}
-function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null)return '';if(window.FX&&!FX.fresh()&&!FX.tried())FX.get(()=>{if(FX.fresh()&&S.v==='more'&&!S.f)go()});
+function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null||d>30)return '';if(window.FX&&!FX.fresh()&&!FX.tried())FX.get(()=>{if(FX.fresh()&&S.v==='more'&&!S.f)go()});
  const cls=d<=7?'x':d<=30?'w':'',dt=new Date(e).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
- return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> ${d<=30?` · $12 per year${window.FX&&FX.amount(FX.cur())?` (about ${esc(FX.fmtA(FX.cur(),FX.amount(FX.cur())))} today)`:''}`:''}</p>${d<=30?'<div class="act"><button class="b" onclick="window.stkRenew&&stkRenew()">Renew with M-Pesa</button></div>':''}</div>`}
+ return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · $12 per year${window.FX&&FX.amount(FX.cur())?` (about ${esc(FX.fmtA(FX.cur(),FX.amount(FX.cur())))} today)`:''}</p><div class="act"><button class="b" onclick="window.stkRenew&&stkRenew()">Renew with M-Pesa</button></div></div>`}
 function syncCard(){
  const h='<h2>Backup to email</h2>';
  if(!gReady())return '';
@@ -1659,26 +1642,9 @@ document.addEventListener('visibilitychange',()=>{
  else if(lon()&&HID&&Date.now()-HID>60000&&!LOCKED){LOCKED=true;showLock(true)}});
 if(LOCKED)showLock(true);
 
-// ===== Phone Back button =====
-// Back closes a message, the guide, the PDF view or a form; otherwise it returns to Home. On Home, Back closes the app.
-(function(){
- const trap=()=>{try{history.pushState({pfb:1},'')}catch(e){}};
- if(!(history.state&&history.state.pfb)){try{history.replaceState({pfb0:1},'')}catch(e){}trap()}
- addEventListener('popstate',()=>{
-  const box=document.querySelector('.uibox');
-  if(box){const c=[...box.querySelectorAll('button')].find(b=>/^(Cancel|Later|Not now|Close|OK)$/.test(b.textContent.trim()));if(c)c.click();else box.remove();trap();return}
-  const gd=document.getElementById('guide');if(gd){const x=gd.querySelector('.gx');x?x.click():gd.remove();trap();return}
-  if(document.body.classList.contains('printing')){pdfClose();trap();return}
-  const tr=document.getElementById('tour');if(tr){try{endTour()}catch(e){tr.remove()}trap();return}
-  if(LOCKED){history.back();return}
-  if(S.f){closeF();trap();return}
-  if(S.v!=='home'){S.v='home';S.f=null;go();scrollTo(0,0);trap();return}
-  history.back()});
-})();
-
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.18',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.16',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
@@ -1783,7 +1749,7 @@ function showGuide(open){
   <p class="mu" style="text-align:center;margin:18px 0 40px">Money Toolkit 1.0 by PREPFIX · Developed by Cyrus Ireri</p>
  </div></div><button type="button" class="gup" hidden>↑ Contents</button>`;
  document.body.appendChild(g);
- const body=g.querySelector('.gb'),up=g.querySelector('.gup'),toc=()=>{g.querySelectorAll('.gsec[open]').forEach(d=>d.open=false);body.scrollTo({top:0,behavior:'smooth'})};
+ const body=g.querySelector('.gb'),up=g.querySelector('.gup'),toc=()=>body.scrollTo({top:0,behavior:'smooth'});
  const close=()=>{g.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'&&!document.querySelector('.uibox'))close()};
  const openSec=i=>{const d=g.querySelector('#g'+i);if(!d)return;d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)};
  g.addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(a){e.preventDefault();openSec(+a.dataset.g);return}
@@ -1962,12 +1928,13 @@ function saveExp(r){let e=0;const d=r.days!=null?r.days:r.daysLeft!=null?r.daysL
    else{const t=/^\d{4}-\d{2}-\d{2}$/.test(String(v))?Date.parse(v+'T23:59:59'):Date.parse(v);e=isNaN(t)?0:t}}}
  if(e)W('pf_exp',String(e))}
 window.updateDays=function(){const a=document.getElementById('dl');if(!a)return;const d=subDays();
- if(d==null){a.hidden=true;return}
+ if(d==null||d>30){a.hidden=true;return}
  a.hidden=false;a.className='dl'+(d<=7?' x':d<=30?' w':'');
  a.textContent=d<=0?'Expires today':d===1?'1 day left':d+' days left';
  if(d<=30){a.href='#renew';a.removeAttribute('target');a.onclick=e=>{e.preventDefault();window.stkRenew&&stkRenew()};a.textContent+=' · Renew'}else{a.removeAttribute('href');a.onclick=null}};
 function devId(ph){return 'pf-'+ph}   // same code on every phone/PC for one number
 async function call(o,ms){
+  if(o.p)o.k=L('pf_k_'+o.p)||'';
   if(API.indexOf('PASTE_')===0)return{ok:false,code:'setup',msg:'App not set up yet (server link missing).'};
   const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||12000);
   try{const r=await fetch(API,{method:'POST',body:JSON.stringify(o),signal:c.signal});clearTimeout(t);return await r.json()}
@@ -2008,6 +1975,7 @@ async function stkDone(ph,c){
   const l=await call({a:'login',p:ph,d:devId(ph)});
   if(l.ok){W('pf_ph',ph);W('pf_t',String(Date.now()));saveExp(l)}
   else if(c.days){W('pf_exp',String(Date.now()+c.days*864e5))}
+  if(!E.r&&(l.code==='newpin'||l.code==='pin')){numberScreen('Paid. Thank you! '+msg(l.code));$g('#gp').value='0'+ph;$g('#gn').click();return}
   if(E.r){const o=document.getElementById('rnw');setTimeout(()=>{if(o)o.remove();updateDays();try{go()}catch(e){}},1800);return}
   if(l.ok){try{sessionStorage.setItem('pf_inst_offer','1')}catch(x){}setTimeout(()=>start(ph),1200)}   // the app offers to install once it is open (even if the page refreshes once)
   else{E.ss.className='ss er';E.ss.textContent='Paid, but the app could not sign you in yet: '+msg(l.code,l.msg)+' Your payment is safe.'}}
@@ -2018,25 +1986,29 @@ window.stkRenew=function(){if(document.getElementById('rnw'))return;const ph=L('
   document.body.appendChild(d)};
 window.STKcancel=function(){STK=null;const o=document.getElementById('rnw');if(o)o.remove()};
 function msg(code,m){
-  const map={unregistered:'This number is not registered yet. Pay below with M-Pesa to activate it at once, or contact '+CONTACT+'.',
+  const map={newpin:'Create your 4-digit PIN: type it twice, then tap Open.',pin:'Enter your 4-digit PIN, then tap Open.',badpin:'Wrong PIN. Try again.',locked:'Too many wrong tries. Wait 1 hour.',unregistered:'This number is not registered yet. Pay below with M-Pesa to activate it at once, or contact '+CONTACT+'.',
    blocked:'This number has been blocked. Please contact '+CONTACT+'.',
    expired:'Your access has expired. Renew below with M-Pesa (the app opens at once), or contact '+CONTACT+'.',
-   device:'This number is already used on another phone. Please contact '+CONTACT+' to move it to this phone.'};
+   device:'This number is already on 2 devices. Please contact '+CONTACT+' to reset it.'};
   return map[code]||m||'Something went wrong. Try again.';
 }
 function numberScreen(err){
   {const g=$g('#gate');if(g)g.classList.remove('ret');try{err=err||sessionStorage.getItem('pf_msg')||'';sessionStorage.removeItem('pf_msg')}catch(e){}}
-  box().innerHTML=(NEWV?'<p class="ap"><b>Already paid?</b> Enter your number to open the app</p>':'<p>Enter your phone number to open the app</p>')+'<input id="gp" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel"><button class="b" id="gn">Open</button><div class="er" id="ge">'+(err||'')+'</div>';
+  box().innerHTML=(NEWV?'<p class="ap"><b>Already paid?</b> Enter your number to open the app</p>':'<p>Enter your phone number to open the app</p>')+'<input id="gp" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel"><button class="b" id="gn">Open</button><input id="gk" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" style="display:none"><input id="gk2" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Again" style="display:none"><div class="er" id="ge">'+(err||'')+'</div>';
   const go=async()=>{
     const v=$g('#gp').value;if(!okPhone(v)){$g('#ge').textContent='Enter a valid phone number, e.g. 0712345678.';return}
-    const ph=nine(v);$g('#gn').disabled=true;$g('#ge').textContent='Checking…';
-    const r=await call({a:'login',p:ph,d:devId(ph)});
+    const ph=nine(v);$g('#gn').disabled=true;const pin=$g('#gk').value,two=$g('#gk2');
+    if(two.style.display!=='none'&&(!/^\d{4}$/.test(pin)||pin!==two.value)){$g('#gn').disabled=false;$g('#ge').textContent='Type the same 4 digits in both boxes.';return}
+    $g('#ge').textContent='Checking…';
+    const r=await call({a:'login',p:ph,d:devId(ph),pin});
+    if(r.tok)W('pf_k_'+ph,r.tok);
+    if(r.code==='pin'||r.code==='newpin'){$g('#gk').style.display='';two.style.display=r.code==='newpin'?'':'none';$g('#gk').focus()}
     $g('#gn').disabled=false;
     if(r.ok){W('pf_ph',ph);W('pf_t',String(Date.now()));saveExp(r);start(ph);return}
     $g('#ge').textContent=r.code==='net'?'Please connect to the internet to sign in.':msg(r.code,r.msg);
     if(r.code==='unregistered'||r.code==='expired'){const sp=$g('#sp');if(sp&&!sp.value)sp.value=v;const st=$g('#stk');if(st)st.scrollIntoView({behavior:'smooth',block:'center'})}
   };
-  $g('#gn').onclick=go;$g('#gp').onkeydown=e=>{if(e.key==='Enter')go()};
+  $g('#gn').onclick=go;$g('#gk').onkeydown=$g('#gk2').onkeydown=$g('#gp').onkeydown=e=>{if(e.key==='Enter')go()};
 }
 async function auto(ph){
   const ex=+L('pf_exp')||0,t0=+L('pf_t')||0;
