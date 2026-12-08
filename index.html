@@ -375,6 +375,7 @@ details.fold.hf>summary>b.sst{font-size:13px;color:#ffd96b}
 .qd .qa b{display:block;color:#ffd96b;font:700 11px var(--fh);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
 .qd .qai{font-size:18px;line-height:1.2}
 .qd .qft{margin:12px 18px 16px;font-size:11.5px;color:#9fb2e0;letter-spacing:.3px}
+.dwk>summary{font-size:14.5px;font-weight:700}.dwk .dday,.dwk .wcat{margin-left:12px}.wcat{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;padding:6px 4px 8px;color:var(--mu)}.wcat span{white-space:nowrap}
 </style></head><body>
 <div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Assets • Income • Expenses • Bills • Plans • Reports</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your number, tap Pay, then enter your M-Pesa PIN.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or outside Kenya?</b> Call or WhatsApp us below.</p></div><div id="grv" class="grv" hidden></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
@@ -551,9 +552,17 @@ function dayBlock(I,E){const L=dayMap(I,E);if(!L.length)return '<p class="mu">No
  const tin=x=>sum(x.I,r=>n(r.amt)),tout=x=>sum(x.E,r=>n(r.amt));
  const tots=(a,b)=>`<span class="dsum">${a?`<span class="grn">+${fmt(a)}</span>`:''}${b?`<span class="red">−${fmt(b)}</span>`:''}</span>`;
  const one=x=>`<details class="fold sub dday"${fk('rday',x.d)}><summary><span>${esc(x.d==='Undated'?'Undated':dLong(x.d))}</span>${tots(tin(x),tout(x))}</summary><div class="c" style="margin:6px 0">${x.I.map(r=>`<div class="drow" onclick="openF('inc','${r.id}')"><span><b class="grn">+</b> ${esc(r.src||'Income')}${r.acc?` <small class="mu">into ${esc(accN(r.acc))}</small>`:''}</span><b class="grn">${fmt(r.amt)}</b></div>`).join('')}${x.E.map(r=>`<div class="drow" onclick="openF('exp','${r.id}')"><span><b class="red">−</b> ${esc(r.item||'Spending')} <small class="mu">${esc(catOf(r))}${r.acc?' · from '+esc(accN(r.acc)):''}</small></span><b class="red">${fmt(r.amt)}</b></div>`).join('')}</div></details>`;
- if(S.m)return L.map(one).join('');
+ // weeks of a month: Week 1 = 1–7, Week 2 = 8–14, … Week 5 = 29 to month end
+ const weeks=D2=>{const W={};D2.forEach(x=>{const w=x.d==='Undated'?0:wkOf(x.d);(W[w]=W[w]||[]).push(x)});
+  return Object.keys(W).map(Number).sort((a,b)=>b-a).map(w=>{const Dw=W[w],ex=[].concat(...Dw.map(x=>x.E)),cat={};ex.forEach(r=>{const c=catOf(r)||'Other';cat[c]=(cat[c]||0)+n(r.amt)});
+   const top=Object.entries(cat).sort((a,b)=>b[1]-a[1]);
+   return `<details class="fold sub dwk"${fk('rwk',Dw[0].d.slice(0,7)+'-'+w)}><summary><span>${w?wkLabel(Dw[0].d,w):'Undated'}</span>${tots(sum(Dw,tin),sum(Dw,tout))}</summary>`+
+    (top.length?`<div class="wcat"><b>Spent on:</b> ${top.map(([c,v])=>`<span>${esc(c)} <b class="red">${fmt(v)}</b></span>`).join('')}</div>`:'')+Dw.map(one).join('')+`</details>`}).join('')};
+ if(S.m)return weeks(L);
  const M={};L.forEach(x=>{const k=x.d==='Undated'?'Undated':x.d.slice(0,7);(M[k]=M[k]||[]).push(x)});
- return Object.entries(M).map(([k,D2])=>`<details class="fold sub"${fk('rdm',k)}><summary><span>${esc(k==='Undated'?k:ml(k))} · ${D2.length} day${D2.length===1?'':'s'}</span>${tots(sum(D2,tin),sum(D2,tout))}</summary>${D2.map(one).join('')}</details>`).join('')}
+ return Object.entries(M).map(([k,D2])=>`<details class="fold sub"${fk('rdm',k)}><summary><span>${esc(k==='Undated'?k:ml(k))}</span>${tots(sum(D2,tin),sum(D2,tout))}</summary>${weeks(D2)}</details>`).join('')}
+const wkOf=d=>Math.min(5,Math.ceil(+d.slice(8,10)/7));
+function wkLabel(d,w){const y=+d.slice(0,4),m=+d.slice(5,7),last=new Date(y,m,0).getDate(),a=(w-1)*7+1,b=w===5?last:w*7,mn=new Date(y,m-1,1).toLocaleDateString(undefined,{month:'short'});return 'Week '+w+' · '+a+'–'+b+' '+mn}
 function repBlock0(){
  const I=D.inc.filter(inM),E=D.exp.filter(inM),H=haveNow(),at=sum(D.ast,r=>n(r.amt)),lf=d=>Math.max(0,n(d.amt)-n(d.paid));
  const owed=sum(D.debt.filter(d=>d.kind==='owed'),lf),owe=sum(D.debt.filter(d=>d.kind==='owe'),lf);
@@ -569,7 +578,7 @@ function repBlock0(){
  sec('health','My money health',healthBlock(),1)+sec('ins','Money Assistant: what your records show',(insights().map(insRow).join('')||'<p class="mu">Nothing to point out yet. Keep recording.</p>')+'<p class="mu" style="margin:8px 0 0"></p>',1)+sec('have','1. What I have',H.L.map(x=>row(esc(x.a.name)+' <span class="mu">('+esc(akN(x.a.kind))+')</span>',x.b,x.b<0?'red':'')).join('')+(D.acc.length&&!(H.ui.length+H.ue.length)?'':row('Not linked to an account',H.un))+row('Money I have now',H.tot,'',1)+row('Assets (value)',at)+row('Money owed to me',owed,'grn')+row('Money I owe',owe,'red')+row('What I am worth',H.tot+at+owed-owe,H.tot+at+owed-owe<0?'red':'grn',1),1)+
  sec('in','2. Money in: where it came from',row('Total income',sum(I,r=>n(r.amt)),'',1)+row('Received',got,'grn')+row('Still to receive',pend)+'<p class="mu" style="margin:10px 0 0"><b>By source</b></p>'+bars(src,'grn')+(D.acc.length?'<p class="mu" style="margin:10px 0 0"><b>Received into</b></p>'+bars(inAcc,'grn'):''))+
  sec('out','3. Money out: how I spent it',row('Total spent',spent,'',1)+row('Paid',paidOut)+row('On credit (not yet paid)',spent-paidOut,'red')+'<p class="mu" style="margin:10px 0 0"><b>By kind of spending</b></p>'+bars(cat,'red')+(D.acc.length?'<p class="mu" style="margin:10px 0 0"><b>Paid from which account</b></p>'+bars(byAcc,'red'):''))+
- sec('days','4. Day by day',dayBlock(I,E))+
+ sec('days','4. Week by week, day by day',dayBlock(I,E))+
  sec('bill','5. Bills · '+esc(ml(BM)),B.L.length?`<div style="overflow-x:auto"><table class="rt"><thead><tr><th>Bill</th><th>This month</th><th>Arrears</th><th>Paid</th><th>To pay</th></tr></thead><tbody>${B.L.map(({b,s})=>`<tr onclick="openF('bill','${b.id}')"><td>${esc(b.item)}<br><small class="mu">${esc(accN(b.acc))}</small></td><td>${fmt(s.due)}</td><td class="${s.carried>0?'red':''}">${fmt(Math.max(0,s.carried))}</td><td>${fmt(s.paid)}</td><td class="${s.left>0?'red':'grn'}">${s.left>0?fmt(s.left):'✓'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${fmt(B.due)}</td><td>${fmt(B.ar)}</td><td>${fmt(B.paid)}</td><td>${fmt(B.left)}</td></tr></tfoot></table></div>`:'<p class="mu">No bills recorded.</p>')+
  sec('plan','6. Plan · '+esc(ml(BM)),P.P.length?P.P.map(b=>row(esc(b.item)+(pCarried(b)?' <small class="red">carried from '+esc(ml(mOf(b)||'Undated'))+'</small>':'')+' <small class="mu">(planned '+fmt(b.amt)+', spent '+fmt(pSpent(b))+')</small>',pLeft(b),pLeft(b)>0?'':'grn')).join('')+row('Plan still needs',P.need,'',1):'<p class="mu">Nothing planned for this month.</p>')+
  sec('left','7. What I am left with',row('Received'+(S.m?' this month':''),got,'grn')+row('Paid out'+(S.m?' this month':''),paidOut,'red')+row('Kept (received − paid out)',got-paidOut,got-paidOut<0?'red':'grn',1)+'<p class="mu" style="margin:12px 0 4px">After bills and plan</p>'+row('Money I have now',H.tot)+row('− Bills still to pay (arrears included)',B.left,'red')+row('− Plan still needs',P.need,'red')+row('Left after bills and plan',leftAfter,leftAfter<0?'red':'grn',1)+(leftAfter<0?`<p class="red" style="margin:8px 0 0">You are short by ${fmt(-leftAfter)}. Pay bills and arrears first, then drop or move some plan items.</p>`:''),1)}
@@ -806,7 +815,9 @@ function pdfHTML(){
  <h2>3. Money out (${esc(per)})</h2>
  <p>Total spent ${fmt(spent)} · Paid ${fmt(paidOut)} · On credit ${fmt(spent-paidOut)}</p>
  <div class="two"><div>${T(['Kind of spending','Amount','Share'],share(grp(E,catOf,r=>n(r.amt))))}</div>${D.acc.length?`<div>${T(['Paid from','Amount','Share'],share(grp(E,r=>accN(r.acc),r=>n(r.paid))))}</div>`:''}</div>
- <h2>4. Day by day (${esc(per)})</h2>
+ <h2>4. Week by week (${esc(per)})</h2>
+ ${T(['Week','Money in','Money out','Spent most on'],(()=>{const W={};dayMap(I,E).filter(x=>x.d!=='Undated').forEach(x=>{const k=x.d.slice(0,7)+'|'+wkOf(x.d);(W[k]=W[k]||[]).push(x)});return Object.keys(W).sort().reverse().map(k=>{const D2=W[k],ex=[].concat(...D2.map(x=>x.E)),c={};ex.forEach(r=>{const g=catOf(r)||'Other';c[g]=(c[g]||0)+n(r.amt)});const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];const a=sum(D2,x=>sum(x.I,r=>n(r.amt))),b=sum(D2,x=>sum(x.E,r=>n(r.amt)));return [esc(wkLabel(D2[0].d,+k.split('|')[1])),a?fmt(a):'',b?fmt(b):'',t?esc(t[0])+' ('+fmt(t[1])+')':'']})})())}
+ <h3>Day by day</h3>
  ${T(['Date','Money in','Money out','What'],dayMap(I,E).map(x=>[esc(x.d==='Undated'?'Undated':dLong(x.d)),sum(x.I,r=>n(r.amt))?fmt(sum(x.I,r=>n(r.amt))):'',sum(x.E,r=>n(r.amt))?fmt(sum(x.E,r=>n(r.amt))):'',[...x.I.map(r=>'+ '+esc(r.src||'')),...x.E.map(r=>'− '+esc(r.item||''))].join(', ')]))}
  <h2>5. Bills · ${esc(ml(BM))}</h2>
  ${T(['Bill (paid from)','This month','Arrears','Paid','To pay'],B.L.map(({b,s})=>[esc(b.item)+' <span class="mu">('+esc(accN(b.acc))+')</span>',fmt(s.due),fmt(Math.max(0,s.carried)),fmt(s.paid),s.left>0?'<b class="r">'+fmt(s.left)+'</b>':'Paid ✓']),['Total',fmt(B.due),fmt(B.ar),fmt(B.paid),fmt(B.left)])}
@@ -1633,7 +1644,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.14',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.16',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
@@ -1804,10 +1815,10 @@ function quoteCard(){const PSTYLE={Saving:['💰','#2fd08a'],Investing:['📈','
  if(phone)return;
  document.title='Money Toolkit · Open on your phone';
  const d=document.createElement('div');d.id='pconly';
- d.innerHTML='<div class="pcw"><img src="./mt-icon-192.png" alt="" class="pci"><h1>Money Toolkit</h1><p class="pcs">Track it. Plan it. Keep it.</p>'+
-  '<h2>Made for your phone</h2><p>Money Toolkit works on phones only (Android and iPhone). Scan this code with your phone camera, or open <b>money.prepfix.co.ke</b> on your phone.</p>'+
-  '<img src="./mt-phone-qr.png" alt="QR code for money.prepfix.co.ke" class="pcq"><p class="pcu">money.prepfix.co.ke</p>'+
-  '<p class="pcc">Need help? Call or WhatsApp <a href="https://wa.me/254720872582" target="_blank" rel="noopener">0720 872 582</a> · Developed by Cyrus Ireri (PREPFIX)</p></div>';
+ d.innerHTML='<div class="pcw"><div class="pcring"><img src="./mt-icon-512.png" alt="" class="pci"></div><h1>Money Toolkit</h1><p class="pcs">Track it.&nbsp; Plan it.&nbsp; Keep it.</p>'+
+  '<p class="pcl">Assets <i>•</i> Income <i>•</i> Expenses <i>•</i> Bills <i>•</i> Plans <i>•</i> Reports</p>'+
+  '<div class="pcard"><img src="./mt-phone-qr.png" alt="QR code for money.prepfix.co.ke" class="pcq"><p class="pch">📱 Scan with your phone camera</p><p class="pcu">money.prepfix.co.ke</p><p class="pcn">Made for phones (Android and iPhone)</p></div>'+
+  '<p class="pcc">Need help? Call or WhatsApp <a href="https://wa.me/254720872582" target="_blank" rel="noopener">0720 872 582</a><br><span>by PREPFIX · Cyrus Ireri</span></p></div>';
  document.body.appendChild(d);
 })();
 </script>
@@ -1815,7 +1826,27 @@ function quoteCard(){const PSTYLE={Saving:['💰','#2fd08a'],Investing:['📈','
 #pconly .pcw{max-width:520px}#pconly .pci{width:96px;height:96px}#pconly h1{margin:10px 0 0;font:800 30px var(--fh,system-ui);letter-spacing:.5px}#pconly .pcs{margin:2px 0 22px;color:#ffd96b;font-weight:700}
 #pconly h2{margin:0 0 6px;font:700 20px var(--fh,system-ui);color:#fff;background:none;border:0;padding:0}#pconly p{line-height:1.6;color:#e7f5ee}
 #pconly .pcq{width:220px;height:220px;background:#fff;padding:10px;border-radius:16px;margin:14px auto 4px;display:block;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-#pconly .pcu{font:700 18px var(--fh,system-ui);color:#ffd96b;margin:4px 0 18px}#pconly .pcc{font-size:13px;color:#cfe9dc}#pconly a{color:#ffd96b}#pconly h2::before,#pconly h2::after{display:none!important;content:none!important}#pconly h2{justify-content:center;text-align:center}</style>
+#pconly .pcu{font:700 18px var(--fh,system-ui);color:#ffd96b;margin:4px 0 18px}#pconly .pcc{font-size:13px;color:#cfe9dc}#pconly a{color:#ffd96b}#pconly h2::before,#pconly h2::after{display:none!important;content:none!important}#pconly h2{justify-content:center;text-align:center}
+/* computer page: same look as the shared link */
+#pconly{background:radial-gradient(900px 520px at 28% 12%,#2a9d6e,transparent 70%),linear-gradient(150deg,#167a52,#0b4f36 60%,#073a28)}
+#pconly .pcw{max-width:560px}
+#pconly .pcring{position:relative;width:150px;height:150px;margin:20px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0f6a47,#0a4a33);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#pconly .pcring:before,#pconly .pcring:after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(232,176,42,.75)}
+#pconly .pcring:before{inset:-14px}
+#pconly .pcring:after{inset:-30px;border-color:rgba(232,176,42,.5)}
+#pconly .pci{width:132px;height:132px;border-radius:50%}
+#pconly h1{margin:34px 0 0;font:800 44px var(--fh,system-ui);letter-spacing:.3px;color:#fff}
+#pconly .pcs{margin:4px 0 8px;color:#ffd96b;font:700 21px var(--fh,system-ui)}
+#pconly .pcl{margin:0 0 22px;color:#e3f4ec;font:500 16px var(--fh,system-ui)}
+#pconly .pcl i{font-style:normal;color:#ffd96b;margin:0 4px}
+#pconly .pcard{display:inline-block;background:#fff;border-radius:22px;padding:16px 18px 12px;box-shadow:0 18px 44px rgba(0,0,0,.35);border:3px solid #e8b02a}
+#pconly .pcq{width:230px;height:230px;margin:0 auto;display:block;padding:0;box-shadow:none;border-radius:0;background:none}
+#pconly .pch{margin:8px 0 0;color:#0b4f36;font:700 15px var(--fh,system-ui);line-height:1.3}
+#pconly .pcu{margin:2px 0 0;color:#0b5d3f;font:800 19px var(--fh,system-ui)}
+#pconly .pcn{margin:2px 0 0;color:#5b6f66;font-size:12.5px;line-height:1.4}
+#pconly .pcc{margin-top:18px;font-size:13px;color:#cfe9dc}
+#pconly .pcc span{display:inline-block;margin-top:4px;color:#ffd96b;font-weight:700}
+</style>
 <script>
 if(!window.PF_PHONE)throw new Error('Money Toolkit is for phones only');   // computers and tablets: stop here, the app is not started
 // ===== PREPFIX registration gate (Google Sheet via Apps Script) =====
