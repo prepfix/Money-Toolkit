@@ -344,8 +344,10 @@ nav button:active{transform:scale(.96)}
 .grh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .gri{padding:8px 0;border-top:1px solid var(--ln)}.gri p{margin:3px 0 0;font-size:14px}
 .grv details summary{cursor:pointer;color:var(--ac);font-weight:700;padding-top:8px}
+details.fold.hf>summary>b.sst{font-size:13px;color:#ffd96b}
+@media(max-width:420px){details.fold.hf>summary:has(b.sst){flex-wrap:nowrap}details.fold.hf>summary>b.sst{flex-basis:auto!important;padding-left:0!important;text-align:right!important;font-size:12.5px!important;max-width:45%}}
 </style></head><body>
-<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Trace your <b>income</b>, <b>expenses</b>, <b>budget</b>, <b>debtors</b> and <b>creditors</b> in one simple app.</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your phone number, tap Pay, then enter your M-Pesa PIN on your phone. The app opens by itself once paid.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or paying from outside Kenya?</b> Call or WhatsApp us using the contacts below and we will help you pay.</p></div><div id="grv" class="grv" hidden></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
+<div id="gate"><div class="gb"><img src="./logo-256.png" alt="PREPFIX"><h2>WELCOME TO<br>MY MONEY TOOLKIT</h2><p class="wl" style="font-weight:700;margin:2px 0 8px">Track it. Plan it. Keep it.</p><p class="wl">Assets • Income • Expenses • Bills • Plans • Reports</p><ol class="gsteps" aria-label="How to get the app"><li class="on"><i>1</i><span>Pay with<br>M-Pesa</span></li><li><i>2</i><span>Install on<br>your phone</span></li><li><i>3</i><span>Start<br>tracking</span></li></ol><div id="gc"><p>Please wait…</p></div><div class="pay"><div class="pt"><span>Get the app</span><b>$12 <small>per year</small></b></div><div class="fx" id="fx"><small>Checking today’s exchange rate…</small></div><div class="stk" id="stk"><b class="st">Pay with M-Pesa now</b><p>Type your number, tap Pay, then enter your M-Pesa PIN.</p><label for="sp">Your phone number (the app opens with this number)</label><input id="sp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXX"><details class="sm"><summary>Paying from another M-Pesa number?</summary><label for="sm">M-Pesa number that will pay</label><input id="sm" type="tel" inputmode="numeric" placeholder="07XX XXX XXX"></details><button class="b sb" id="sb" type="button" onclick="stkPay()">Pay with M-Pesa</button><small id="kesl" class="kesl"></small><div id="ss" class="ss" role="status" aria-live="polite"></div></div><p class="pi"><b>No M-Pesa, or outside Kenya?</b> Call or WhatsApp us below.</p></div><div id="grv" class="grv" hidden></div><div class="ct"><p>Need help? Contact <b>Cyrus Ireri</b>:</p><a class="num" href="tel:0720872582">0720 872 582</a><div class="cbs"><a class="cb" href="tel:0720872582">📞 Call</a><a class="cb" href="sms:0720872582">✉️ Text</a><a class="cb wa" href="https://wa.me/254720872582?text=Hello%20Cyrus%2C%20I%20need%20help%20with%20Money%20Toolkit.">💬 WhatsApp</a></div></div></div></div>
 
 <header><img class="lg" src="./logo-256.png" alt="PREPFIX My Money Toolkit" onerror="this.onerror=null;this.src='./icons/logo-256.png'"><div><h1>MY MONEY TOOLKIT</h1><small>Track it. Plan it. Keep it.</small><a id="dl" class="dl" hidden></a></div><button class="hq" aria-label="Guide: how to use Money Toolkit" onclick="window.showGuide?showGuide():window.showTour&&showTour()">?</button></header>
 <main id="v"></main>
@@ -369,7 +371,7 @@ function curOpts(sel){const L=curList();let h=L.map(c=>`<option value="${esc(c[0
 async function setCur(v){if(v==='__other'){v=await uiPrompt('Type your currency sign or short name (for example: KSh, $, €, £, ₦, ¥):','');if(v==null||!v.trim()){go();return}}
  D.cur=v.trim().slice(0,8);gset('curok','1');save();go()}
 function curCard(){const has=TB.some(t=>D[t].length);if(has||gget('curok')==='1')return '';
- return `<div class="c" style="border-color:var(--gd)"><b>Choose your money</b><p class="mu">Pick the currency you use. It shows on every amount. You can change it any time in Reports.</p><select id="curHome" onchange="setCur(this.value)">${curOpts(D.cur)}</select><div class="act"><button class="b" onclick="gset('curok','1');go()">Continue with ${esc(D.cur)}</button></div></div>`}
+ return `<div class="c" style="border-color:var(--gd)"><b>Choose your money</b><p class="mu">Pick your currency.</p><select id="curHome" onchange="setCur(this.value)">${curOpts(D.cur)}</select><div class="act"><button class="b" onclick="gset('curok','1');go()">Continue with ${esc(D.cur)}</button></div></div>`}
 function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&typeof d==='object')return d}catch(e){}return{inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:guessCur()}}
 let D=load();
 ['inc','exp','bud','xin','debt','acc','ast','bill','tr','goal'].forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});
@@ -452,12 +454,12 @@ function accView(){
  return `<div class="tot"><span>Money I have now<br><span class="mu">in all my accounts</span></span><b class="${H.tot<0?'amb':''}">${fmt(H.tot)}</b></div>
  <div class="g"><div class="tile" onclick="document.getElementById('astb').scrollIntoView()">Assets (value)<b>${fmt(at)}</b></div><div class="tile" onclick="dashGo('debt')">Owed to me<b class="grn">${fmt(owed)}</b></div><div class="tile" onclick="dashGo('debt')">I owe<b class="red">${fmt(owe)}</b></div><div class="tile">What I am worth<b class="${nw<0?'red':'grn'}">${fmt(nw)}</b></div></div>
  <p class="mu" style="margin-top:0">What I am worth = money in accounts + assets + money owed to me − money I owe.</p>
- <h2>My accounts</h2><p class="mu">Where your money is kept: M-Pesa, bank, SACCO, chama, savings, cash at home. Each one shows what is left in it.</p>
+ <h2>My accounts</h2><p class="mu">M-Pesa, bank, SACCO, cash: what is left in each.</p>
  <div class="r"><button class="b" onclick="openF('acc')">+ Add account</button><button class="s" onclick="openB('acc')">+ Add several</button>${D.acc.length>1?`<button class="s" onclick="openF('tr')">Move money</button>`:''}</div>`+
  (H.L.length?'<div class="dg">'+H.L.map(card).join('')+'</div>':'<p class="mu">No accounts yet. Add one for each place you keep money, with what is in it today.</p>')+
- (D.acc.length&&unl?`<div class="c" style="border-color:var(--am)"><div class="row"><b class="amb">Not linked to any account</b><b>${fmt(H.un)}</b></div><p class="mu">${unl} record(s) since you added your accounts do not say which account. Tap one to choose its account.</p>${[...H.ui.map(r=>['inc',r,'In: '+(r.src||''),n(r.paid)]),...H.ue.map(r=>['exp',r,'Out: '+(r.item||''),-n(r.paid)])].slice(0,40).map(([t,r,l,v])=>`<div class="row" style="padding:5px 2px;cursor:pointer" onclick="openF('${t}','${r.id}')"><span><span class="mu">${esc(r.date||'')}</span> ${esc(l)}</span><b class="${v<0?'red':'grn'}">${fmt(v)}</b></div>`).join('')}</div>`:'')+
+ (D.acc.length&&unl?`<div class="c" style="border-color:var(--am)"><div class="row"><b class="amb">Not linked to any account</b><b>${fmt(H.un)}</b></div><p class="mu">${unl} record(s) have no account. Tap one to choose.</p>${[...H.ui.map(r=>['inc',r,'In: '+(r.src||''),n(r.paid)]),...H.ue.map(r=>['exp',r,'Out: '+(r.item||''),-n(r.paid)])].slice(0,40).map(([t,r,l,v])=>`<div class="row" style="padding:5px 2px;cursor:pointer" onclick="openF('${t}','${r.id}')"><span><span class="mu">${esc(r.date||'')}</span> ${esc(l)}</span><b class="${v<0?'red':'grn'}">${fmt(v)}</b></div>`).join('')}</div>`:'')+
  (D.tr.length?`<details class="fold"${fk('trs')}><summary><span>Money moved · ${D.tr.length}</span><b>${fmt(sum(D.tr,r=>n(r.amt)))}</b></summary>${D.tr.slice().sort((a,b)=>String(b.date||'').localeCompare(a.date||'')).map(r=>`<div class="c"><div class="row"><b>${esc(r.from?accN(r.from):'Outside')} → ${esc(r.to?accN(r.to):'Outside')}</b><b>${fmt(r.amt)}</b></div><div class="mu">${esc(r.date||'')} ${r.note?'· '+esc(r.note):''}</div><div class="act"><button class="s" onclick="openF('tr','${r.id}')">Edit</button><button class="s dl" onclick="del('tr','${r.id}')">Delete</button></div></div>`).join('')}</details>`:'')+
- `<h2 id="astb">My assets</h2><p class="mu">Things you own that have value: land, plot, house, car, motorbike, livestock, shares, machines.</p><div class="r"><button class="b" onclick="openF('ast')">+ Add asset</button><button class="s" onclick="openB('ast')">+ Add several</button></div>`+
+ `<h2 id="astb">My assets</h2><p class="mu">Land, car, livestock, shares…</p><div class="r"><button class="b" onclick="openF('ast')">+ Add asset</button><button class="s" onclick="openB('ast')">+ Add several</button></div>`+
  (D.ast.length?`<div class="tot"><span>Total value of assets</span><b>${fmt(at)}</b></div>`+'<div class="dg">'+D.ast.slice().sort((a,b)=>n(b.amt)-n(a.amt)).map(r=>`<div class="c"><div class="row"><b>${esc(r.item)}</b><b>${fmt(r.amt)}</b></div><div class="mu">${r.date?'Valued on '+esc(r.date):''} ${r.note?'· '+esc(r.note):''}</div><div class="act"><button class="s" onclick="openF('ast','${r.id}')">Edit / new value</button><button class="s dl" onclick="del('ast','${r.id}')">Delete</button></div></div>`).join('')+'</div>':'<p class="mu">No assets recorded yet.</p>')}
 
 /* ---------- Bills screen ---------- */
@@ -475,7 +477,7 @@ function billView(){const M=curM(),B=billsM(M),t0=today();
  const warn=Object.entries(by).filter(([k])=>k).map(([k,v])=>{const bl=accBal(k);return bl<v?`<div class="c" style="border-color:var(--rd)"><b class="red">⚠ ${esc(accN(k))} has ${fmt(bl)}, but its unpaid bills are ${fmt(v)}.</b><p class="mu">Short by ${fmt(v-bl)}. Move money into it, or pay some bills from another account.</p></div>`:''}).join('');
  return bar(1)+`<div class="tot"><span>Bills still to pay<br><span class="mu">${esc(ml(M))}, arrears included</span></span><b>${fmt(B.left)}</b></div>
  <div class="g"><div>This month<b>${fmt(B.due)}</b></div><div>Arrears from past months<b class="${B.ar>0?'red':''}">${fmt(B.ar)}</b></div><div>Paid so far<b class="grn">${fmt(B.paid)}</b></div><div>Still to pay<b class="red">${fmt(B.left)}</b></div></div>
- <p class="mu">Bills are what you pay every month (rent, electricity, water, school fees, internet, chama). Whatever is not paid moves to the next month as <b>arrears</b> until it is cleared.</p>${warn}
+ <p class="mu">Paid every month. Unpaid amounts carry forward as <b>arrears</b>.</p>${warn}
  <div class="r"><button class="b" onclick="openF('bill')">+ Add bill</button><button class="s" onclick="openB('bill')">+ Add several</button></div>`+
  (L.length?'<div class="dg">'+L.map(card).join('')+'</div>':'<p class="mu">No bills for this month.</p>')+
  (other.length?`<details class="fold"${fk('bill-oth')}><summary><span>Other bills (not started, or ended and cleared) · ${other.length}</span></summary>${other.map(b=>`<div class="c"><div class="row"><b>${esc(b.item)}</b><b>${fmt(b.amt)}</b></div><div class="mu">From ${esc(b.start||'')}${b.end?' to '+esc(b.end):''}</div><div class="act"><button class="s" onclick="openF('bill','${b.id}')">Edit</button><button class="s dl" onclick="del('bill','${b.id}')">Delete</button></div></div>`).join('')}</details>`:'')}
@@ -495,7 +497,7 @@ function planView(){const M=curM(),P=planM(),cur=P.P.filter(b=>!pCarried(b)),car
   <div class="act">${lf>0?`<button class="b" onclick="spendPlan('${b.id}')">+ Spent on it</button>`:''}${lf>0&&live?`<button class="s" onclick="dropPlan('${b.id}',1)">Drop it</button>`:''}${b.drop?`<button class="s" onclick="dropPlan('${b.id}',0)">Bring back</button>`:''}<button class="s" onclick="openF('bud','${b.id}')">Edit</button><button class="s dl" onclick="del('bud','${b.id}')">Delete</button></div></div>`};
  const grpM=L=>Object.entries(L.reduce((o,b)=>{const m=mOf(b)||'Undated';(o[m]=o[m]||[]).push(b);return o},{}));
  return bar(1)+goalsBlock()+`<h2>Plan</h2><div class="tot"><span>Plan still needs<br><span class="mu">${esc(ml(M))}${P.car?', carried items included':''}</span></span><b>${fmt(P.need)}</b></div>${gapBox()}
- <p class="mu">Plan is for things you intend to do or buy at a certain time (fees for next term, a phone, a trip, a project). Anything not done by its month is carried forward to the next months until you do it or drop it.</p>
+ <p class="mu">Things to do or buy later. Unfinished items carry forward.</p>
  <div class="r"><button class="b" onclick="openF('bud')">+ Add plan</button><button class="s" onclick="openB('bud')">+ Add several</button></div>`+
  (car.length?`<details class="fold" open${fk('pl-car')}><summary><span>Carried forward from past months · ${car.length}</span><b class="red">${fmt(sum(car,pLeft))}</b></summary><div class="dg">${car.map(b=>card(b,1)).join('')}</div></details>`:'')+
  `<details class="fold" open${fk('pl-cur')}><summary><span>${esc(ml(M))} · ${cur.length}</span><b>${fmt(sum(cur,b=>n(b.amt)))}</b></summary>${cur.length?'<div class="dg">'+cur.map(b=>card(b,1)).join('')+'</div>':'<p class="mu">Nothing planned for this month.</p>'}</details>`+
@@ -524,8 +526,8 @@ function repBlock0(){
  const row=(l,v,c,b)=>`<div class="row" style="padding:5px 0${b?';border-top:1px solid var(--ln);margin-top:4px;padding-top:8px':''}"><span>${b?'<b>'+l+'</b>':l}</span><b class="${c||''}">${fmt(v)}</b></div>`;
  const sec=(k,t,body,open)=>`<details class="fold"${open?' open':''}${fk('rep',k)}><summary><span>${t}</span></summary><div class="c">${body}</div></details>`;
  const leftAfter=H.tot-B.left-P.need;
- return `<h2>My money report</h2><div class="r"><button class="b" onclick="pdfReport()">Download PDF report</button></div><p class="mu">Period: <b>${esc(per)}</b>. Bills and plan show ${esc(ml(BM))}. Change the month at the top.</p>`+
- sec('health','My money health',healthBlock(),1)+sec('ins','Money Assistant: what your records show',(insights().map(insRow).join('')||'<p class="mu">Nothing to point out yet. Keep recording.</p>')+'<p class="mu" style="margin:8px 0 0">Only facts from your own records. It never suggests borrowing or investing.</p>',1)+sec('have','1. What I have',H.L.map(x=>row(esc(x.a.name)+' <span class="mu">('+esc(akN(x.a.kind))+')</span>',x.b,x.b<0?'red':'')).join('')+(D.acc.length&&!(H.ui.length+H.ue.length)?'':row('Not linked to an account',H.un))+row('Money I have now',H.tot,'',1)+row('Assets (value)',at)+row('Money owed to me',owed,'grn')+row('Money I owe',owe,'red')+row('What I am worth',H.tot+at+owed-owe,H.tot+at+owed-owe<0?'red':'grn',1),1)+
+ return `<h2>My money report</h2><div class="r"><button class="b" onclick="pdfReport()">Download PDF report</button></div><p class="mu">Period: <b>${esc(per)}</b></p>`+
+ sec('health','My money health',healthBlock(),1)+sec('ins','Money Assistant: what your records show',(insights().map(insRow).join('')||'<p class="mu">Nothing to point out yet. Keep recording.</p>')+'<p class="mu" style="margin:8px 0 0"></p>',1)+sec('have','1. What I have',H.L.map(x=>row(esc(x.a.name)+' <span class="mu">('+esc(akN(x.a.kind))+')</span>',x.b,x.b<0?'red':'')).join('')+(D.acc.length&&!(H.ui.length+H.ue.length)?'':row('Not linked to an account',H.un))+row('Money I have now',H.tot,'',1)+row('Assets (value)',at)+row('Money owed to me',owed,'grn')+row('Money I owe',owe,'red')+row('What I am worth',H.tot+at+owed-owe,H.tot+at+owed-owe<0?'red':'grn',1),1)+
  sec('in','2. Money in: where it came from',row('Total income',sum(I,r=>n(r.amt)),'',1)+row('Received',got,'grn')+row('Still to receive',pend)+'<p class="mu" style="margin:10px 0 0"><b>By source</b></p>'+bars(src,'grn')+(D.acc.length?'<p class="mu" style="margin:10px 0 0"><b>Received into</b></p>'+bars(inAcc,'grn'):''))+
  sec('out','3. Money out: how I spent it',row('Total spent',spent,'',1)+row('Paid',paidOut)+row('On credit (not yet paid)',spent-paidOut,'red')+'<p class="mu" style="margin:10px 0 0"><b>By kind of spending</b></p>'+bars(cat,'red')+(D.acc.length?'<p class="mu" style="margin:10px 0 0"><b>Paid from which account</b></p>'+bars(byAcc,'red'):''))+
  sec('bill','4. Bills · '+esc(ml(BM)),B.L.length?`<div style="overflow-x:auto"><table class="rt"><thead><tr><th>Bill</th><th>This month</th><th>Arrears</th><th>Paid</th><th>To pay</th></tr></thead><tbody>${B.L.map(({b,s})=>`<tr onclick="openF('bill','${b.id}')"><td>${esc(b.item)}<br><small class="mu">${esc(accN(b.acc))}</small></td><td>${fmt(s.due)}</td><td class="${s.carried>0?'red':''}">${fmt(Math.max(0,s.carried))}</td><td>${fmt(s.paid)}</td><td class="${s.left>0?'red':'grn'}">${s.left>0?fmt(s.left):'✓'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${fmt(B.due)}</td><td>${fmt(B.ar)}</td><td>${fmt(B.paid)}</td><td>${fmt(B.left)}</td></tr></tfoot></table></div>`:'<p class="mu">No bills recorded.</p>')+
@@ -562,7 +564,7 @@ function goalCard(g,small){const sv=gSaved(g),t=n(g.amt),p=t?Math.min(100,sv/t*1
 function goalsBlock(){const G=D.goal,tot=sum(G,g=>n(g.amt)),sv=sum(G,gSaved);
  const by={};G.forEach(g=>{if(g.acc)by[g.acc]=(by[g.acc]||0)+gSaved(g)});
  const warn=Object.entries(by).map(([a,v])=>{const b=accBal(a);return b+0.5<v?`<div class="c" style="border-color:var(--am)"><b class="amb">⚠ ${esc(accN(a))} has ${fmt(b)}, but your goals say ${fmt(v)} is saved there.</b><p class="mu">Some goal money may have been spent. Record a "Take out" on the goal, or check the account.</p></div>`:''}).join('');
- return `<h2>Savings goals</h2><p class="mu">Money you are building up: emergency fund, school fees, business capital, a plot. Keep it in a savings account (SACCO, bank, savings) and tap <b>+ Save money</b> each time you put money in.</p>
+ return `<h2>Savings goals</h2><p class="mu">Money you are building up. Tap <b>+ Save money</b> each time you add to it.</p>
  ${G.length?`<div class="tot"><span>Saved for my goals</span><b>${fmt(sv)} <small style="font-size:13px">of ${fmt(tot)}</small></b></div>`:''}${warn}
  <div class="r"><button class="b" onclick="openF('goal')">+ Add goal</button></div>`+'<div class="dg">'+G.slice().sort((a,b)=>gLeft(b)-gLeft(a)).map(g=>goalCard(g)).join('')+'</div>'}
 function goalHome(){if(!D.goal.length)return '';return hFold('goal','🎯','My savings goals',fmt(sum(D.goal,gSaved))+' of '+fmt(sum(D.goal,g=>n(g.amt))),'',D.goal.map(g=>goalCard(g,1)).join(''),"dashGo('bud')",'Open Goals & Plan')}
@@ -622,7 +624,7 @@ function fiveQ(){
   L.push(`<div class="row" style="padding:4px 0"><span>${lbl}</span><b class="${same?'':better?'grn':'red'}">${same?'= same':better?'✓ better':'✗ worse'}</b></div><div class="mu" style="font-size:12px;margin-top:-4px">${fmt(a)} now vs ${fmt(b)} in ${esc(ml(PM))}</div>`)};
  cmp('Spending',A.spent,B.spent,false);cmp('Kept (received − paid out)',A.kept,B.kept,true);cmp('Saved',A.saved,B.saved,true);
  const arN=O.ar;
- const verdict=!B.cnt?`<p class="mu">There is nothing recorded for ${esc(ml(PM))} yet. Keep recording, and next month this shows if you are improving.</p>`:
+ const verdict=!B.cnt?`<p class="mu">Nothing recorded for ${esc(ml(PM))} yet.</p>`:
   `<p style="margin:0 0 6px;font-weight:700" class="${good>bad?'grn':bad>good?'red':'amb'}">${good>bad?'You are doing better than last month.':bad>good?'You are doing worse than last month.':'About the same as last month.'}</p>`;
  const q5=verdict+(B.cnt?L.join(''):'')+(arN>0?`<div class="mu" style="margin-top:6px">Bill arrears of <b class="red">${fmt(arN)}</b> are holding you back. Clear them first.</div>`:'')+(isCur&&B.cnt?`<div class="mu" style="font-size:12px;margin-top:6px">Compared up to day ${+cut} of each month, so it is fair.</div>`:'');
  const pS=sum(P,x=>x.a),v5=!B.cnt?['—','mu']:good>bad?['Better ✓','grn']:bad>good?['Worse','red']:['Same','amb'];
@@ -646,35 +648,35 @@ function health(){
  // 1 spending compared with income
  let S1=A,lb=ml(M);const PS=mStats(PM);if(M===curMo()&&+today().slice(8)<10&&(PS.got||PS.spent)){S1=PS;lb=ml(PM)}
  const out1=S1.got-S1.kept;
- if(!S1.got&&!out1)add('Spending compared with income',-1,`Nothing recorded for ${lb}.`,'Record the money you receive and spend, even small amounts.');
- else if(!S1.got)add('Spending compared with income',0,`In ${lb} you paid out ${fmt(out1)} but recorded no money received.`,'Record all money you receive, even small daily amounts.');
+ if(!S1.got&&!out1)add('Spending compared with income',-1,`Nothing recorded for ${lb}.`,'Record money in and out.');
+ else if(!S1.got)add('Spending compared with income',0,`In ${lb} you paid out ${fmt(out1)} but recorded no money received.`,'Record all money you receive.');
  else{const r=out1/S1.got;add('Spending compared with income',r<=.8?2:r<=1?1:0,`In ${lb} you paid out ${fmt(out1)} of the ${fmt(S1.got)} you received (${Math.round(r*100)}%).`,
-  r<=.8?'Good: part of what came in stayed with you.':r<=1?'Almost everything went out. Try to keep at least 1 shilling in every 10.':'You paid out more than you received. Start by cutting your biggest kind of spending.')}
+  r<=.8?'Good: some money stayed with you.':r<=1?'Try to keep 1 in every 10 shillings.':'Cut your biggest spending first.')}
  // 2 savings consistency
- if(!svAcc().size)add('Saving regularly',0,'You have no savings account or savings goal yet.','In Accounts add your SACCO or savings account, or add a goal in Goals & Plan, then save a little every month.');
+ if(!svAcc().size)add('Saving regularly',0,'No savings account or goal yet.','Add one and save a little monthly.');
  else{const k=last3.filter(s=>s.saved>0).length,now=A.saved>0,lv=k>=2&&(now||k===3)?2:k>=1||now?1:0;
   add('Saving regularly',lv,`You put money into savings in ${k} of the last 3 months${now?', and '+fmt(A.saved)+' this month':' and nothing yet this month'}.`,
-  lv===2?'Keep it up: saving a little every month matters more than saving a lot once.':'Pick a small amount you can manage and move it to savings as soon as money comes in.')}
+  lv===2?'Keep it up.':'Save a little as soon as money comes in.')}
  // 3 debt burden
- if(O.tot<=0)add('What I owe',2,'You do not owe anyone, and no bills are in arrears.','Keep it that way: avoid buying on credit for things you can wait for.');
- else if(!avgInc)add('What I owe',1,`You owe ${fmt(O.tot)}.`,'Record your income so the app can compare what you owe with what you earn.');
+ if(O.tot<=0)add('What I owe',2,'No debts or arrears.','Avoid credit for things that can wait.');
+ else if(!avgInc)add('What I owe',1,`You owe ${fmt(O.tot)}.`,'Record income to compare.');
  else{const r=O.tot/avgInc;add('What I owe',r<=.3?2:r<=1?1:0,`You owe ${fmt(O.tot)}. That is ${Math.round(r*100)}% of a normal month’s income (${fmt(Math.round(avgInc))}).`,
-  r<=.3?'Manageable. Keep paying on time.':'Pay overdue amounts first, then the smallest debt. Avoid new credit until this comes down.')}
+  r<=.3?'Manageable. Keep paying on time.':'Pay overdue first. Avoid new credit.')}
  // 4 bills on time and sticking to the plan
  const B=billsM(curMo()),mon=sum(D.bill.filter(b=>bState(b).act),b=>n(b.amt)),over=D.bud.filter(b=>mOf(b)===M&&pSpent(b)>n(b.amt));
- if(!D.bill.length&&!D.bud.length)add('Bills and plan',-1,'No bills or plan recorded yet.','Add your monthly bills (rent, electricity, fees) so the app can tell you when they are due.');
+ if(!D.bill.length&&!D.bud.length)add('Bills and plan',-1,'No bills or plan recorded yet.','Add bills to get due-date reminders.');
  else{const lv=B.ar<=0&&!over.length?2:B.ar<=mon&&over.length<=1?1:0;
   add('Bills and plan',lv,(B.ar>0?`Bill arrears of ${fmt(B.ar)} are carried from past months.`:'No bill arrears.')+(over.length?` You spent more than planned on ${over.map(b=>b.item).join(', ')}.`:''),
-  lv===2?'Good: bills are up to date.':'Clear arrears first; they grow every month they are not paid.')}
+  lv===2?'Good: bills are up to date.':'Clear arrears first.')}
  // 5 ability to meet upcoming payments
- if(!payU)add('Ready for coming payments',D.bill.length||D.debt.length?2:-1,'Nothing to pay in the next 30 days.',D.bill.length?'Good.':'Add bills and debts with due dates to see what is coming.');
+ if(!payU)add('Ready for coming payments',D.bill.length||D.debt.length?2:-1,'Nothing to pay in the next 30 days.',D.bill.length?'Good.':'Add due dates to see what is coming.');
  else{const r=H.tot/payU;add('Ready for coming payments',r>=1.2?2:r>=1?1:0,`You have ${fmt(H.tot)}, and ${fmt(payU)} is due in the next 30 days.`,
-  r>=1.2?'You can cover them and still have some left.':r>=1?'Just enough. Avoid extra spending until they are paid.':`Short by ${fmt(payU-H.tot)}. ${O.owed+O.pend>0?'Follow up the '+fmt(O.owed+O.pend)+' others owe you, and cut':'Cut'} or move plan items.`)}
+  r>=1.2?'You can cover them.':r>=1?'Just enough. Avoid extra spending.':`Short by ${fmt(payU-H.tot)}. ${O.owed+O.pend>0?'Follow up the '+fmt(O.owed+O.pend)+' others owe you, and cut':'Cut'} or move plan items.`)}
  return R}
-function healthSay(R){if(!D.inc.length&&!D.exp.length)return['Not enough records yet. Record money in and out for a few days.','mu'];const g=R.filter(x=>x.lvl===2).length,b=R.filter(x=>x.lvl===0).length,k=R.filter(x=>x.lvl>=0).length;
+function healthSay(R){if(!D.inc.length&&!D.exp.length)return['Not enough records yet.','mu'];const g=R.filter(x=>x.lvl===2).length,b=R.filter(x=>x.lvl===0).length,k=R.filter(x=>x.lvl>=0).length;
  return !k?['Not enough records yet','mu']:b===0&&g>=k-1?['Your money is in good shape','grn']:b>=2?['Your money needs attention','red']:['Your money is fair, with some things to fix','amb']}
 function healthBlock(){const R=health(),v=healthSay(R);
- return `<p style="font-weight:700;margin:0 0 6px" class="${v[1]}">${v[0]}</p>`+R.map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--ln)"><div class="row"><b>${x.name}</b><b class="${HL[x.lvl][1]}">${HL[x.lvl][0]}</b></div><div>${x.txt}</div><div class="mu">${x.tip}</div></div>`).join('')+'<p class="mu" style="margin:8px 0 0">Worked out only from what you have recorded. The more you record, the more accurate it is.</p>'}
+ return `<p style="font-weight:700;margin:0 0 6px" class="${v[1]}">${v[0]}</p>`+R.map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--ln)"><div class="row"><b>${x.name}</b><b class="${HL[x.lvl][1]}">${HL[x.lvl][0]}</b></div><div>${x.txt}</div><div class="mu">${x.tip}</div></div>`).join('')+'<p class="mu" style="margin:8px 0 0">Based on your records.</p>'}
 function healthHome(){const R=health(),v=healthSay(R);if(!TB.some(t=>D[t].length))return '';
  const bad=R.filter(x=>x.lvl===0).length;return hFold('hlth','♥','My money health',bad?bad+' need attention':'Good ✓',bad?'red':'grn',`<p style="margin:0 0 6px;font-weight:700" class="${v[1]}">${v[0]}</p>${R.map(x=>`<div class="row" style="padding:3px 0"><span>${x.name}</span><b class="${HL[x.lvl][1]}" style="font-size:13px">${HL[x.lvl][0]}</b></div>`).join('')}`,"OPEN.set('more|rep|health',true);dashGo('more')",'See why and what to do')}
 
@@ -729,7 +731,7 @@ function quickView(){const f=S.f,X=f.k==='inc',A=(X?D.inc:D.exp).slice().sort((a
  <div class="chips">${ch.map(c=>`<button type="button" class="chip" onclick="document.getElementById('q_nm').value=this.textContent">${esc(c)}</button>`).join('')}</div>
  ${D.acc.length?`<label for="q_acc">${X?'Into which account?':'Paid from which account?'}</label>${accSel('q_acc',f.acc!==undefined?f.acc:lastAcc(f.k))}`:''}
  <div class="r" style="margin-top:12px"><button class="b" onclick="quickSave()">Save</button><button class="s" onclick="closeF()">Cancel</button></div>
- <p class="mu" style="margin-bottom:0">Saved with today’s date, fully paid. For credit, another date, a bill or a plan item, use the <a href="#" onclick="qFull();return false">full form</a>.</p></div>`}
+ <p class="mu" style="margin-bottom:0">Saved today as fully paid. For more options, use the <a href="#" onclick="qFull();return false">full form</a>.</p></div>`}
 function qVals(){const a=n((document.getElementById('q_amt')||{}).value),nm=((document.getElementById('q_nm')||{}).value||'').trim(),e=document.getElementById('q_acc');let ac=e?e.value:'';if(ac==='__new')ac='';return{a,nm,ac}}
 function qFull(){const f=S.f,v=qVals(),X=f.k==='inc';S.f=null;openF(f.k,null,{amt:v.a||'',[X?'src':'item']:v.nm,acc:v.ac})}
 async function quickSave(){const f=S.f,X=f.k==='inc',v=qVals();
@@ -833,11 +835,21 @@ function bar(m){if(!m)return '';const now=curMo(),fm=firstMo(),from=fm<addM(now,
 function dashGo(v,cat=''){S.v=v;S.f=null;S.cat=cat;S.src='';go();scrollTo(0,0)}
 function sourceGo(v){S.src=decodeURIComponent(v);S.v='inc';S.f=null;go()}
 function categoryGo(v){dashGo('exp',decodeURIComponent(v))}
+// ===== Reports: settings cards fold into one line each (title + status), like Home =====
+const SFOLD={'Download my report':()=>'PDF · Excel','Reports (Excel style)':()=>'','Currency':()=>D.cur||'KSh','My subscription':()=>{const d=window.subDays&&subDays();return d==null?'':d+' days left'},'Help & contact':()=>'Guide · Contact','Reviews':()=>RV&&RV.count?RV.avg.toFixed(1)+' ★ ('+RV.count+')':'','Reminders':()=>remOn()?'On':'Off','App lock':()=>{try{return lon()?'On':'Off'}catch(e){return ''}},'Backup to email':()=>gget('on')==='1'?(GSTAT==='ok'?'✓ Backed up':'On'):'Off','Backup & restore':()=>D.lastBackup?'Last: '+dShow(ymd(new Date(D.lastBackup))):'Not yet'};
+function foldSettings(){
+ const v=$('#v');[...v.children].filter(e=>e.tagName==='H2'&&SFOLD[e.textContent.trim()]).forEach(h=>{
+  const t=h.textContent.trim(),d=document.createElement('details');d.className='fold hf';d.dataset.k='s|'+t;if(h.id)d.id=h.id;
+  let st='';try{st=SFOLD[t]()||''}catch(e){}
+  d.innerHTML=`<summary><span class="ht">${esc(t)}</span>${st?`<b class="sst">${esc(st)}</b>`:''}</summary>`;
+  h.replaceWith(d);let n=d.nextElementSibling;
+  while(n&&n.tagName!=='H2'&&n.tagName!=='DETAILS'){const x=n.nextElementSibling;d.appendChild(n);n=x}})}
 function render(){if(LOCKED)return;migrate();
  $('#v').className=S.f?'frm':'vw';
  const NI={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',inc:'<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',exp:'<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>',bud:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',debt:'<path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/>',acc:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/>',bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',more:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
  $('#nv').innerHTML=TABS.map(t=>`<button class="${S.v===t[0]?'on':''}" onclick="S.v='${t[0]}';S.f=null;go();scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true">${NI[t[0]]||''}</svg><span class="tl">${t[1]}</span><span class="ts">${({inc:'Income',exp:'Spent',bud:'Goals'})[t[0]]||t[1]}</span></button>`).join('');
  $('#v').innerHTML=S.f?formView():({home,acc:accView,bill:billView,inc:()=>bar(1)+list('inc',1),exp:()=>list('exp'),bud:planView,debt,more})[S.v]();
+ if(S.v==='more'&&!S.f)try{foldSettings()}catch(e){}
  $('#v').querySelectorAll('details[data-k]').forEach(d=>{const k=S.v+'|'+d.dataset.k;if(OPEN.has(k))d.open=OPEN.get(k)});fabSync();
 }
 document.addEventListener('keydown',e=>{if(!S.f)return;if(e.key==='Escape'){closeF();return}
@@ -929,7 +941,7 @@ function bud(k,nb){
  <div class="act">${live?`<button class="s" onclick="recFromPlan('${k}','${b.id}')">${X?'+ Received':'+ Spent'}</button>`:''}${X&&left>0?`<button class="s" onclick="receiveExpected('${b.id}')">Mark received</button>`:''}<button class="s" onclick="openF('${k}','${b.id}')">Edit</button><button class="s dl" onclick="del('${k}','${b.id}')">Delete</button></div></div>`};
  return (nb?'':bar(1))+`${nb?'':`<div class="tot"><span>${X?'Expected income':'Budget'} for ${esc(curM())}</span><b>${fmt(sum(B,b=>n(b.amt)))}</b></div>`}
  ${X?'':gapBox()}<div class="r"><button class="b" onclick="openF('${k}')">+ Add ${X?'expected income':'item'}</button><button class="b" onclick="openB('${k}')">+ Add several</button></div>
- <p class="mu">${X?'Tip: use the same source name when you record income, and it is ticked off here.':'Tip: use the same item name when you record spending, and it shows here.'}</p>`+
+ <p class="mu">Tip: use the same name each time.</p>`+
  `<details class="fold"${fk(k+'-this')}><summary>${X?'Expected payments':'This month’s budget items'} · ${B.length} records <span style="margin-left:auto">${fmt(sum(B,b=>n(b.amt)))}</span></summary>`+(B.map(b=>card(b,1)).join('')||`<p class="mu">Nothing ${X?'expected':'budgeted'} for this month.</p>`)+`</details>`+(all.length?'<details class="fold"'+fk(k+'-oth')+'><summary><span>Other months · '+all.length+'</span><b>'+fmt(sum(all,b=>n(b.amt)))+'</b></summary><div class="fold-body">'+Object.entries(all.reduce((o,b)=>{const m=(b.date||'Undated').slice(0,7);(o[m]=o[m]||[]).push(b);return o},{})).sort((a,b)=>b[0].localeCompare(a[0])).map(([m,L])=>`<details class="fold sub"${fk(k+'-om',m)}><summary>${esc(m)} · ${L.length} <span style="margin-left:auto">${fmt(sum(L,b=>n(b.amt)))}</span></summary>${L.map(b=>card(b,0)).join('')}</details>`).join('')+'</div></details>':'');
 }
 function debt(){
@@ -1121,8 +1133,8 @@ function xlTable(sh){
  return `<div class="xlw"><table class="xl"><thead><tr class="ltr"><th class="rn"></th>${sh.cols.map((c,j)=>`<th>${L(j)}</th>`).join('')}</tr><tr><th class="rn">1</th>${sh.cols.map(c=>`<th class="hd">${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${sh.rows.map((r,i)=>`<tr class="${r.tone||''}" ${r.id?`onclick="openF('${r.t||sh.t}','${r.id}')"`:''}><td class="rn">${i+2}</td>${sh.cols.map((c,j)=>cell(c,r.v[j])).join('')}</tr>`).join('')||`<tr><td class="rn">2</td><td colspan="${sh.cols.length}" class="mu">No records for this period.</td></tr>`}</tbody><tfoot><tr><td class="rn">${sh.rows.length+2}</td>${sh.cols.map((c,j)=>j===0?'<td><b>TOTAL</b></td>':c.sum?`<td class="num"><b>${nf(tot[j])}</b></td>`:'<td></td>').join('')}</tr></tfoot></table></div>`}
 function xlBlock(){
  const SH=xlSheets(),cur=SH.find(x=>x.name===S.rs)||SH[0];
- return `<h2>Download my report</h2><div class="r"><button class="b" onclick="pdfReport()">PDF report</button><button class="b" onclick="xlsx()">Excel file (.xlsx)</button></div><p class="mu">PDF: when the print screen opens, choose <b>Save as PDF</b> (or a printer). It works without internet.</p><h2>Reports (Excel style)</h2>
- <p class="mu">Showing: ${S.m||'all months'}. The Excel file has the same period, with a Summary sheet, totals and filters. Tap any row to edit it.</p>
+ return `<h2>Download my report</h2><div class="r"><button class="b" onclick="pdfReport()">PDF report</button><button class="b" onclick="xlsx()">Excel file (.xlsx)</button></div><p class="mu">PDF: choose <b>Save as PDF</b> on the print screen.</p><h2>Reports (Excel style)</h2>
+ <p class="mu">Showing: ${S.m||'all months'}. Tap a row to edit.</p>
  ${xlTable(cur)}<div class="xltabs">${SH.map(x=>`<button class="${x===cur?'on':''}${x.name==='Debts'?' dt':''}" onclick="S.rs='${x.name}';go()">${x.name} <span>${x.rows.length}</span></button>`).join('')}</div>`}
 
 /* real .xlsx writer: no library, no internet */
@@ -1188,14 +1200,14 @@ function more(){
  const I=D.inc.filter(inM),E=D.exp.filter(inM),Q=D.debt.filter(r=>!S.m||!r.due||(r.due||'').slice(0,7)===S.m||n(r.amt)-n(r.paid)>0);
  const got=sum(I,r=>n(r.paid)),spent=sum(E,r=>n(r.paid)),bal=r=>Math.max(0,n(r.amt)-n(r.paid));
  const owed=Q.filter(r=>r.kind==='owed'&&bal(r)>0),owe=Q.filter(r=>r.kind==='owe'&&bal(r)>0),due=r=>r.due?'Due '+r.due:'No due date';
- return bar(true)+'<div class="rwide">'+repBlock()+'</div>'+xlBlock()+``+helpFold()+`
- <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Shown on every amount in the app. Changing it does not convert your amounts, it only changes the sign.</p></div>
- ${subCard()}<h2>Help &amp; contact</h2><div class="c"><p class="mu" style="margin-top:0">Money Toolkit 1.0 · Questions, a problem, or an idea for the app? Cyrus is happy to help.</p><button class="s" style="margin:0 8px 8px 0" onclick="showGuide()">📘 Read the guide</button>${isApp()?'':'<button class="s" style="margin:0 8px 8px 0" onclick="installApp()">📲 Install app</button>'}<button class="b" onclick="contactBox()">Contact Cyrus · 0720 872 582</button></div>${revCard()}${remCard()}${lockCard()}${syncCard()}
- <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup every week and keep the file safe (send it to yourself on WhatsApp or save it on Google Drive).</p>
+ return bar(true)+'<div class="rwide">'+repBlock()+'</div>'+xlBlock()+`
+ <h2>Currency</h2><div class="c"><label for="cur">Choose your money</label><select id="cur" onchange="setCur(this.value)">${curOpts(D.cur)}</select><p class="mu">Changes only the sign shown on amounts.</p></div>
+ ${subCard()}<h2>Help &amp; contact</h2><div class="c"><p class="mu" style="margin-top:0">Money Toolkit 1.0 · Questions or ideas? Cyrus is happy to help.</p><button class="s" style="margin:0 8px 8px 0" onclick="showGuide()">📘 Read the guide</button>${isApp()?'':'<button class="s" style="margin:0 8px 8px 0" onclick="installApp()">📲 Install app</button>'}<button class="b" onclick="contactBox()">Contact Cyrus · 0720 872 582</button></div>${revCard()}${remCard()}${lockCard()}${syncCard()}
+ <h2>Backup &amp; restore</h2><div class="c"><p class="mu">Save a backup file weekly and keep it safe.</p>
  <button class="b" onclick="backup()">Save backup (keeps everything)</button>
  <button class="s" onclick="csv()">Send records to Excel</button>
  <label>Restore from a saved backup file</label><input type="file" accept=".json,application/json" onchange="restore(this)">
- <p class="mu">Import replaces the current records on this device. Export your current backup first.</p></div>`;
+ <p class="mu">Restoring replaces the records on this phone.</p></div>`;
 }
 const ESS={acc:['name','kind','amt'],ast:['item','amt'],bill:['item','amt','acc'],tr:['from','to','amt','goal','date'],goal:['item','amt','acc','date'],inc:['src','amt','paid','acc'],exp:['item','cat','amt','paid','acc'],bud:['item','amt','date','acc'],xin:['item','amt','rec'],debt:['kind','person','phone','amt']};
 function wrapF(t,L,extra){const a=L.filter(x=>ESS[t].includes(x.k)).map(x=>x.h).join(''),b=L.filter(x=>!ESS[t].includes(x.k)).map(x=>x.h).join('');return a+`<details class="fold sub"${fk('more-'+t)}><summary>${({bud:'Note (optional)',xin:'Date (optional)',bill:'Due day, months, note (optional)',acc:'Date and note (optional)',ast:'Date and note (optional)',tr:'Note (optional)',goal:'Already saved, note (optional)',exp:'Date, bill or plan, balance, note (optional)'})[t]||'Date (optional), balance, note'}</summary><div style="padding:0 4px 8px">${b}${extra}</div></details>`}
@@ -1204,8 +1216,7 @@ function homeTop(){return syncBanner()+homeTop0()}
 function homeTop0(){const has=TB.some(t=>D[t].length),old=D.lastBackup?(Date.now()-D.lastBackup)/864e5:999;
  return curCard()+
  
- (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Your last backup is ${D.lastBackup?'more than 2 weeks old':'not done yet'}. Save one now so you never lose your records.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
-function helpFold(){return `<details class="fold help"${fk('help')}><summary>How to use this app (tap to read)</summary><div class="c"><ul style="padding-left:18px;margin:0"><li><b>Home</b>: your balance at a glance. Tap any figure to see the records.</li><li><b>Money In</b>: record money you receive. Part-paid? Type the amount received; the balance shows as pending.</li><li><b>Money Out</b>: record spending. If you bought on credit, type only what you paid.</li><li><b>Accounts</b>: add each place you keep money (M-Pesa, bank, SACCO, cash) and what is in it today. Then every Money In and Money Out names its account, so you always see what is left in each. Use <b>Move money</b> when you shift money between accounts. Add your <b>assets</b> here too.</li><li><b>Bills</b>: what you pay every month and which account pays it. Unpaid amounts move to the next month as <b>arrears</b>.</li><li><b>+ button</b>: record money in or out in seconds. Tap one of your usual names instead of typing.</li><li><b>Money Assistant</b> and <b>Money health</b> on Home: what your own records show, and what to fix first.</li><li><b>Savings goals</b> (in Goals &amp; Plan): set a target, choose the account where the money is kept, and tap <b>+ Save money</b> each time you put money in.</li><li><b>Plan</b>: things you intend to do or buy at a certain time. Unfinished items are carried forward until done or dropped.</li><li><b>Debts</b>: money you owe and money owed to you. Use <b>+ Payment</b> for part payments.</li><li><b>Reports</b>: summaries, backup and restore.</li><li><b>Month box</b>: pick a month to see only that month. Clear it to see everything.</li><li><b>Reminder</b>: on Debts, tap <b>WhatsApp reminder</b> under someone who owes you. Write your own message, then send.</li><li><b>Wrong entry?</b> Tap <b>Edit</b> or <b>Delete</b> under it.</li></ul></div></details>`}
+ (has&&old>14?`<div class="c" style="border-color:var(--gd)"><b>Save your records</b><p class="mu">Last backup: ${D.lastBackup?'over 2 weeks ago':'none yet'}.</p><button class="b" onclick="backup()">Save backup now</button></div>`:'')}
 function restore(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d!=='object'||!TB.some(k=>Array.isArray(d[k])))throw 0;if(await uiConfirm('Replace all current records with this backup? Export your current backup first if needed.'+(gget('on')==='1'?'\n\nEmail backup is ON: your email backup will also be updated.':''))){D=Object.assign({inc:[],exp:[],bud:[],xin:[],debt:[],acc:[],ast:[],bill:[],tr:[],goal:[],cur:'KSh'},d);TB.forEach(t=>{D[t]=Array.isArray(D[t])?D[t]:[];D[t].forEach(r=>{delete r.scope;delete r.who;delete r.costs;});});delete D.ids;save();S.who='';S.m='';go();uiAlert('Backup imported successfully.')}}catch(e){uiAlert('That is not a valid PREPFIX JSON backup.')}};rd.readAsText(f)}
 // ===== Backup by email: the user's records are kept safe under their email, restored on any phone with a code sent to that email =====
 const PH=window.__PH||'';
@@ -1346,15 +1357,15 @@ function syncBanner(){
  if(gget('on')==='1')return `<p class="mu" style="margin:4px 0">☁ <span class="gst">${esc(STXT[GSTAT]||'')}</span> ${sb}</p>`;
  if(gget('dis')==='1')return '';
  const has=TB.some(t=>D[t].length);
- return `<div class="c" style="border-color:var(--gd)"><b>${has?'Keep your records safe':'New phone?'}</b><p class="mu">${has?'Back up your records to your email. If you lose or change your phone, you get them back with a code sent to your email.':'Restore your records from your email backup: type the email you used, then the code we send you.'}</p><div class="act"><button class="b" onclick="gOn()">${has?'Back up to my email':'Restore from email'}</button><button class="s" onclick="gDis()">Not now</button></div></div>`}
+ return `<div class="c" style="border-color:var(--gd)"><b>${has?'Keep your records safe':'New phone?'}</b><p class="mu">${has?'Back up to your email. Get your records back on any phone.':'Restore your records with your email.'}</p><div class="act"><button class="b" onclick="gOn()">${has?'Back up to my email':'Restore from email'}</button><button class="s" onclick="gDis()">Not now</button></div></div>`}
 function subCard(){const d=window.subDays&&subDays(),e=window.subExp&&subExp();if(d==null)return '';if(window.FX&&!FX.fresh()&&!FX.tried())FX.get(()=>{if(FX.fresh()&&S.v==='more'&&!S.f)go()});
  const cls=d<=7?'x':d<=30?'w':'',dt=new Date(e).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
  return `<h2>My subscription</h2><div class="c sub ${cls}"><div class="big ${d<=7?'red':d<=30?'amb':'grn'}">${d<=0?'Expires today':d+(d===1?' day':' days')+' left'}</div><p class="mu" style="margin:6px 0 0">Active until <b style="color:var(--tx)">${esc(dt)}</b> · $12 per year${window.FX&&FX.amount(FX.cur())?` (about ${esc(FX.fmtA(FX.cur(),FX.amount(FX.cur())))} today)`:''}</p><div class="act"><button class="b" onclick="window.stkRenew&&stkRenew()">Renew with M-Pesa</button></div></div>`}
 function syncCard(){
  const h='<h2>Backup to email</h2>';
  if(!gReady())return '';
- if(gget('on')!=='1')return h+'<div class="c"><p class="mu" style="margin-top:0">Keep your records safe under your email. They back up by themselves whenever you are online. On a new phone, sign in with your number and restore them with a code sent to your email.</p><div class="act"><button class="b" onclick="gOn()">Back up to my email</button><button class="s" onclick="gOn()">Restore from email</button></div></div>';
- return h+`<div class="c"><p style="margin-top:0"><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu" style="margin:4px 0">Email: <b>${esc(gget('em')||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Your records back up by themselves when you are online. On a new phone: sign in with this number, tap “Restore from email” and type this email.</p><div class="act">${GSTAT==='code'?'<button class="b" onclick="gOn()">Confirm email</button>':'<button class="b" onclick="syncNow(true)">Back up now</button>'}<button class="s" onclick="gOn()">Change email</button><button class="s dl" onclick="gOff()">Turn off on this phone</button></div></div>`}
+ if(gget('on')!=='1')return h+'<div class="c"><p class="mu" style="margin-top:0">Your records back up to your email by themselves. Restore them on any phone with a code.</p><div class="act"><button class="b" onclick="gOn()">Back up to my email</button><button class="s" onclick="gOn()">Restore from email</button></div></div>';
+ return h+`<div class="c"><p style="margin-top:0"><b class="gst">${esc(STXT[GSTAT]||'')}</b></p><p class="mu" style="margin:4px 0">Email: <b>${esc(gget('em')||'')}</b></p><p class="mu gls">${esc(lastTxt())}</p><p class="mu">Backs up by itself when online.</p><div class="act">${GSTAT==='code'?'<button class="b" onclick="gOn()">Confirm email</button>':'<button class="b" onclick="syncNow(true)">Back up now</button>'}<button class="s" onclick="gOn()">Change email</button><button class="s dl" onclick="gOff()">Turn off on this phone</button></div></div>`}
 
 // leaving the app (switching app, closing tab, locking phone): send unsaved changes straight away
 function flushNow(){
@@ -1433,7 +1444,7 @@ function remBox(L){
  const pay=sum(L.filter(x=>x.k==='pay'),x=>x.a),get=sum(L.filter(x=>x.k==='in'),x=>x.a);
  const d=document.createElement('div');d.className='uibox';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.innerHTML=`<div class="c uicard"><b class="uit">🔔 Reminders</b><p class="uitx" style="margin-bottom:6px">${L.length===1?'1 thing needs':L.length+' things need'} your attention${REMD()?' in the next '+REMD()+(REMD()===1?' day':' days'):' today'}.</p>${rows}${pay?`<div class="row" style="padding-top:8px"><b>To pay</b><b class="red">${fmt(pay)}</b></div>`:''}${get?`<div class="row"><b>To collect</b><b class="grn">${fmt(get)}</b></div>`:''}<div class="uib"><button type="button" class="s" data-a="set">Reminder settings</button><button type="button" class="b" data-a="ok">OK</button></div></div>`;
- const close=a=>{d.remove();if(a==='set'){S.v='more';S.f=null;go();setTimeout(()=>{const e=document.getElementById('remcard');if(e)e.scrollIntoView({block:'start'})},120)}};
+ const close=a=>{d.remove();if(a==='set'){S.v='more';S.f=null;OPEN.set('more|s|Reminders',true);go();setTimeout(()=>{const e=document.getElementById('remcard');if(e)e.scrollIntoView({block:'start'})},120)}};
  d.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)close(b.dataset.a)});
  document.body.appendChild(d);setTimeout(()=>{const b=d.querySelector('[data-a="ok"]');b&&b.focus()},30)}
 function remCheck(force){
@@ -1488,12 +1499,12 @@ function gcalLink(x){const d=x.d.replace(/-/g,''),e=ymd(new Date(new Date(x.d+'T
 function remCard(){
  const on=remOn(),nt=gget('remnote')==='1'&&notesOK()&&Notification.permission==='granted',L=remCalItems();
  const opt=[[0,'On the due day'],[1,'1 day before'],[3,'3 days before'],[7,'7 days before']].map(o=>`<option value="${o[0]}" ${REMD()===o[0]?'selected':''}>${o[1]}</option>`).join('');
- return `<h2 id="remcard">Reminders</h2><div class="c"><p class="mu" style="margin-top:0">Get reminded about bills, plan items, debts and credit before they are due, using the dates you entered.</p>
+ return `<h2 id="remcard">Reminders</h2><div class="c"><p class="mu" style="margin-top:0">Reminders before bills, plans and debts are due.</p>
  <label class="ck"><input type="checkbox" ${on?'checked':''} onchange="gset('rem',this.checked?null:'off');gset('remday',null);remSave();go()"> Show a reminder when I open the app</label>
  <label style="display:block;margin-top:8px">Remind me<select onchange="gset('remdays',this.value);gset('remday',null);remSave();go()">${opt}</select></label>
  <div class="act">${nt?'<button class="s" onclick="remNotesOff()">✓ Phone notifications on · Turn off</button>':'<button class="b" onclick="remNotesOn()">Turn on phone notifications</button>'}<button class="b" onclick="remCalAll()">Add to my calendar</button><button class="s" onclick="remCheck(true)">Show what is due now</button></div>
  ${L.length?`<details class="fold" style="margin-top:10px"><summary><span>Add one by one to Google Calendar</span><b>${L.length}</b></summary>${L.map(x=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--ln)"><span>${esc(x.t)}<br><small class="mu">${dShow(x.d)}${x.rr?' · every month':''} · ${fmt(x.a)}</small></span><a class="s" style="text-decoration:none" target="_blank" rel="noopener" href="${gcalLink(x)}">+ Calendar</a></div>`).join('')}</details>`:''}
- <p class="mu" style="font-size:12.5px;margin-bottom:0">Tip: “Add to my calendar” is the surest way to be reminded when the app is closed. Phone notifications work best on Android with the app installed.</p></div>`}
+ <p class="mu" style="font-size:12.5px;margin-bottom:0">Tip: calendar alerts work even when the app is closed.</p></div>`}
 setTimeout(()=>remCheck(),1500);
 
 // ===== App lock: (1) fingerprint / face / device screen lock (WebAuthn) OR (2) a PIN or password made in the app =====
@@ -1561,7 +1572,7 @@ function showLock(auto){
   const i=document.getElementById('lkp');if(i)i.onkeydown=e=>{if(e.key==='Enter')tryUnlock()}}
  if(pm){const i=document.getElementById('lkp');if(i)i.focus()}else if(auto)tryUnlock()}
 function lockCard(){const on=lon(),pm=!!pget();
- return '<h2>App lock</h2><div class="c"><p class="mu">Keep your records private. Open the app only with your fingerprint, face or device screen lock, or with a PIN or password you choose here. It is set on each phone separately.</p>'+
+ return '<h2>App lock</h2><div class="c"><p class="mu">Open the app only with your fingerprint, face or a PIN.</p>'+
  (on?'<p><b class="grn">✓ Lock is ON for this device'+(pm?' (PIN / password)':' (fingerprint / face / screen lock)')+'</b></p><div class="r"><button class="s" onclick="pinOn()">'+(pm?'Change PIN / password':'Use a PIN / password instead')+'</button><button class="s dl" onclick="lockOff()">Turn off lock</button></div>'
   :'<div class="r"><button class="b" onclick="lockOn()">Use fingerprint / face / screen lock</button><button class="b" onclick="pinOn()">Use a PIN or password</button></div>')+'</div>'}
 document.addEventListener('visibilitychange',()=>{
@@ -1571,7 +1582,7 @@ if(LOCKED)showLock(true);
 
 render();
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||!sessionStorage.getItem('sw0')&&!navigator.serviceWorker.controller)return;rl=true;location.reload()});
-navigator.serviceWorker.register('sw.js?v=1.0.9',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
+navigator.serviceWorker.register('sw.js?v=1.0.11',{updateViaCache:'none'}).then(r=>{r.update();sessionStorage.setItem('sw0','1')}).catch(()=>{})}
 
 
 // ===== Full guide (the ? button): numbered sections that unfold, contents list, back to contents =====
